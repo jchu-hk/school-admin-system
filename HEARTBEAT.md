@@ -1,3 +1,73 @@
+# 12:04 — PM Patrol (Sat 11-28, 12:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 453M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (50ms)、admin :8080/school-admin/ = 200 (7.1ms)、portal :8081/portal/student = 200 (2.4ms)
+🟢 14 容器 Up 8 days；非 Up 仅 zen_kowalevski Created 残留 + cloudflared Exited(2) 3 月前历史遗留
+🟡 内存 available 453M（10:04 370M → 453M，+83M 回升，脱离 400M 警戒线）；磁盘 76%（剩 9.2G）
+🟢 backend 近 60m ERROR/FATAL = 0 — 午间静默，午膳档未见 #374 复现
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。内存自 370M 回升至 453M，跌破警戒的短期风险解除，但仍在 500M 下方，继续观察（若再跌破 400M 或出现容器重启则上报）。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 10:04 — PM Patrol (Sat 11-28, 10:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 370M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (62ms)、admin :8080/school-admin/ = 200 (4.0ms)、portal :8081/portal/student = 200 (1.1ms)
+🟢 14 容器 Up 8 days（postgres/redis/opa/kafka/ai-sre healthy）；非 Up 仅 zen_kowalevski Created 残留 + cloudflared Exited(2) 3 月前历史遗留
+🟡 内存 available 370M（09:01 445M → 370M，-75M 连续第二轮下滑，已跌破 400M 警戒线）；磁盘 76%（剩 9.2G）。无 OOM、容器未重启，但需盯防
+🟢 backend 近 60m ERROR/FATAL = 0 — 早间静默，符合已知规律
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。内存连续两轮下滑并跌破 400M 警戒，列入重点观察（未达告警阈值，未打扰用户；若下轮 <300M 或出现容器重启则上报）。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 09:01 — PM Patrol (Sat 11-28, 09:01 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 445M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (59ms)、admin :8080/school-admin/ = 200 (6.1ms)、portal :8081/portal/student = 200 (2.0ms)
+🟢 14 容器 Up（非 Up 仅 school-admin-cloudflared Exited(2) 3 月前历史遗留）
+🟡 内存 available 445M（07:00 536M → 445M，-91M 回落，跌破 500M 观察线，仍在 400M 警戒上方；下轮 10:04 复核）；磁盘 76%（剩 9.2G）
+🟢 backend 近 60m ERROR/FATAL = 0 — 早间静默，符合已知规律
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无实质变化，无新增故障。内存单轮下滑列入观察。未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 07:00 — PM Patrol (Sat 11-28, 07:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 536M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 逾期]
+
+🟢 三端全绿：backend :3000/api/health = 200、admin :8080 = 200、portal :8081 = 200
+🟢 14 容器 Up 8 days（postgres/redis/opa/kafka/ai-sre healthy）
+🟢 内存 available 536M（21:04 494M → 536M，+42M 回升，脱离观察线下方）；磁盘 76%（剩 9.3G）
+🟢 backend 近 60m ERROR/FATAL = 0
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + mergeable=UNKNOWN（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无实质变化，无新增故障。未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 21:04 — PM Patrol (Fri 11-27, 21:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 494M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (66ms)、admin :8080/school-admin/ = 200 (4.0ms)、portal :8081/portal/student = 200 (1.4ms)
+🟢 14 容器 Up 8 days（postgres/redis/opa/kafka/ai-sre healthy）
+🟢 内存 available 494M（19:04 586M → 494M，-92M 回落，跌破 500M 观察线，仍在 400M 警戒上方；下轮 22:04 复核）；磁盘 76%（剩 9.2G）
+🟢 backend 近 60m ERROR/FATAL = 0 — 20:00 档静默，18:00 日报档报错未延续，符合已知规律
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~96 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。内存单轮下滑列入观察。未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 19:04 — PM Patrol (Fri 11-27, 19:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 586M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (7.2ms)、admin :8080/school-admin/ = 200 (7.5ms)、portal :8081/portal/student = 200 (1.2ms)
