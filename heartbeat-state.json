@@ -1,24 +1,23 @@
 {
-  "lastPatrol": "2026-11-26T13:04:00+08:00",
+  "lastPatrol": "2026-11-28T19:05:00+08:00",
   "health": {
     "backend": 200,
     "admin": 200,
     "portal": 200
   },
   "containersUp": 14,
-  "backendErrors3h": 1,
-  "backendErrorsNote": "13:00 LunchReminderScheduler column LunchChange.created_by 不存在（#374 已知 schema drift，午膳档如期复现）",
-  "memAvailableMb": 595,
+  "backendErrors3h": 0,
+  "backendErrorsNote": "近3h后端 ERROR/Exception = 0（14:00 #374 LunchReminderScheduler 后的下一小时未复现，18:00 DailyReport 错误亦未在日志中累积）",
+  "memAvailableMb": 682,
   "memory": {
-    "available": "595M",
-    "disk": "76% (9.3G free)"
+    "available": "682M",
+    "disk": "76% (9.2G free)"
   },
   "ghOpenIssues": 55,
   "openIssues": {
     "total": 55,
     "p0": 29,
     "p1": 16,
-    "unassigned": 55,
     "newP0P1": 0
   },
   "ghNewIssues24h": 0,
@@ -27,28 +26,29 @@
   },
   "issue374Days": 49,
   "spawnBlocker": "capabilities=none / allowAny=false — cannot dispatch DEV/QA/DEVOPS",
-  "verdict": "三端全绿、容器14、ERROR=1(已知#374)、GH 55 无新 P0/P1；PR#369 CONFLICTING；#374 未授权",
+  "verdict": "三端全绿(3000 api-health ok / 8080 admin 200 / 8081 portal 200)、容器14、近3h ERROR=0、GH 55 无新 P0/P1；PR#369 仍 CONFLICTING；#374 仍待授权",
   "needsInput": [
     "#374 schema drift migration 授权（最高优先）",
     "PR #369 合并/关闭",
     "是否放宽代理 spawn 策略"
   ],
   "notified": false,
-  "last_patrol": "2026-11-16T19:04:00+08:00",
   "last_push": "2026-11-16T19:04:00+08:00",
-  "reason": "18:00 DailyReport school_id 首次实报错误（#374 schema 漂移），业务功能失效升级",
-  "ghOpen": 55,
-  "push": {
-    "at": "2026-11-16T19:04:00+08:00",
-    "reason": "18:00 日报 school_id 首次实报错误，业务功能失效升级"
-  },
+  "reason": "#374 schema 漂移仍未修复；本轮无新故障，不升级推送",
   "pr369": {
     "state": "OPEN",
     "mergeable": "CONFLICTING",
     "since": "2026-08-23"
   },
-  "lastHeartbeat": "2026-11-26T13:04:00+08:00",
-  "status": "healthy-no-change",
-  "notes": "#374 lunch cron failing 13:00; PR#369 conflicting; gh open 55; no new P0/P1",
-  "backendErrors60m": 1
+  "lastHeartbeat": "2026-11-28T19:05:00+08:00",
+  "status": "green-no-change",
+  "notes": "19:00 心跳：全绿，ERROR=0，GH 55 (P0 29/P1 16)，无新 P0/P1；PR#369 conflicting 76d；#374 未授权",
+  "blockers": [
+    "no dev/qa/devops agents spawnable (main only, allowAny=false) -> #374 undispatched"
+  ],
+  "needs_input": [
+    "#374 fix authorization",
+    "PR #369 conflicting: rebase or close",
+    "agent spawn policy"
+  ]
 }

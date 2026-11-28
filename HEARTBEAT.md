@@ -1,3 +1,59 @@
+# 21:00 — PM Patrol (Sat 11-28, 21:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 617M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (6.5ms)、admin :8080/school-admin/ = 200 (7.3ms)、portal :8081/portal/student = 200 (0.5ms)
+🟢 容器 14 个 Up：新增 `7ab7e73ed3f8_school-admin-zookeeper` Up 3h、`school-admin-kafka` healthy（19:00 轮次的 15 计数含重复统计，实际稳定 14）；其余 Up 9 days。非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 617M（19:00 734M → 617M，-117M 回落，仍在 500M 观察线上方，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 65m ERROR/FATAL = 0 — 晚间静默，20:00 档无任务触发，#374 未复现（当日仅 14:00 午膳档一次）
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；近 24h 更新 = 0，最新仍 #374 (10-04)，无新 P0/P1，无可派发新任务
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障，容器与内存均健康。无可派发新任务。未打扰用户（无实质变化，静默处理）。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 已 CONFLICTING，需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 19:00 — PM Patrol (Sat 11-28, 19:00 轮次) [🟢 三端全绿 / 🟢 15 容器 / 🟢 内存 734M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (10.2ms)、admin :8080/school-admin/ = 200 (5.1ms)、portal :8081/portal/student = 200 (1.3ms)
+🟢 容器数 14 → 15：新增 `7ab7e73ed3f8_school-admin-zookeeper` Up 58m（附随 kafka 重启，kafka 现 healthy）；其余 Up 9 days。非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 734M（16:04 474M → 734M，+260M 显著回升，彻底脱离观察线，无 OOM）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0 — 18:00 日报档准点未见 #374 复现（14:00 午膳档仍为当日唯一一次）
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；近 24h 更新 = 0，最新更新仍 #374 (10-04)，无新 P0/P1，无可启动新任务
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障，容器与内存均向好。无可派发新任务。未打扰用户（本轮无实质变化，静默处理）。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 已 CONFLICTING，需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 16:04 — PM Patrol (Sat 11-28, 16:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 474M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (14.6ms)、admin :8080/school-admin/ = 200 (3.8ms)、portal :8081/portal/student = 200 (1.5ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created 残留 + cloudflared Exited(2) 3 月前历史遗留
+🟡 内存 available 474M（14:04 553M → 474M，-79M 回落，跌破 500M 观察线但仍在 400M 警戒上方；下轮 18:04 复核，若再破 400M 或容器重启则上报）；磁盘 76%（剩 9.2G）
+🟢 backend 近 65m ERROR/FATAL = 0 — 15:00/16:00 档仅 BackupService 正常清理日志，14:00 午膳档 #374 报错已滚出窗口
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。#374 本档未复现（下个触发点 18:00 日报档）。内存自 553M 回落至 474M，列入观察。未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 已 CONFLICTING，需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 14:00 — PM Patrol (Sat 11-28, 14:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 553M / 🟡 backend ERROR=1 (#374 准点复现) / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (7.2ms)、admin :8080/school-admin/ = 200 (4.2ms)、portal :8081/portal/student = 200 (1.3ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created 残留 + cloudflared Exited(2) 3 月前历史遗留
+🟢 内存 available 553M（12:04 453M → 553M，+100M 持续回升，脱离警戒线）；磁盘 76%（剩 9.2G）
+🟡 backend 近 60m ERROR/FATAL = 1 — 14:00:00 整点 LunchReminderScheduler「午膳变更自动拒绝」失败：`missing FROM-clause entry for table "change"`，即 #374 已知 SQL 别名问题。**定时任务准点稳定复现**（每日整点），非新增故障，不阻塞请求
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1）；最新更新仍 #374 (10-04)，无新 P0/P1
+🔴 PR #369 OPEN + CONFLICTING（updated 08-23，逾期 ~97 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。#374 由「午间偶发」升级为「整点稳定复现」，影响限于午膳自动拒绝 + 通知定时任务，未波及用户请求路径。未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 已 CONFLICTING，需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 12:04 — PM Patrol (Sat 11-28, 12:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 453M / 🟢 backend ERROR=0 / 🟢 GH open 55 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (50ms)、admin :8080/school-admin/ = 200 (7.1ms)、portal :8081/portal/student = 200 (2.4ms)
