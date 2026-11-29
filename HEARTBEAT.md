@@ -1245,3 +1245,17 @@ Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 s
 Needs input（累积）：① #374 schema 漂移修复授权 ② PR #369 合并/关闭 ③ 4 个陈旧 feature 分支清理授权 ④ 代理 spawn 策略是否放宽
 
 ---
+
+---
+
+# 19:00 — PM Patrol (Sun 11-29, 19:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 591M / 🟢 磁盘 76% / 🟢 backend ERROR=0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200、admin :8080 = 200、portal :8081 = 200
+🟢 14 容器 Up；内存 available 591M（14:00 681M → 591M，-90M 缓降，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0（19:00 晚间档静默，符合已知规律）
+🟢 GH open 55（p0 29 / p1 16 / p2 7 / p3 2 / 无标签 1），近 24h 更新 0、关闭 0；无新 P0/P1、无指派变更
+🔴 PR #369 OPEN + CONFLICTING（08-23 起，逾期 ~99 天）— 无实质变化
+
+判定：与 14:00 轮次无实质变化，无可派发任务，未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 schema 漂移修复授权 ② PR #369 合并/关闭 ③ 4 个陈旧 feature 分支清理授权 ④ 代理 spawn 策略是否放宽
