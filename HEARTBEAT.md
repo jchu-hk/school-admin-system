@@ -1,3 +1,31 @@
+# 17:04 — PM Patrol (Sun 11-29, 17:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 533M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (14.3ms)、admin :8080/school-admin/ = 200 (6.4ms)、portal :8081/portal/student = 200 (5.2ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 533M（16:04 566M → 533M，-33M 平稳，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0 — #374 午膳档 14:00 后未再触发
+🟢 GH open = 55（p0 29 / p1 16）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~99 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。无可派发任务 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 16:04 — PM Patrol (Sun 11-29, 16:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 566M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (6.9ms)、admin :8080/school-admin/ = 200 (6.5ms)、portal :8081/portal/student = 200 (1.6ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 566M（13:04 574M → 566M，-8M 平稳，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0 — #374 午膳档 13:00 复现后未再触发；下次触发点明日 13:00/14:00 午膳档
+🟢 GH open = 55；无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~99 天）— 无实质变化
+
+判定：功能面全绿，无新增故障。无可派发任务 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 13:04 — PM Patrol (Sun 11-29, 13:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 574M / 🟡 backend ERROR=1(#374 已知) / 🟢 GH open 55 无变化 / 🟡 PR #369 UNKNOWN]
 
 🟢 三端全绿：backend :3000/api/health = 200 (13.4ms)、admin :8080/school-admin/ = 200 (5.5ms)、portal :8081/portal/student = 200 (1.3ms)
@@ -1200,5 +1228,20 @@ Needs input：① PR #369 合并/关闭 ② 4 个陈旧分支清理授权 ③ sp
 判定：功能面全绿，无实质变化，无新增故障。未打扰用户。
 Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
 Needs input（累积）：① #374 修复授权（LunchChange.created_by 缺列、自动拒绝 SQL 别名 "change"、attendance_daily_reports.school_id 缺列）② PR #369 合并/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+
+# 14:00 — PM Patrol (Sun 11-29, 14:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 681M / 🟢 磁盘 76% / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200、admin :8080 = 200、portal :8081 = 200
+🟢 14/14 容器 Up；1 Created 残留 + cloudflared Exited（历史遗留）
+🟢 内存 available 681M（安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR = 2，均为 #374 已知 cron 失败（13:00/14:00 整点触发），非新增故障
+🟢 GH open 55（p0 29 / p1 16）；无新 P0/P1、无指派变更、最新仍 #374 (10-04)
+🔴 PR #369 OPEN + CONFLICTING（08-23 起，逾期 ~98 天）— 无实质变化
+
+判定：与 07:00 轮次无实质变化，无可派发任务，未打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
+Needs input（累积）：① #374 schema 漂移修复授权 ② PR #369 合并/关闭 ③ 4 个陈旧 feature 分支清理授权 ④ 代理 spawn 策略是否放宽
 
 ---
