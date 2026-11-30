@@ -1,3 +1,17 @@
+# 07:00 — PM Patrol (Mon 11-30, 07:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 639M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🟡 PR #369 UNKNOWN]
+
+🟢 三端全绿：backend :3000/api/health = 200 (27ms)、admin :8080/school-admin/ = 200 (4.4ms)、portal :8081/portal/student = 200 (1.8ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 639M（11-29 17:04 533M → 639M，+106M 回升，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0 — 周一清晨，午膳档未触发（下个触发点今日 13:00/14:00）
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🟡 PR #369 OPEN，本轮 mergeable=UNKNOWN（11-29 17:04 为 CONFLICTING，updated 08-23，逾期 ~113 天）— 需下轮重算，实质未变
+
+判定：功能面全绿，无新增故障。无可派发任务 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 17:04 — PM Patrol (Sun 11-29, 17:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 533M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (14.3ms)、admin :8080/school-admin/ = 200 (6.4ms)、portal :8081/portal/student = 200 (5.2ms)
@@ -1259,3 +1273,16 @@ Needs input（累积）：① #374 schema 漂移修复授权 ② PR #369 合并/
 判定：与 14:00 轮次无实质变化，无可派发任务，未打扰用户。
 Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，#374 无法派发。
 Needs input（累积）：① #374 schema 漂移修复授权 ② PR #369 合并/关闭 ③ 4 个陈旧 feature 分支清理授权 ④ 代理 spawn 策略是否放宽
+# 09:00 — PM Patrol (Mon 11-30, 09:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 530M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (2.2ms)、admin :8080/school-admin/ = 200 (1.9ms)、portal :8081/portal/student = 200 (1.7ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 530M（11-29 17:04 639M → 530M，-109M 回落，仍在 500M 观察线上方，安全区）；磁盘 76%（剩 9.2G）
+🟢 backend 近 70m ERROR/FATAL = 0 — 周一早间静默，#374 午膳档未触发（下个触发点今日 13:00/14:00）
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~115 天，head=fix/i18n-lang-switch）— 无实质变化
+
+判定：功能面全绿，无新增故障。无可派发任务 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
