@@ -1,3 +1,31 @@
+# 19:04 — PM Patrol (Mon 11-30, 19:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 606M / 🟠 backend ERROR=2（#374 日报档 18:00 复发）/ 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (1.6ms)、admin :8080 = 200、portal :8081 = 200
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 606M（15:04 582M → 606M，平稳）；磁盘 76%（剩 9.2G）
+🟠 backend 近 70m ERROR = 2，均为 18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist`（class + 签到两条）— #374 schema 漂移日报档，工作日 18:00 必然复发，非新故障
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~114 天）— 无实质变化
+
+判定：功能面全绿、内存平稳、报错属 #374 既定复发。无实质新变化 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权（午膳档 + 日报档双重复发）② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 19:00 — PM Patrol (Mon 11-30, 19:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 601M / 🟠 backend ERROR=2（#374 日报档 18:00 复发）/ 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200、admin :8080 = 200、portal :8081 = 200
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 601M（15:04 582M → 601M，平稳）；磁盘 76%（剩 9.2G）
+🟠 backend 近 70m ERROR = 2，18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist` — 属 #374 schema 漂移，历史自 11-02 起每工作日 18:00 必然复发（累计 154 条），非新故障
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~114 天）— 无实质变化
+
+判定：功能面全绿、内存平稳、报错属 #374 既定复发。无实质新变化 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权（午膳档 + 日报档双重复发）② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 15:04 — PM Patrol (Mon 11-30, 15:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 591M / 🟠 backend ERROR=1（#374 午膳档）/ 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (9.2ms)、admin :8080/school-admin/ = 200 (5.1ms)、portal :8081/portal/student = 200 (1.3ms)
