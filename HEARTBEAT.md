@@ -1,3 +1,31 @@
+# 09:04 — PM Patrol (Tue 12-01, 09:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 439M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (68ms)、admin :8080/school-admin/ = 200 (5.1ms)、portal :8081/portal/student = 200 (2.0ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟡 内存 available 439M（09:01 597M → 439M，-158M；仍在安全区，下轮若再跌破 300M 升级关注）；磁盘 76%（剩 9.1G）
+🟢 backend 近 70m ERROR = 0 — 午膳档未到（13:00/14:00），日报档 18:00 预计复发 #374
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~115 天）— 无实质变化
+
+判定：功能面全绿、无报错、无新 Issue。内存小幅下滑需观察，暂不打扰。静默处理。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
+# 09:01 — PM Patrol (Tue 12-01, 09:01 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 597M / 🟢 backend ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (2.9ms)、admin :8080/school-admin/ = 200 (0.9ms)、portal :8081/portal/student = 200 (0.5ms)
+🟢 14 容器 Up（含 postgres/redis/opa/kafka healthy）；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 597M（昨 19:04 606M → 597M，平稳）；磁盘 76%（剩 9.1G）
+🟢 backend 近 70m ERROR = 0（昨 18:00 日报档复发后已静默，#374 今日 18:00 预计再发）
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~115 天）— 无实质变化
+
+判定：功能面全绿、内存平稳、无报错。无实质新变化 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
 # 19:04 — PM Patrol (Mon 11-30, 19:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 606M / 🟠 backend ERROR=2（#374 日报档 18:00 复发）/ 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (1.6ms)、admin :8080 = 200、portal :8081 = 200
@@ -1370,3 +1398,18 @@ Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 r
 判定：功能面全绿。内存回升至 415M，未触发重启阈值 → 静默处理，不打扰用户。
 Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+# 07:00 — PM Patrol (Tue 12-01, 07:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 604M / 🟢 backend 8h 零 ERROR / 🟢 GH open 55 无变化 / 🔴 PR #369 UNKNOWN]
+
+🟢 三端全绿：backend :3000/api/health = 200 (15.6ms)、admin :8080/school-admin/ = 200、portal :8081/portal/student = 200
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 604M（昨 19:04 606M → 604M，平稳）；磁盘 76%（剩 9.2G）
+🟢 backend 近 8h 日志零 ERROR — 仅 BackupScheduler 每小时清理 + 02:00 备份成功（103KB）。日报档 18:00 报错未在窗口内，今晚 18:00 预期复发（#374）
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN，mergeable 由 CONFLICTING 转为 UNKNOWN（GitHub 待重算，updated 仍 08-23）— 无实质变化
+
+判定：全绿。无实质新变化 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽
+
+---
