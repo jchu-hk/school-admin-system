@@ -1,3 +1,31 @@
+# 09:04 — PM Patrol (Wed 12-02, 09:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 464M 回升 / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (172ms)、admin :8080/school-admin/ = 200 (18ms)、portal :8081/portal/student = 200 (1.8ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 464M（07:00 393M → 464M，+71M 回升，脱离 400M 警戒线）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/FATAL = 0 — 早间档无 #374 复发
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：全绿，内存回升解除上轮警戒观察，无报错、无新 Issue。静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 09:00 — PM Patrol (Wed 12-02, 09:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 393M / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (4.3ms)、admin :8080/school-admin/ = 200 (1.1ms)、portal :8081/portal/student = 200 (0.4ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟡 内存 available 393M（07:00 716M → 393M，-323M 大幅回落，已跌破 400M 警戒线）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR = 0 — 早间档无 #374 复发
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 上轮 UNKNOWN 已重算回 CONFLICTING，实质未变
+
+判定：功能面全绿、无报错、无新 Issue。内存单轮下滑 323M 跌破 400M 警戒 → 列入重点观察（未达 <300M 上报阈值），静默处理。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
 # 07:00 — PM Patrol (Wed 12-02, 07:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 716M / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🟡 PR #369 mergeable=UNKNOWN]
 
 🟢 三端全绿：backend :3000/api/health = 200 (55ms)、admin :8080/school-admin/ = 200 (7.2ms)、portal :8081/portal/student = 200 (1.3ms)
