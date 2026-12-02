@@ -1,3 +1,87 @@
+# 14:04 — PM Patrol (Wed 12-02, 14:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 522M / 🟡 backend 近90m ERROR=2 (#374 午膳档双档) / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (4.4ms)、admin :8080/school-admin/ = 200 (2.5ms)、portal :8081/portal/student = 200 (1.2ms)
+🟢 14 容器 Up；非 Up 仅 1 created + 1 exited（zen_kowalevski + cloudflared 历史遗留）
+🟢 内存 available 522M（14:00 675M → 522M，-153M 回落但仍在安全区）；磁盘 76%（剩 9.1G）
+🟡 backend 近 90m ERROR = 2，均 #374 LunchReminderScheduler：13:00 `LunchChange.created_by does not exist`；14:00 `missing FROM-clause entry for table "change"` — 与 14:00 轮次同一已知根因，无新故障类型
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：功能面全绿、内存回落至 522M 仍安全。仅 #374 午膳档按已知时刻表复现 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 14:00 — PM Patrol (Wed 12-02, 14:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 675M / 🟡 backend 近90m ERROR=2 (#374 第二语句暴露新错误签名) / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (5.4ms)、admin :8080/school-admin/ = 200 (4.3ms)、portal :8081/portal/student = 200 (1.1ms)
+🟢 14 容器 Up；非 Up 仅 1 created + 1 exited（zen_kowalevski + cloudflared 历史遗留）
+🟢 内存 available 675M（13:04 562M → 675M，+113M 回升）；磁盘 76%（剩 9.1G）
+🟡 backend 近 90m ERROR = 2，均属 #374 LunchReminderScheduler：13:00 `LunchChange.created_by does not exist`；14:00 `missing FROM-clause entry for table "change"` — 同一 schema 漂移在第二个 SQL 语句上暴露新错误签名，非新故障类型
+🟢 GH open = 55（p0 29 / p1 16 / p2 7 / p3 2，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：功能面全绿、内存回升。仅 #374 午膳档复发且新增一条 SQL 错误签名，仍属已知根因 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 13:04 — PM Patrol (Wed 12-02, 13:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 562M / 🟡 backend 近90m ERROR=1 (#374 午膳档准点) / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (5.6ms)、admin :8080/school-admin/ = 200 (6.3ms)、portal :8081/portal/student = 200 (5.9ms)
+🟢 14 容器 Up；非 Up 仅 1 created + 1 exited（zen_kowalevski + cloudflared 历史遗留）
+🟢 内存 available 562M（12:04 576M → 562M，-14M 平稳，稳定高位）；磁盘 76%（剩 9.1G）
+🟡 backend 近 90m ERROR = 1：13:00:00 LunchReminderScheduler `column LunchChange.created_by does not exist` — #374 schema 漂移午膳档如期准点触发，无新故障类型
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：功能面全绿、内存平稳。仅 #374 午膳档按已知时刻表复发 → 静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 12:04 — PM Patrol (Wed 12-02, 12:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 576M / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (2.1ms)、admin :8080/school-admin/ = 200 (7.3ms)、portal :8081/portal/student = 200 (1.2ms)
+🟢 14 容器 Up；非 Up 仅 1 created + 1 exited（zen_kowalevski + cloudflared 历史遗留）
+🟢 内存 available 576M（11:04 591M → 576M，-15M 微降，稳定高位）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/FATAL = 0 — 午间档无 #374 复发
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：全绿，内存第四轮稳定在 576M+，无报错、无新 Issue。静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 11:04 — PM Patrol (Wed 12-02, 11:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 591M / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (9.2ms)、admin :8080/school-admin/ = 200 (4.6ms)、portal :8081/portal/student = 200 (1.2ms)
+🟢 14 容器 Up；非 Up 仅 1 created + 1 exited（zen_kowalevski + cloudflared 历史遗留）
+🟢 内存 available 591M（10:04 586M → 591M，+5M 持平，稳定在高位）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/FATAL = 0 — 午间档无 #374 复发
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：全绿，内存第三轮稳定在 586M+，无报错、无新 Issue。静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
+# 10:04 — PM Patrol (Wed 12-02, 10:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 586M / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health = 200 (2.2ms)、admin :8080/school-admin/ = 200 (0.8ms)、portal :8081/portal/student = 200 (3.9ms)
+🟢 14 容器 Up；非 Up 仅 zen_kowalevski Created + cloudflared Exited(2) 历史遗留
+🟢 内存 available 586M（09:04 464M → 586M，+122M 回升，稳定脱离 400M 警戒线）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/FATAL = 0 — 午间档无 #374 复发
+🟢 GH open = 55（p0 29 / p1 16，全 unassigned）；最新更新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 08-23，逾期 ~101 天）— 无实质变化
+
+判定：全绿，内存连续两轮回升，无报错、无新 Issue。静默处理，不打扰用户。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 修复授权 ② PR #369 需决策 rebase/关闭 ③ 代理 spawn 策略是否放宽 ④ 4 个超期 feature 分支清理
+
+---
 # 09:04 — PM Patrol (Wed 12-02, 09:04 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 464M 回升 / 🟢 backend 近90m ERROR=0 / 🟢 GH open 55 无变化 / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (172ms)、admin :8080/school-admin/ = 200 (18ms)、portal :8081/portal/student = 200 (1.8ms)

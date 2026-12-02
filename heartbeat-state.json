@@ -1,5 +1,5 @@
 {
-  "lastPatrol": "2026-11-28T19:05:00+08:00",
+  "lastPatrol": "2026-12-02T14:04:00+08:00",
   "health": {
     "backend": 200,
     "admin": 200,
@@ -7,8 +7,8 @@
   },
   "containersUp": 14,
   "backendErrors3h": 0,
-  "backendErrorsNote": "近3h后端 ERROR/Exception = 0（14:00 #374 LunchReminderScheduler 后的下一小时未复现，18:00 DailyReport 错误亦未在日志中累积）",
-  "memAvailableMb": 682,
+  "backendErrorsNote": "14:04 轮次：13:00 LunchChange.created_by 缺列 + 14:00 missing FROM-clause table \"change\"，均 #374 schema 漂移午膳档，已知根因",
+  "memAvailableMb": 675,
   "memory": {
     "available": "682M",
     "disk": "76% (9.2G free)"
@@ -35,11 +35,7 @@
   "notified": false,
   "last_push": "2026-11-16T19:04:00+08:00",
   "reason": "#374 schema 漂移仍未修复；本轮无新故障，不升级推送",
-  "pr369": {
-    "state": "OPEN",
-    "mergeable": "CONFLICTING",
-    "since": "2026-08-23"
-  },
+  "pr369": "OPEN CONFLICTING",
   "lastHeartbeat": "2026-11-28T19:05:00+08:00",
   "status": "green-no-change",
   "notes": "19:00 心跳：全绿，ERROR=0，GH 55 (P0 29/P1 16)，无新 P0/P1；PR#369 conflicting 76d；#374 未授权",
@@ -50,5 +46,9 @@
     "#374 fix authorization",
     "PR #369 conflicting: rebase or close",
     "agent spawn policy"
-  ]
+  ],
+  "last_patrol": "2026-12-02T14:04:00+08:00",
+  "last_status": "green_3end_14containers_mem522M_backend_err2_gh55_pr369_conflicting",
+  "memAvailableMB": 522,
+  "backendErrors90m": 2
 }
