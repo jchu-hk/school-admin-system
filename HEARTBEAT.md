@@ -108,3 +108,19 @@ Needs input 累积未变：① #374 修复授权 ② PR #369 rebase/关闭 ③ s
 Blocker：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
 
 ---
+
+# 20:04 — Heartbeat (Thu 12-03, 20:04) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 612M / 🟢 backend 70m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (14.6ms) / admin 200 (5.9ms) / portal 200 (1.4ms)
+🟢 14 容器全 Up（8 Up 2w / 5 healthy / 1 Up 5d）
+🟡 内存 avail 612M（19:05 621M → 612M，稳定）；磁盘 76%（剩 9.1G）
+🟢 backend 近 70m ERROR = 0 — #374 定时任务连续第 4 小时静默（19:00 考勤日报那轮之后未再触发）
+  ⚠️ 自查纠正：此前轮次用容器名 `backend`，实际应为 `school-admin-backend`，本次已修正查法
+🟢 GH open=55，最新 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~102 天）
+
+判定：全绿，与 19:05 一致。无需打断用户。
+Needs input 累积未变：① #374 修复授权（已扩散 午膳+考勤日报 三处） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 4 个超期 feature 分支清理
+Blocker：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
+
+---
