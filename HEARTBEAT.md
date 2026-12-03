@@ -81,3 +81,30 @@ Blocker：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
 判定：全绿，与 17:05 一致。无需打断用户。
 Needs input 累积未变：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 4 超期 feature 分支清理
 Blocker：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
+
+# 19:00 — PM Patrol (Thu 12-03, 19:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 684M / 🟠 #374 扩散至考勤日报 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (8.2ms) / admin 200 (3.2ms) / portal 200 (1.0ms)
+🟢 14 容器全 Up；内存 available 684M（16:05 612M → 684M 回升）；磁盘 76%（剩 9.1G）
+🟠 #374 schema 漂移新增第三个受影响任务：18:00 DailyReportService → `column AttendanceDailyReport.school_id does not exist`（另 `attendance_daily_reports.school_id` 缺失）。此前已知午膳 13:00/14:00 两分支。仅定时任务受损，API 正常。
+🟢 GH open=55（P0/P1 45 条，全 unassigned），最新 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~102 天）
+
+判定：基础设施稳定、三端全绿；#374 影响面扩大（午膳 → 考勤日报），建议下次汇报提级。
+Blocker：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权（**建议优先**，已扩散至考勤日报） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 4 个超期 feature 分支清理
+
+# 19:05 — Heartbeat (Thu 12-03, 19:05) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 621M / 🟢 backend 70m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (20.0ms) / admin 200 (0.5ms) / portal 200 (0.6ms)
+🟢 14 容器全 Up（无异常退出）
+🟢 内存 avail 621M（17:05 起稳定区间）；磁盘 76%（剩 9.1G）
+🟢 backend 近 70m ERROR = 0（#374 定时任务本时段未触发，无新增错误文本）
+🟢 GH open=55，最新 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + CONFLICTING（updated 2026-08-23，逾期 ~102 天）
+
+判定：全绿，无需打断用户。
+Needs input 累积未变：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 4 超期 feature 分支清理
+Blocker：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
+
+---
