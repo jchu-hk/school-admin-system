@@ -415,3 +415,17 @@ Needs input（累积未变）：① #374 修复授权（3 个定时任务受影�
 判定：全绿，无新增故障，静默窗口，不打扰用户。
 Needs input 累积未变：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 超期 feature 分支清理
 Blocker：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+
+# 09:00 — Heartbeat (Sat 12-05, 09:00) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 529M / 🟢 backend 90m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (7.3ms) / admin 200 (1.1ms) / portal 200 (0.7ms)
+🟢 14 容器全 Up（12 Up 2w / 5 healthy / zookeeper Up 6d）；非 Up 仅历史遗留 cloudflared Exited 4mo / zen_kowalevski Created
+🟢 内存 avail 529M（08:04 609M → 529M；total 3911M, used 3382M）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR = 0 — 早间非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open=55，最新仍 #374 (2026-10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~104 天）
+📌 远端 5 个超期 feature 分支未变（i18n-lang-switch / leave-backend-3bugs-p0 / portal-basename-262 / remove-agents-menu-365 / schema-drift-lunch-notification）
+
+判定：全绿，与 08:04 一致，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
