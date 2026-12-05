@@ -360,3 +360,58 @@ Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn 
 Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
 
 ---
+
+# 20:04 — Heartbeat (Fri 12-04, 20:04) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 583M / 🟢 backend 100m 无 ERROR / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (2.0ms) / admin 200 (4.6ms) / portal 200 (0.9ms)
+🟢 14 容器全 Up（5 healthy / 8 Up 2w / 1 Up 6d）；非 Up 仅历史遗留 cloudflared Exited 4mo / zen_kowalevski Created
+🟢 内存 avail 583M（19:04 584M → 583M，稳定）；磁盘 76%（剩 9.1G）
+🟢 backend 近 100m ERROR = 0 — 19:00 后无新增；#374 本时段无定时任务触发（下一窗口预测明日 13:00 午膳 / 18:00 日报）
+🟢 GH open=55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1、无可派发任务（P0 29 条仍全 unassigned）
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~103 天）
+📌 远端 5 个超期 feature 分支未变
+
+判定：完全静默窗口，无新增故障，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（4 条/日确定性复发，日报数据缺失） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 21:00 — Heartbeat (Fri 12-04, 21:00) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 544M / 🟢 backend 90m 无 ERROR / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (12.4ms) / admin 200 (4.8ms) / portal 200 (0.6ms)
+🟢 14 容器全 Up（8 Up 2w / 5 healthy / 1 Up 6d），无重启
+🟡 内存 avail 544M（缓降，仍在安全区）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m 日志 ERROR 计数 = 0（晚间非 batch 时段，#374 未触发的正常静默）
+🟢 GH open=55，最新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + CONFLICTING（updated 2026-08-23，逾期 ~103 天）
+📌 远端 5 个超期 feature 分支未变
+
+判定：全绿静默窗口，无新增故障，不打扰用户。
+Blocker 未变：capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 07:00 — Heartbeat (Sat 12-05, 07:00) [🟢 三端全绿 / 🟢 14 容器 / 🟢 backend 2h 无 ERROR / 🔴 PR #369 逾期 104 天]
+
+🟢 三端全绿：backend 200 (10.2ms) / admin 200 (4.7ms) / portal 200 (1.5ms)
+🟢 14 容器全 Up（13 Up 2w / 1 Up 6d），无重启
+🟢 内存 avail 530M（缓降，安全区）；磁盘 76%（剩 9.1G）
+🟢 backend 近 2h ERROR = 0（夜间非 batch 时段，预期静默；#374 下一触发窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open=55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1、无可派发任务
+🔴 PR #369 OPEN，mergeable=UNKNOWN（此前 CONFLICTING），updated 2026-08-23，逾期 ~104 天
+📌 远端 5 个超期 feature 分支未变
+
+判定：无实质变化，保持安静不打扰。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 08:04 — Heartbeat (Fri 12-05, 08:04) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 609M / 🟢 backend 90m 无 ERROR / 🔴 PR #369 UNKNOWN]
+
+🟢 三端全绿：backend 200 (36ms) / admin 200 (4.8ms) / portal 200 (1.3ms)
+🟢 14 容器全 Up（12 Up 2w / 5 healthy / zookeeper Up 6d；cloudflared Exited 4mo / zen_kowalevski Created 为历史遗留）
+🟢 内存 avail 609M（07:00 530M → 609M，回升）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m 日志 0 条 ERROR — 非 batch 时段，#374 未触发
+🟢 GH open=55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=UNKNOWN（updated 2026-08-23，逾期 ~104 天）
+
+判定：全绿，无新增故障，静默窗口，不打扰用户。
+Needs input 累积未变：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 超期 feature 分支清理
+Blocker：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
