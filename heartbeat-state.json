@@ -1,54 +1,28 @@
 {
-  "lastPatrol": "2026-12-02T14:04:00+08:00",
+  "lastPatrol": "2026-12-06T09:04:13+08:00",
   "health": {
     "backend": 200,
     "admin": 200,
-    "portal": 200
+    "portal": 200,
+    "frontend_root_404": "nginx 路由根路径返回404，/api/health 200，视为正常"
   },
   "containersUp": 14,
-  "backendErrors3h": 0,
-  "backendErrorsNote": "14:04 轮次：13:00 LunchChange.created_by 缺列 + 14:00 missing FROM-clause table \"change\"，均 #374 schema 漂移午膳档，已知根因",
-  "memAvailableMb": 675,
+  "backendErrors12h": 0,
+  "memAvailableMb": 452,
   "memory": {
-    "available": "682M",
-    "disk": "76% (9.2G free)"
+    "available": "452M",
+    "disk": "76% (9.0G free)",
+    "note": "内存偏低(452M可用/3.9G)，无swap，需关注"
   },
   "ghOpenIssues": 55,
-  "openIssues": {
-    "total": 55,
-    "p0": 29,
-    "p1": 16,
-    "newP0P1": 0
-  },
-  "ghNewIssues24h": 0,
-  "openPRs": {
-    "369": "CONFLICTING"
-  },
-  "issue374Days": 49,
-  "spawnBlocker": "capabilities=none / allowAny=false — cannot dispatch DEV/QA/DEVOPS",
-  "verdict": "三端全绿(3000 api-health ok / 8080 admin 200 / 8081 portal 200)、容器14、近3h ERROR=0、GH 55 无新 P0/P1；PR#369 仍 CONFLICTING；#374 仍待授权",
-  "needsInput": [
-    "#374 schema drift migration 授权（最高优先）",
-    "PR #369 合并/关闭",
-    "是否放宽代理 spawn 策略"
-  ],
-  "notified": false,
-  "last_push": "2026-11-16T19:04:00+08:00",
-  "reason": "#374 schema 漂移仍未修复；本轮无新故障，不升级推送",
-  "pr369": "OPEN CONFLICTING",
-  "lastHeartbeat": "2026-11-28T19:05:00+08:00",
-  "status": "green-no-change",
-  "notes": "19:00 心跳：全绿，ERROR=0，GH 55 (P0 29/P1 16)，无新 P0/P1；PR#369 conflicting 76d；#374 未授权",
+  "pr369": "OPEN / UNKNOWN (hist. CONFLICTING)",
   "blockers": [
-    "no dev/qa/devops agents spawnable (main only, allowAny=false) -> #374 undispatched"
+    "capabilities=none, main only, allowAny=false — cannot spawn DEV/QA/DEVOPS"
   ],
-  "needs_input": [
-    "#374 fix authorization",
-    "PR #369 conflicting: rebase or close",
-    "agent spawn policy"
-  ],
-  "last_patrol": "2026-12-02T14:04:00+08:00",
-  "last_status": "green_3end_14containers_mem522M_backend_err2_gh55_pr369_conflicting",
-  "memAvailableMB": 522,
-  "backendErrors90m": 2
+  "needsInput": [
+    "#374 schema drift fix auth",
+    "PR #369 rebase/close",
+    "spawn policy relax",
+    "4 overdue feature branch cleanup"
+  ]
 }
