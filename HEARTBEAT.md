@@ -1,3 +1,31 @@
+# 13:04 — Heartbeat (Sun 12-06, 13:04) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 501M / 🟡 #374 复发 1x/12h / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (4.8ms) / admin 200 (8.5ms) / portal 200 (1.0ms)
+🟢 14 容器全 Up（cloudflared Exited 4mo / zen_kowalevski Created 为历史遗留）
+🟡 内存 avail 501M（07:00 548M → 501M 缓降，仍安全）；磁盘 76%（剩 9.1G）
+🟡 backend 近 14h ERROR=2，均 #374 `column LunchChange.created_by does not exist`（13:00 午膳提醒），按时刻表复发，未扩散到 API
+🔴 PR #369 OPEN + CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+🟡 远端 5 个 feature 分支（含 fix/schema-drift-lunch-notification，疑似已修复未合并？）
+
+判定：三端全绿、无新 P0/P1 → 静默，不打断。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 放宽 ④ 分支清理
+
+---
+
+# 07:00 — PM Patrol (Sun 12-06, 07:00) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 548M / 🟢 backend 12h 无 ERROR / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (7.9ms) / admin 200 (4.8ms) / portal 200 (1.7ms)
+🟢 14 容器全 Up（无非 Up，cloudflared/zen_kowalevski 为历史遗留）
+🟡 内存 avail 548M（昨夜 627M → 548M 缓降，安全区）；磁盘 76%（剩 9.1G）
+🟢 backend 近 12h ERROR=0；GH open=55，最新 #374 (10-04)，无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=UNKNOWN（计算中，历史 CONFLICTING，逾期 ~105 天）
+
+判定：全绿，无实质变化 → 静默。Blocker：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input 累积未变：① #374 修复授权 ② PR #369 处置 ③ spawn 放宽 ④ 4 超期分支清理
+
+---
+
 # 14:00 — PM Patrol (Thu 12-03, 14:00 轮次) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 721M / 🟡 backend #374 午膳档改写错误分支 / 🟡 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend :3000/api/health = 200 (8.9ms)、admin :8080/school-admin/ = 200 (3.7ms)、portal :8081/portal/student = 200 (1.2ms)
@@ -536,3 +564,88 @@ Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 s
 Needs input（累积，未变）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 4 个超期 feature 分支清理
 
 ---
+
+# 08:04 — Heartbeat (Sun 12-06, 08:04) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 558M / 🟢 backend 90m ERROR 0 / 🔴 PR #369 UNKNOWN]
+
+🟢 三端全绿：backend :3000/api/health 200 / admin :8080/school-admin/ 200 / portal :8081/portal/student 200
+🟢 14 容器全 Up（非 Up 仅 cloudflared Exited 4mo 历史遗留）
+🟢 内存 avail 558M（07:00 548M → 558M 稳定）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/Exception = 0 — 早间非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=UNKNOWN（计算中，历史 CONFLICTING，updated 2026-08-23，逾期 ~105 天）
+
+判定：全绿，与 07:00 一致，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 超期 feature 分支清理
+
+---
+
+# 21:04 — Heartbeat (Sat 12-05, 21:04) [🟢 三端全绿 / 🟢 14 容器 Up / 🟢 内存 554M 回升 / 🟢 backend 90m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (52.5ms) / admin :8080/school-admin/ 200 (3.9ms) / portal :8081/portal/student 200 (1.2ms)
+🟢 14 容器全 Up（postgres/redis/opa/kafka healthy；cloudflared Exited 4mo / zen_kowalevski Created 为历史遗留）
+🟢 内存 avail 554M（21:00 483M → 554M 回升，脱离偏低观察区）；磁盘 76%（剩 9.1G）
+🟢 backend 近 90m ERROR/Exception = 0 — 晚间非 batch 时段，#374 未触发（下一窗口预测明日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，全部未指派，最新仍 #374 (2026-10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~104 天）
+📌 远端 6 个 head 分支（含 main），5 个超期 feature 分支未变
+
+判定：全绿，与 21:00 一致，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 09:00 — Heartbeat (Sun 12-06, 09:00) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 514M / 🟢 backend 90m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (6.8ms) / admin :8080/school-admin/ 200 (0.8ms) / portal :8081/portal/student 200 (0.7ms)
+🟢 14 容器全 Up（postgres/redis/opa/kafka healthy；非 Up 仅 cloudflared Exited 4mo / zen_kowalevski Created 历史遗留）
+🟢 内存 avail 514M（08:04 558M → 514M，正常波动）；磁盘 76%（剩 9.0G）
+🟢 backend 近 90m ERROR/Exception = 0 — 早间非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+📌 远端 5 个超期 feature 分支未变（i18n-lang-switch / leave-backend-3bugs-p0 / portal-basename-262 / remove-agents-menu-365 / schema-drift-lunch-notification）
+
+判定：全绿，与 08:04 一致，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 09:00 — Heartbeat (Sun 12-06, 09:00) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 398M 偏低 / 🟢 backend 90m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (77ms) / admin :8080/school-admin/ 200 (4.1ms) / portal :8081/portal/student 200 (1.3ms)
+🟢 14 容器全 Up（postgres/redis/opa/kafka healthy；非 Up 仅 cloudflared Exited 4mo / zen_kowalevski Created 历史遗留）
+🟡 内存 avail 398M（08:04 558M → 398M，明显下降，跌破 450M 观察线；总 3911M, used 3513M）；磁盘 76%（剩 9.0G）
+🟢 backend 近 90m ERROR = 0 — 早间非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+📌 远端 5 个超期 feature 分支未变
+
+判定：三端全绿，无新增故障，静默窗口，不打扰用户。⚠️ 内存 398M 继续下探（连续观测低位），若跌破 300M 需告警。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 10:04 — Heartbeat (Sun 12-06, 10:04) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 512M / 🟢 backend 90m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (9.2ms) / admin :8080/school-admin/ 200 (6.5ms) / portal :8081/portal/student 200 (4.1ms)
+🟢 14 容器全 Up（postgres/redis/opa/kafka healthy；非 Up 仅 cloudflared Exited 4mo / zen_kowalevski Created 历史遗留）
+🟡 内存 avail 512M（09:00 398M → 512M 回升，脱离偏低观察区）；磁盘 76%（剩 9.0G）
+🟢 backend 近 90m ERROR/Exception = 0 — 早间非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+📌 远端 5 个超期 feature 分支未变（i18n-lang-switch / leave-backend-3bugs-p0 / portal-basename-262 / remove-agents-menu-365 / schema-drift-lunch-notification）
+
+判定：全绿，与 09:00 一致，内存回升，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 12:04 — Heartbeat (Sun 12-06, 12:04) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 505M / 🟢 backend 70m ERROR 0 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (13.9ms) / admin :8080/school-admin/ 200 (6.9ms) / portal :8081/portal/student 200 (2.2ms)
+🟢 14 容器全 Up，无非 Up
+🟢 内存 avail 505M（10:04 512M → 505M，稳定）；磁盘 76%（剩 9.0G）
+🟢 backend 近 70m ERROR/Exception = 0 — 午前非 batch 时段，#374 未触发（下一窗口预测今日 13:00 午膳 / 18:00 日报）
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1，无可派发任务
+🔴 PR #369 OPEN + mergeable=CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+📌 远端 5 个超期 feature 分支未变（i18n-lang-switch / leave-backend-3bugs-p0 / portal-basename-262 / remove-agents-menu-365 / schema-drift-lunch-notification）
+
+判定：全绿，与 10:04 一致，静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
