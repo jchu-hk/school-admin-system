@@ -1,3 +1,18 @@
+# 14:04 — Heartbeat (Sun 12-06, 14:04) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 511M / 🟡 #374 14:00 档复发 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend 200 (1.4ms) / admin 200 (3.7ms) / portal 200 (0.8ms)
+🟢 14 容器全 Up（cloudflared Exited 4mo / zen_kowalevski Created 为历史遗留）
+🟡 内存 avail 511M（13:04 501M → 511M 持平，无 swap，安全区）；磁盘 76%（剩 9.0G）
+🟡 backend 近 60m ERROR=1：#374 14:00 档复现 `LunchReminderScheduler 午膳变更自动拒绝: missing FROM-clause entry for table "change"`，按时刻表复发，未扩散到 API
+🔴 PR #369 OPEN + CONFLICTING（updated 2026-08-23，逾期 ~105 天）
+🟡 GH open=55，最新仍 #374 (10-04)，无新 P0/P1，无可派发任务
+
+判定：三端全绿、无新增故障 → 静默，不打断。
+Blocker（未变）：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 放宽 ④ 分支清理
+
+---
+
 # 13:04 — Heartbeat (Sun 12-06, 13:04) [🟢 三端全绿 / 🟢 14 容器 / 🟡 内存 501M / 🟡 #374 复发 1x/12h / 🔴 PR #369 CONFLICTING]
 
 🟢 三端全绿：backend 200 (4.8ms) / admin 200 (8.5ms) / portal 200 (1.0ms)
@@ -649,3 +664,20 @@ Needs input（累积未变）：① #374 修复授权（3 个定时任务受影�
 判定：全绿，与 10:04 一致，静默窗口，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
+
+# 14:04 — Heartbeat (Sun 12-06, 14:04) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 527M / 🔴 #374 13:00 触发 2 次 / 🔴 PR #369 CONFLICTING]
+
+🟢 三端全绿：backend :3000/api/health 200 (6.0ms) / admin :8080/school-admin/ 200 (8.0ms) / portal :8081/portal/student 200 (1.9ms)
+🟢 14 容器 Up（非 Up 仅 cloudflared Exited 4mo / zen_kowalevski Created 历史遗留）
+🟢 内存 avail 527M（12:04 505M → 527M 稳定）；磁盘 76%（剩 9.1G）
+🔴 #374 预测兑现：backend 近 90m ERROR = 2，均为 LunchReminderScheduler
+   · 13:00 午膳变更提醒 — column LunchChange.created_by does not exist
+   · 14:00 午膳变更自动拒绝 — missing FROM-clause entry for table "change"
+   与既有诊断一致（schema 漂移），无新增故障类型
+🟢 GH open = 55，最新仍 #374 (10-04)，无新 Issue、无新 P0/P1
+🔴 PR #369 OPEN + mergeable=CONFLICTING / DIRTY（updated 2026-08-23，逾期 ~105 天）
+📌 远端 5 个超期 feature 分支未变
+
+判定：无实质变化（#374 报错属已知问题按预测复现），静默窗口，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积未变）：① #374 修复授权（3 个定时任务受影响，今日已确认 2 次实际报错） ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 5 个超期 feature 分支清理
