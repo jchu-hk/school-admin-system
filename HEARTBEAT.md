@@ -22,3 +22,14 @@ Needs input（累积）：① #374 修复授权（cron 每小时报错中）② 
 🟡 frontend-v2:5173 无响应（000）— 非对外端点，admin:8080 正常，暂观察
 🟡 无新增 P0/P1 即时任务；#374 schema 漂移 cron 仍在（同前）
 判定：无实质变化 → 静默，不打扰用户。
+
+---
+
+## 21:00 — Heartbeat (Mon 12-07, 21:00)
+🟢 admin:8080 200；portal:8081 200；14 容器全 Up
+🟢 backend 近 70m ERROR = 0（#374 cron 未在近 70m 复现，较 19:00 的 2 条改善）
+🟢 内存 avail 549M（19:04 636M → 549M，仍在安全线）；磁盘 77%（9.0G 余量）
+🟢 GH：open 最新仍 #374（10-04），无新 P0/P1 即时任务；PR #369 仍 OPEN（逾 ~110 天）
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
