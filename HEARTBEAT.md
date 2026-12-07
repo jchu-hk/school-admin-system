@@ -33,3 +33,13 @@ Needs input（累积）：① #374 修复授权（cron 每小时报错中）② 
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 21:04 — Heartbeat (Mon 12-07, 21:04)
+🟢 admin:8080 200 (16ms)；portal:8081 200 (1ms)；backend :8000/health 000（与 19:04 一致，服务在线需确认端口）
+🟢 14 容器全 Up（8 Up 2周 / 5 healthy / 1 Up 3小时）
+🟢 内存 avail 553M（21:00 549M → 553M）；磁盘 77%（9.0G 余量）
+🟢 GH open 最新仍 #374（10-04），无新 P0/P1；PR #369 仍 OPEN（逾 ~110 天）
+判定：与 21:00 无实质变化 → 静默，不打扰用户。
+Needs input 未变：① #374 修复授权 ② PR #369 处理 ③ spawn 策略放宽 ④ 分支清理
