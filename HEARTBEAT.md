@@ -189,3 +189,17 @@ Needs input（累积，① 优先级↑）：① #374 修复授权 ② PR #369 �
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积，① 优先级↑）：① #374 修复授权 ② PR #369 决策 ③ spawn 放宽 ④ 分支清理
 
+
+---
+
+## 20:04 — Heartbeat (Tue 12-08, 20:04)
+🟢 三端全绿：backend :3000/api/health 200 (13ms) / admin:8080 200 (4.3ms) / portal:8081 200 (1.2ms)
+🟢 14 容器全 Up（无异常状态）
+🟢 内存 avail 520M（19:04 565M → 520M，安全线内）；磁盘 77%（9.0G 余量）
+🟢 backend 近 70m ERROR = 0（20:00 LunchReminder 未复现，#374 本小时未触发）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)；无新增 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，2026-08-20，逾期 ~110 天）
+🟢 本地 main 同步（78ad0480）；未提交改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，① 优先级↑）：① #374 修复授权 ② PR #369 决策 ③ spawn 放宽 ④ 分支清理
