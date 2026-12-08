@@ -1,28 +1,13 @@
 {
-  "lastPatrol": "2026-12-06T09:04:13+08:00",
-  "health": {
-    "backend": 200,
-    "admin": 200,
-    "portal": 200,
-    "frontend_root_404": "nginx 路由根路径返回404，/api/health 200，视为正常"
-  },
+  "lastPatrol": "2026-12-08T17:04:00+08:00",
+  "health": { "backend": 200, "admin": 200, "portal": 200 },
   "containersUp": 14,
-  "backendErrors12h": 0,
-  "memAvailableMb": 452,
-  "memory": {
-    "available": "452M",
-    "disk": "76% (9.0G free)",
-    "note": "内存偏低(452M可用/3.9G)，无swap，需关注"
-  },
+  "backendErrors65m": 0,
+  "memAvailableMb": 500,
+  "memory": { "available": "500M", "disk": "77% (9.0G free)" },
   "ghOpenIssues": 55,
-  "pr369": "OPEN / UNKNOWN (hist. CONFLICTING)",
-  "blockers": [
-    "capabilities=none, main only, allowAny=false — cannot spawn DEV/QA/DEVOPS"
-  ],
-  "needsInput": [
-    "#374 schema drift fix auth",
-    "PR #369 rebase/close",
-    "spawn policy relax",
-    "4 overdue feature branch cleanup"
-  ]
+  "openPRs": 1,
+  "pr369": "OPEN (stale ~107d)",
+  "blockers": ["capabilities=none, main only, allowAny=false — cannot spawn DEV/QA/DEVOPS"],
+  "needsInput": ["#374 schema drift fix auth", "PR #369 rebase/close", "spawn policy relax", "4 overdue feature branch cleanup"]
 }
