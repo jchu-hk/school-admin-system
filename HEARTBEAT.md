@@ -203,3 +203,27 @@ Needs input（累积，① 优先级↑）：① #374 修复授权 ② PR #369 �
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积，① 优先级↑）：① #374 修复授权 ② PR #369 决策 ③ spawn 放宽 ④ 分支清理
+
+## 21:00 — Heartbeat (Tue 12-08, 21:00)
+🟢 三端全绿：backend:3000/api/health 200 / admin:8080 200 (8.8ms) / portal:8081 200 (0.9ms)
+🟢 14 容器全 Up，无非 Up
+🟢 内存 avail 539M（早 551M → 539M，安全线内）；磁盘 77%（9.0G 余量）
+🟢 GH open 最新仍 #374（10-04），无新增 Issue；无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，更新 2026-08-20，逾 ~110 天）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 21:04 — Heartbeat (Tue 12-08, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (57ms) / admin:8080 200 (4.4ms) / portal:8081 200 (0.8ms)
+🟢 14 容器 Up（8 Up 2周 / 5 healthy / 1 Up 27h；非 Up：zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 494M（21:00 539M → 494M，安全线内）；磁盘 77%（9.0G 余量）
+🟢 backend 近 70m ERROR = 0（#374 LunchReminder 本小时未复现）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)；P0/P1 均为 M2-M4 规划型 feature，无可派发即时任务
+🔴 PR #369 仍 OPEN（updated 2026-08-23，逾期 ~107 天），唯一 open PR
+🟢 本地 main ahead 2（未推送 heartbeat 提交）；未提交改动仅 HEARTBEAT.md
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
