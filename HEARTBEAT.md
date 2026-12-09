@@ -405,3 +405,15 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+## 19:00 — Heartbeat (Wed 12-09, 19:00) [🟢 三端全绿 / 🟢 14 容器 / 🟢 ERROR 0]
+🟢 backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器全 Up；内存 avail 794M（14:00 607M → 794M）；磁盘 77%（8.9G 余）
+🟢 backend 近 60m ERROR = 0（#374 整点 cron 本轮未复现，较 14:00 改善）
+🟢 GH open=55，最新仍 #374；无新增 Issue / 无 new P0/P1 即时任务
+🔴 PR #369 OPEN，逾 ~111 天（唯一 open PR）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
