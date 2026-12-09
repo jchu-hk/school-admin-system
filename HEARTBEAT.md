@@ -58,6 +58,32 @@ Needs input（累积）：① #374 修复授权 ② PR #369 处理 ③ spawn 策
 
 ---
 
+## 13:04 — Heartbeat (Wed 12-09, 13:04)
+🟢 admin:8080 200 (9ms)；portal:8081 200 (1.5ms)；:9000 401（服务在线）；14 容器全 Up
+🟢 内存 used 3359M / avail 552M；磁盘 77%（9.0G 余量）
+🟡 backend 近 3h ERROR=1：13:00 LunchReminderScheduler `column LunchChange.created_by does not exist`（#374 已知 schema 漂移，每日 cron 触发一次，非新增）
+🟢 GH open 最新仍 #374（10-04）；12-08 以来新增 Issue = 0；PR 仅 #369 仍 OPEN（逾 ~111 天）
+🟢 本地 main 与 origin 同步；未提交改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 10:04 — Heartbeat (Wed 12-09, 10:04)
+🟢 admin:8080 200；portal:8081 200；14 容器全 Up（postgres healthy / backend Up 2周）
+🟡 backend :8000/api/health 000（与 12-07 起一致，容器在跑但该探测口不通；admin/portal 正常，非对外影响）
+🟢 内存 used 3421M / avail 490M（偏低但可用）；磁盘 77%（8.9G 余量）
+🟢 backend 近 6h ERROR/FATAL = 0（#374 cron 未复现）；9000 响应 401（服务在线）
+🟢 GH open 最新仍 #374（10-04）；12-08 以来新增 Issue = 0
+🔴 PR #369 仍 OPEN（逾 ~110 天）
+🟢 本地 main 与 origin 同步；改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
 ## 09:03 — Heartbeat (Tue 12-08, 09:03)
 🟢 三端全绿：backend :3000/api/health 200 (51ms) / admin:8080 200 (11ms) / portal:8081 200 (0.8ms)
 🟢 14 容器全 Up（5 healthy）；内存 avail 509M（07:00 551M → 509M，安全线内）；磁盘 77%（9.0G 余量）
@@ -224,6 +250,95 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 🟢 GH open=55，最新仍 #374 (P1, 10-04)；P0/P1 均为 M2-M4 规划型 feature，无可派发即时任务
 🔴 PR #369 仍 OPEN（updated 2026-08-23，逾期 ~107 天），唯一 open PR
 🟢 本地 main ahead 2（未推送 heartbeat 提交）；未提交改动仅 HEARTBEAT.md
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+## 07:00 — Patrol (Wed 12-09)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器运行中（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 577M；磁盘 77%（9.0G 余）；backend 近 70m ERROR = 0
+🟢 GH open=55，最新仍 #374（10-04）；P0/P1 均为 M2–M4 规划型 feature，无可启动即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，逾 ~111 天）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+## 08:04 — Heartbeat (Wed 12-09, 08:04)
+🟢 三端全绿：backend:3000/api/health 200 (36ms) / admin:8080 200 (7ms) / portal:8081 200 (1ms)
+🟢 14 容器全 Up，无非 Up；内存 avail 528M；磁盘 77%（9.0G 余量）
+🟢 backend 近 70m ERROR = 0（#374 cron 本次未复现）
+🟢 GH open=55，最新仍 #374（10-04），无新增 Issue；无可派发即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 2026-08-23，逾期 ~108 天）
+📝 更正：backend 端口为 3000（此前巡检误用 :8000 → 000 属探测端口错误，非服务异常）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 09:00 — Heartbeat (Wed 12-09, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (4ms) / admin:8080 200 (2.8ms) / portal:8081 200 (1.7ms)
+🟢 14 容器全 Up（5 healthy：ai-sre/postgres/redis/opa/kafka）；内存 avail 503M（08:04 528M → 503M，安全线内）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR = 0（#374 cron 本小时未复现）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)，无新增 Issue；P0/P1 均为规划型/待授权事项，无可派发即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch #367 #368 #366，updated 2026-08-23，逾 ~109 天），唯一 open PR
+🟢 本地 main（9529f6d5）；改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 09:04 — Heartbeat (Wed 12-09, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (8ms) / admin:8080 200 (1.6ms) / portal:8081 200 (1.4ms)
+🟢 14 容器全 Up，无非 Up；磁盘 77%（8.9G 余量）
+🟡 内存 avail 418M（09:00 503M → 418M 下降 85M，仍在水位线以上，下轮若 <300M 则排查）
+🟢 backend 近 70m ERROR = 0（#374 cron 本小时未复现）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)；无新增 Issue，无可派发即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch #367 #368 #366，updated 2026-08-23，逾 ~109 天），唯一 open PR
+🟢 本地 main 与 origin 同步；未提交改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。内存下降单独观察。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 09:04+ — Heartbeat (Wed 12-09, 09:04, 复检)
+🟢 三端全绿：backend :3000/api/health 200 (3.3ms) / admin:8080 200 (0.7ms) / portal:8081 200 (0.8ms)
+🟢 14 容器全 Up；`docker ps -a` 非 Up 仅 2 个历史残留（zen_kowalevski Created、cloudflared Exited 4 月），非本次异常
+🟢 内存 avail 487M（09:04 418M → 487M，回升，水位线以上）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR = 0
+🟢 GH open=55，最新 #374 (P1, 10-04)；无新增 Issue
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch），逾 ~109 天，唯一 open PR
+判定：与 09:04 巡检一致，无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 11:04 — Heartbeat (Wed 12-09, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (6.5ms) / admin:8080 200 (4.1ms) / portal:8081 200 (0.9ms)
+🟢 14 容器全 Up；无非 Up（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟡 内存 avail 543M（09:04 487M → 543M 回升；used 3367M）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR = 0（#374 cron 本小时未复现）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 2026-08-23，逾 ~110 天），唯一 open PR
+🟢 本地 main（9529f6d5）；未提交改动仅 HEARTBEAT.md + patrol 笔记
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 12:04 — Heartbeat (Wed 12-09, 12:04)
+🟢 三端全绿：backend :3000/api/health 200 (8ms) / admin:8080 200 (4.6ms) / portal:8081 200 (0.6ms)
+🟢 14 容器全 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟡 内存 avail 554M（11:04 543M → 554M）；used 3357M；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR = 0（#374 cron 本小时未复现）
+🟢 GH open 最新仍 #374 (P1, 10-04)；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 2026-08-23，逾 ~110 天），唯一 open PR
+🟢 本地 main（9529f6d5）；未提交改动仅 HEARTBEAT.md + patrol 笔记
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
