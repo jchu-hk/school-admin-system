@@ -441,3 +441,17 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 21:00 — Heartbeat (Wed 12-09, 21:00)
+🟢 三端全绿：backend:3000/api/health 200 (20ms) / admin:8080 200 (4ms) / portal:8081 200 (0.7ms)
+🟢 14 容器全 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 used 3295M / avail 616M（20:04 641M → 616M，充足）；磁盘 77%（8.9G 余量）
+🟢 backend 近 60m ERROR/FATAL = 0（#374 LunchReminder 整点未复现，连续第 2 小时干净）
+🟢 GH open=30（昨日 55 已降），最新仍 #374 (P1, 10-04)；新增 Issue = 0，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 08-23，逾 ~108 天），唯一 open PR
+🟢 工作区干净（aabeed75），无未提交改动
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
