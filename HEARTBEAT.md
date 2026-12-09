@@ -417,3 +417,27 @@ Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn 
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
 
 ---
+
+## 19:04 — Heartbeat (Wed 12-09, 19:04)
+🟢 三端全绿：backend:3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器全 Up，无非 Up
+🟢 内存 avail 676M（19:00 794M → 676M，仍在安全线）；磁盘 77%（8.9G 余量）
+🟢 GH open 最新仍 #374（10-04）；无新增 Issue；assigned 0
+🔴 PR #369 fix/i18n-lang-switch 仍 OPEN（updated 08-23，逾 ~111 天）
+🟢 本地 main 与 origin 同步，无未提交改动
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 20:04 — Heartbeat (Wed 12-09, 20:04)
+🟢 三端全绿：backend:3000/api/health 200 (4ms) / admin:8080 200 (4ms) / portal:8081 200 (0.9ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 641M（19:04 676M → 641M，充足）；磁盘 77%（8.9G 余量）
+🟢 GH open 最新仍 #374（P1, 10-04）；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 08-23，逾 ~111 天），唯一 open PR
+🟢 本地改动仅 HEARTBEAT.md
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
