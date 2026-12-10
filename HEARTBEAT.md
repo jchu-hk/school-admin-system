@@ -1,3 +1,17 @@
+## 21:00 — Heartbeat (Thu 12-10, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (14ms) / admin:8080 200 (3.7ms) / portal:8081 200 (0.9ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 527M（20:04 534M → 527M，安全线内）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 / attendance schema 漂移本轮均未复现）
+🟢 GH open 最新仍 #374 (P1, 10-04)；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 08-23，滞留 ~109 天），唯一 open PR
+🟢 工作区干净（b189a4c6 chore: heartbeat 20:04）
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration 收敛）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
 ## 20:04 — Heartbeat (Thu 12-10, 20:04)
 🟢 三端全绿：backend :3000 200 (4.7ms) / admin:8080 200 (6.3ms) / portal:8081 200 (1.7ms)
 🟢 容器 Up 正常；非 Up 仅历史残留（非本系统）
