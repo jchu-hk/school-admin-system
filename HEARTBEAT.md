@@ -502,3 +502,17 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 10:04 — Heartbeat (Thu 12-10, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin:8080 200 (4.4ms) / portal:8081 200 (1ms)
+🟢 14 容器全 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 475M（10:00 483M → 475M，安全线内）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（容器名 school-admin-backend，直接日志复查干净；#374 连续第七轮未复现）
+🟢 GH open=55，最新仍 #374 (P1, 10-04)；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 2026-08-23，逾 ~109 天），唯一 open PR
+🟢 本地 main 领先 origin 3（heartbeat 提交待推）；未提交改动仅 HEARTBEAT.md
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
