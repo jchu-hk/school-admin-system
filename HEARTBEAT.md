@@ -530,3 +530,15 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 14:00 — Patrol (Thu 12-10, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前）
+🟢 内存 avail 670M；磁盘 77%（8.9G 余量）
+🟢 GH open=55，24h 新增/更新 = 0，最新仍 #374 (P1, 10-04)；无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~109 天）
+🟠 #374 复现：近 70m ERROR=4 — 13:00「LunchChange.created_by 不存在」、14:00「missing FROM-clause entry for table "change"」；每小时整点 cron 失败，较 10:04 干净结论为实质变化
+判定：有实质变化 → 已发简报。Blocker 未变：capabilities=none → 无法 spawn。
+Needs input：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
