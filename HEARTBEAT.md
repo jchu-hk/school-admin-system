@@ -1,3 +1,17 @@
+## 20:04 — Heartbeat (Thu 12-10, 20:04)
+🟢 三端全绿：backend :3000 200 (4.7ms) / admin:8080 200 (6.3ms) / portal:8081 200 (1.7ms)
+🟢 容器 Up 正常；非 Up 仅历史残留（非本系统）
+🟢 内存 avail 534M（15:04 563M → 534M，安全线内）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 本轮未复现）
+🟢 GH open 最新仍 #374 (P1, 10-04)；24h 无新增，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，updated 08-23，滞留 ~109 天），唯一 open PR
+🟢 本地 main 领先 origin 待推（heartbeat 提交累积）；工作区待提交 HEARTBEAT.md
+判定：无新增变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
 ## 15:04b — Heartbeat (Thu 12-10, 15:04)
 🟢 三端全绿：backend :3000/api/health 200 (7.1ms) / admin:8080 200 (3.8ms) / portal:8081 200 (0.6ms)
 🟢 14 容器 Up / 16 总；非 Up 仅 2 历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
