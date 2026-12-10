@@ -1,3 +1,24 @@
+## 08:04 — Heartbeat (Thu 12-10, 08:04)
+🟢 三端全绿：backend /api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器全 Up；内存 avail 630M（649M → 630M）；磁盘 77%（8.9G 余）
+🟢 backend 近 60m ERROR = 0（#374 连续四轮未复现）
+🟢 GH open=55，最新仍 #374；无新 P0/P1 即时任务；PR #369 仍 OPEN
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+判定：无实质变化 → 静默。
+
+---
+
+## 07:00 — Heartbeat (Thu 12-10, 07:00)
+🟢 三端全绿：backend /api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器全 Up；内存 avail 649M（昨 527M → 649M）；磁盘 77%（8.9G 余）
+🟢 backend 近 70m ERROR = 0（#374 cron 连续三轮未复现）
+🟢 GH open=55，最新仍 #374；无新 P0/P1 即时任务；PR #369 仍 OPEN（逾 ~112 天）
+Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+判定：无实质变化 → 静默，不打扰用户。
+Needs input（累积）：① #374 修复授权 ② PR #369 处理 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
 # 19:00 — Heartbeat (Mon 12-07, 19:00) [🟢 三端全绿 / 🟢 14 容器 / 🟢 内存 596M / 🟡 backend 70m ERROR 2（#374 cron）/ 🔴 PR #369 OPEN]
 
 🟢 三端全绿：backend 200 (6ms) / admin:8080 200 (4.2ms) / portal:8081 200 (1.1ms)
