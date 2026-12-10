@@ -598,3 +598,29 @@ Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ sp
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 修复授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 19:00 — PM Patrol (Thu 12-10, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 容器全部 Up（无异常）；内存 avail 602M；磁盘 77%（8.9G 余）
+🟢 GH open=55，无新增 Issue（12-01 后 0 条），最新仍 #374；无新 P0/P1
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~109 天），唯一 open PR
+🟠 **新错误源**：18:00 DailyReportService — `column AttendanceDailyReport.school_id does not exist` / `attendance_daily_reports.school_id 不存在`（2 条）
+  → 与 #374 同属 schema 漂移（entity 有列、migration 缺列），但为**另一张表**，此前未记录
+判定：有实质变化 → 已简报。Blocker 未变：capabilities=none → 无法 spawn DEV/QA/DEVOPS。
+Needs input：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id，一次 migration 收敛）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
+## 19:04 — Heartbeat (Thu 12-10, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (40ms) / admin:8080 200 (4.5ms) / portal:8081 200 (1.4ms)
+🟢 14 容器 Up / 16 总；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 587M（17:04 590M → 587M）；磁盘 77%（8.9G 余量）
+🟠 backend 近 70m ERROR = 2：均为 18:00 DailyReportService `AttendanceDailyReport.school_id 不存在` / `attendance_daily_reports.school_id` — 与 19:00 patrol 同源（attendance 表 schema 漂移，第二张表），未扩散 API，无新增
+🟢 GH open 最新仍 #374 (P1, 10-04)；无新增 Issue，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n，updated 08-23，滞留 ~109 天），唯一 open PR
+🟢 本地 main ahead 10（heartbeat/patrol 提交待推）；改动仅 HEARTBEAT.md + pm-patrol 笔记 + 新建 daily note
+判定：与 19:00 patrol 无新增变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration 收敛）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
