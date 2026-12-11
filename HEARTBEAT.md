@@ -1,3 +1,17 @@
+## 09:04 — Heartbeat (Fri 12-11, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (14ms) / admin:8080 200 (4.4ms) / portal:8081 200 (1.1ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+⚠️ 内存 avail 372M（08:04 497M → 372M，1h 内降 125M，仍在安全线但趋势需关注）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟢 工作区干净（822c23c0 chore: daily report 09:00）
+判定：无实质变化 → 静默。内存下降单点观察，若下轮继续跌破 300M 再报用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+
 ## 09:00 — Daily Report (Fri 12-11, 09:00)
 📤 每日状态汇报已发送（微信）。要点：55 open Issues（assigned=0，无 in-progress）/ #374 schema 漂移（含 attendance_daily_reports.school_id）/ PR #369 滞留 ~113 天卡 i18n #366-368 / spawn 不可用为唯一硬阻塞。
 🟢 三端全绿 backend:3000 200 / admin:8080 200 / portal:8081 200；14 容器 Up；近 70m ERROR/FATAL = 0；工作区干净。
