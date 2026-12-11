@@ -1,3 +1,16 @@
+## 14:04 — Heartbeat (Fri 12-11, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (54ms) / admin:8080 200 (5.4ms) / portal:8081 200 (0.9ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 495M（12:04 600M → 495M，仍安全）；磁盘 77%（8.9G 余量）
+⚠️ backend 近 70m ERROR = 2，均为 #374 已知 LunchReminderScheduler 报错（13:00 column LunchChange.created_by does not exist / 14:00 missing FROM-clause entry for table "change"）→ 不是新故障
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟡 工作区改动：HEARTBEAT.md、heartbeat-state.json、memory/pm-patrol-2026-12-11.md（本人日志/状态）
+判定：故障模式未变（#374 已知），其余与上轮一致 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
 ## 12:04 — Heartbeat (Fri 12-11, 12:04)
 🟢 三端全绿：backend :3000/api/health 200 (7.3ms) / admin:8080 200 (4.0ms) / portal:8081 200 (0.9ms)
 🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
@@ -768,3 +781,15 @@ Needs input（累积）：① schema 漂移总修授权（#374 + attendance_dail
 判定：状态与近况一致，仅 #374 整点报错复现 → 静默（不重复告警）。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权（#374 LunchChange.created_by + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并或关闭 ③ spawn 策略放宽 ④ 分支清理
+
+## 14:00 — PM Patrol (Fri 12-11, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up；内存 avail 651M；磁盘 77%（8.9G 余）
+🟠 backend 近 70m ERROR = 2（lunch cron）：13:00 `LunchChange.created_by 不存在`；14:00 `missing FROM-clause entry for table "change"`
+🔎 **根因确认（新）**：#374 修复 commit `ecffe531`(10-04) 已在 main，但
+  ① 运行容器未重部署 — dist 仍是 buggy `change.status`，容器 StartedAt 11-19 早于修复；
+  ② migration `FixLunchAndNotificationSchemaDrift` 未执行 — `lunch_changes` 缺 created_by。
+  → 代码+migration 双双未落地，故修复后仍每小时报错。**非重复告警，是部署漂移。**
+🟢 GH：无新增 P0/P1，最新仍 #374；🔴 PR #369 仍 OPEN（~113 天）
+判定：实质新发现 → 简报。Blocker 不变：capabilities=none → 无法 spawn。
+Needs input（更新）：① 授权重建部署 backend + 执行 pending migration ② PR #369 rebase/关 ③ spawn 放宽 ④ 分支清理
