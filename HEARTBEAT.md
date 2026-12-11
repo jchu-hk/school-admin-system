@@ -1,3 +1,10 @@
+## 09:00 — Daily Report (Fri 12-11, 09:00)
+📤 每日状态汇报已发送（微信）。要点：55 open Issues（assigned=0，无 in-progress）/ #374 schema 漂移（含 attendance_daily_reports.school_id）/ PR #369 滞留 ~113 天卡 i18n #366-368 / spawn 不可用为唯一硬阻塞。
+🟢 三端全绿 backend:3000 200 / admin:8080 200 / portal:8081 200；14 容器 Up；近 70m ERROR/FATAL = 0；工作区干净。
+Needs input（已向用户逐条列出可选方案）：① schema 漂移总修 ② PR #369 rebase/关闭 ③ spawn 放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 08:04 — Heartbeat (Fri 12-11, 08:04)
 🟢 三端全绿：backend :3000/api/health 200 (72ms) / admin:8080 200 (5ms) / portal:8081 200 (1.7ms)
 🟢 容器：非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前）
