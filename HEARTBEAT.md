@@ -840,3 +840,26 @@ Needs input（累积）：① schema 漂移总修授权（#374 LunchChange.creat
 🟢 GH：无新增 P0/P1，最新仍 #374；🔴 PR #369 仍 OPEN（~113 天）
 判定：实质新发现 → 简报。Blocker 不变：capabilities=none → 无法 spawn。
 Needs input（更新）：① 授权重建部署 backend + 执行 pending migration ② PR #369 rebase/关 ③ spawn 放宽 ④ 分支清理
+
+## 19:00 — PM Patrol (Fri 12-11, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up；内存 avail 501M；磁盘 77%（8.9G 余）
+🟠 backend 近 70m ERROR = 2：18:00 DailyReportService `attendance_daily_reports.school_id 不存在`（#374 已知 schema 漂移，未扩散）
+🟢 GH：无近 24h 新增/更新；无新 P0/P1；无可启动未指派任务
+🔴 PR #369 仍 OPEN（滞留 ~111 天），唯一 open PR
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 部署+migration 授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
+## 20:04 — Heartbeat (Fri 12-11, 20:04)
+🟢 三端全绿：backend :3000/api/health 200 (14ms) / admin:8080 200 (5.3ms) / portal:8081 200 (2.0ms)
+🟢 14 容器 Up；无非 Up（zen_kowalevski/cloudflared 已不在列表）
+🟢 内存 avail 559M（18:00 456M → 559M 回升）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（18:00 DailyReportService 整点报错未复现）
+🟢 GH：无新增 Issue，open 最新仍 #374 (P1, 10-04)；无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟢 工作区改动仅 HEARTBEAT.md + pm-patrol 笔记；本地 main 领先 origin 12
+判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
