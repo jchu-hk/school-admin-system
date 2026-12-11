@@ -1,3 +1,16 @@
+## 15:04 — Heartbeat (Fri 12-11, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (8ms) / admin:8080 200 (11ms) / portal:8081 200 (1.3ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 503M（14:04 495M → 503M）；磁盘 77%（8.9G 余量）
+⚠️ backend 近 70m ERROR = 1，为 #374 已知 LunchReminderScheduler 报错（14:00 missing FROM-clause entry for table "change"）→ 非新故障
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟡 工作区改动：heartbeat-state.json、memory/pm-patrol-2026-12-11.md（本人日志/状态）
+判定：故障模式未变（#374 已知），其余与上轮一致 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
 ## 14:04 — Heartbeat (Fri 12-11, 14:04)
 🟢 三端全绿：backend :3000/api/health 200 (54ms) / admin:8080 200 (5.4ms) / portal:8081 200 (0.9ms)
 🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
