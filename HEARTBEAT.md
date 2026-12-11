@@ -1,3 +1,15 @@
+## 21:04 — Heartbeat (Fri 12-11, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (73ms) / admin:8080 200 (4.7ms) / portal:8081 200 (1.1ms)
+🟢 14 容器 Up；内存 avail 531M（21:00 554M → 531M）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 cron 本轮未复现）
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟢 工作区干净（96f00e28 chore: heartbeat 21:00）
+判定：与上轮无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
 ## 21:00 — Heartbeat (Fri 12-11, 21:00)
 🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin:8080 200 (9.4ms) / portal:8081 200 (1.6ms)
 🟢 14 容器 Up；内存 avail 554M（18:00 456M → 554M 回升）；磁盘 77%（8.9G 余量）
