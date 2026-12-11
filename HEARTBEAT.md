@@ -1,3 +1,11 @@
+## 18:00 — Daily Report (Fri 12-11, 18:00)
+📤 每日状态汇报（下午场）已发送（微信）。要点：全天 GH 更新/关闭 = 0，55 open Issues / assigned=0 / 无 in-progress；PR #369 仍滞留 ~113 天；spawn 不可用为唯一硬阻塞（交付侧全天零推进）。
+⚠️ backend 近 70m ERROR = 2：18:00 DailyReportService 整点复发 `AttendanceDailyReport.school_id 不存在` / `column "school_id" of relation "attendance_daily_reports" does not exist` — #374 同源 schema 漂移，整点刷新失败。
+🟢 三端全绿 backend:3000 200 / admin:8080 200 / portal:8081 200；14 容器 Up；mem avail 456M；disk 77%。
+Needs input（已列原因+可选项）：① schema 漂移总修 ② PR #369 rebase/关闭 ③ spawn 放宽（关键）④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 17:04 — Heartbeat (Fri 12-11, 17:04)
 🟢 三端全绿：backend :3000/api/health 200 (33ms) / admin:8080 200 (3.7ms) / portal:8081 200 (0.8ms)
 🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
