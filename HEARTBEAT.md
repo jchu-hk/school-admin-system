@@ -1,3 +1,15 @@
+## 21:00 — Heartbeat (Fri 12-11, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin:8080 200 (9.4ms) / portal:8081 200 (1.6ms)
+🟢 14 容器 Up；内存 avail 554M（18:00 456M → 554M 回升）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（18:00 DailyReportService school_id 报错本轮未复现）
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟢 工作区干净（25345d96 chore: heartbeat 20:04）
+判定：与上轮无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+---
 ## 18:00 — Daily Report (Fri 12-11, 18:00)
 📤 每日状态汇报（下午场）已发送（微信）。要点：全天 GH 更新/关闭 = 0，55 open Issues / assigned=0 / 无 in-progress；PR #369 仍滞留 ~113 天；spawn 不可用为唯一硬阻塞（交付侧全天零推进）。
 ⚠️ backend 近 70m ERROR = 2：18:00 DailyReportService 整点复发 `AttendanceDailyReport.school_id 不存在` / `column "school_id" of relation "attendance_daily_reports" does not exist` — #374 同源 schema 漂移，整点刷新失败。
