@@ -756,3 +756,15 @@ Needs input：① schema 漂移总修授权（#374 + attendance_daily_reports.sc
 判定：与 19:00 patrol 无新增变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration 收敛）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理
+
+## 13:04 — Heartbeat (Fri 12-11, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (0.02s) / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 592M；磁盘 77%（8.9G 余量）
+⚠️ backend 近 70m ERROR = 1：13:00 LunchReminderScheduler「column LunchChange.created_by does not exist」→ #374 schema 漂移复现（每小时整点触发，属已知问题）
+🟢 GH：open 仍 #374 (P1)、#373 (P2)、#368 (P1 但 PR #369 已待合)；无新增/更新，无即时任务
+🔴 PR #369 仍 OPEN（updated 08-23，滞留 ~110 天），唯一 open PR
+🟢 工作区干净（ad820cfc chore: heartbeat 12:04）
+判定：状态与近况一致，仅 #374 整点报错复现 → 静默（不重复告警）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 LunchChange.created_by + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并或关闭 ③ spawn 策略放宽 ④ 分支清理
