@@ -1,3 +1,26 @@
+## 08:04 — Heartbeat (Sat 12-12, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin:8080 200 (4.1ms) / portal:8081 200 (1.4ms)
+🟢 14 容器全部 Up；内存 avail 573M（21:04 533M → 573M 回升）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 整点 cron 未复发）
+🟢 GH：open 55 无新增/更新，最新仍 #374 (P1, 10-04)；assigned=0，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23 更新，滞留 ~111 天），唯一 open PR — 覆盖 #366/#367/#368
+🟡 工作区：HEARTBEAT.md 已改 + memory/pm-patrol-2026-12-12.md 未跟踪（均为巡检产物）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭（可一次性修掉 3 个 P1/P2 i18n issue）③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 07:00 — Heartbeat (Sat 12-12, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (7.0ms) / admin:8080 200 (7.6ms) / portal:8081 200 (2.0ms)
+🟢 14 容器全部 Up；内存 avail 533M（21:04 531M → 533M）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 整点 cron 本轮未复发）
+🟢 GH：open 最新仍 #374 (P1, 10-04)；无新增/更新，assigned=0，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20 开，滞留 ~114 天），唯一 open PR — 覆盖 #366/#367/#368
+🟡 工作区有未提交改动：2fe6e846 chore: dashboard rebuild（非 heartbeat 提交，待纳入下一次提交）
+判定：无实质变化 → 静默，不打扰用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（agents/ 下有 DEV/QA/DEVOPS 定义但不可调度）。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭（可一次性修掉 3 个 P1/P2 i18n issue）③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
 ## 21:04 — Heartbeat (Fri 12-11, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (73ms) / admin:8080 200 (4.7ms) / portal:8081 200 (1.1ms)
 🟢 14 容器 Up；内存 avail 531M（21:00 554M → 531M）；磁盘 77%（8.9G 余量）
