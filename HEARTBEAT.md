@@ -1,3 +1,16 @@
+## 14:04 — Heartbeat (Sat 12-12, 14:04)
+🟢 三端全绿：backend :3000 200 (3.3ms) / admin:8080 200 (1.3ms) / portal:8081 200 (1.2ms)
+🟢 14 容器 Up；非 Up 仅历史残留（zen_kowalevski Created、cloudflared Exited 4月前，非本系统）
+🟢 内存 avail 589M（13:04 570M → 589M 回升）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（13:00 LunchReminderScheduler 报错未再扩散）
+🟢 GH：open 最新仍 #374 (P1, 10-04)，无新增/更新；#366/#367/#368 (i18n) 仍 open，无 P0/P1 即时任务
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23 更新，滞留 ~111 天），唯一 open PR — 覆盖 #366/#367/#368
+🟡 工作区：HEARTBEAT.md + memory/pm-patrol-2026-12-12.md 改动（巡检产物）
+判定：故障模式未变，无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
 ## 13:04 — Heartbeat (Sat 12-12, 13:04)
 🟢 三端全绿：backend :3000 200 (4.7ms) / admin:8080 200 (4.2ms) / portal:8081 200 (0.8ms)
 🟢 14 容器 Up；非 Up 仅历史残留（cloudflared Exited 4月前、zen_kowalevski Created，非本系统）
@@ -961,3 +974,13 @@ Needs input（累积）：① #374 部署+migration 授权 ② PR #369 rebase/�
 判定：无新增 P0/P1、无实质变化 → 静默，不打扰用户。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id）② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 14:00 — PM Patrol (Sat 12-12, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up；内存 avail 671M（07:00 533M↑）；磁盘 77%（8.9G）
+🟠 backend 近 70m ERROR = 2：13:00 `LunchChange.created_by 不存在`、14:00 `missing FROM-clause entry for table "change"` → #374 整点复现（部署+migration 漂移，已知）
+🟢 GH：无新增/更新；最新仍 #374 (P1)；assigned=0；无可启动任务
+🔴 PR #369 仍 OPEN（~115 天），唯一 open PR
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 部署+migration 授权 ② PR #369 rebase/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ 工作区 uncommitted dashboard 改动处置
