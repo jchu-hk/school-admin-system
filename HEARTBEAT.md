@@ -1,3 +1,17 @@
+## 08:04 — Heartbeat (Sun 12-13, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (2ms) / admin:8080 200 (4.3ms) / portal:8081 200 (2.2ms)
+🟢 14 容器全部 Up，无非 Up
+🟢 内存 avail 550M（07:00 539M → 550M）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 整点 cron 未复发）
+🟢 GH：open 55，最新仍 #374 (P1)；近 24h 无 issue 更新，assignees 全空
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch），唯一 open PR，滞留 ~116 天
+🟢 工作区干净（9ee3e7f0 chore: dashboard rebuild，构建产物）
+判定：故障模式未变，无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 07:00 — Heartbeat (Sun 12-13, 07:00)
 🟢 三端全绿：backend :3000 200 (8.5ms) / admin:8080 200 (8.5ms) / portal:8081 200 (5.2ms)
 🟢 14 容器 Up（5 healthy），无非 Up
