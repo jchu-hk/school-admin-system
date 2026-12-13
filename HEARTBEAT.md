@@ -1,3 +1,17 @@
+## 10:04 — Heartbeat (Sun 12-13, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (6.3ms) / admin:8080 200 (5.2ms) / portal:8081 200 (2.2ms)
+🟢 14 容器 running（非 Up 仅 zen_kowalevski=Created、cloudflared=Exited 4月前，非本系统）
+🟢 内存 avail 542M（09:00 430M → 542M 回升，脱离缓降趋势）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 整点 cron 本轮未复发）
+🟢 GH：open 55，最新仍 #374 (P1, 10-04)；无新增/更新，assignees 全空
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23 更新，滞留 ~112 天），唯一 open PR — 覆盖 #366/#367/#368
+🟢 工作区干净（ee1372ea chore: heartbeat 09:00）
+判定：故障模式未变，无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:00 — Heartbeat (Sun 12-13, 09:00)
 🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
 🟢 14 容器 running（无非 Up 业务容器；zen_kowalevski=Created 空壳、cloudflared=4个月前 Exited，均非本系统）
