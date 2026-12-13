@@ -1143,3 +1143,15 @@ Needs input（累积）：① schema 漂移总修授权（#374 + attendance_dail
 判定：故障模式未变，无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 12:04 — Heartbeat (Sun 12-13, 12:04)
+🟢 三端全绿：backend :3000/api/health 200 (6.2ms) / admin:8080 200 (4.1ms) / portal:8081 200 (1.8ms)
+🟢 14 容器 running（非 Up 仅 zen_kowalevski=Created、cloudflared=Exited 4月前，非本系统）
+🟢 内存 avail 544M（10:04 542M → 持平）；磁盘 77%（8.9G 余量）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 整点 cron 本轮未复发）
+🟢 GH：open 55，最新仍 #374 (P1, 10-04)；无新增/更新，assignees 全空
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23 更新，滞留 ~112 天），唯一 open PR — 覆盖 #366/#367/#368
+🟢 工作区干净（bc904116 chore: heartbeat 11:04）
+判定：故障模式未变，无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
