@@ -1425,3 +1425,16 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 19:04 — Heartbeat (Mon 12-14, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin:8080 200 (0.9ms) / portal:8081 200 (0.6ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 618M（19:00 670M ↓，安全线内）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（19:00 那次已滑出窗口，整点复发点 20:00 待观察）
+🟢 GH：最新仍 #374 (10-04)；无新增/更新
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20 创建），唯一 open PR，滞留 ~116 天
+🟢 工作区：HEAD 0be001a8（19:00 patrol 提交），无未提交改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
