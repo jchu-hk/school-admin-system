@@ -1,3 +1,16 @@
+## 14:00 — PM Patrol (Mon 12-14, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 内存 avail 672M（12:04 585M ↑）；磁盘 77%（8.8G）
+🔴 backend 70m ERROR = 2：#374 每小时准点复发（13:00 created_by 缺失 / 14:00 午膳自动拒绝 SQL 错误）
+🟢 GH：open 55（P0 29 / P1 16），无新增/更新；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch），唯一 open PR，滞留 ~116 天
+🟢 工作区：HEAD 337a63c8；仅 memory 改动
+判定：#374 由「偶发」升级为「每小时必现」→ 已升级提醒；其余无实质变化。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 12:04 — Heartbeat (Mon 12-14, 12:04)
 🟢 三端全绿：backend :3000/api/health 200 (12.7ms) / admin:8080 200 (4.1ms) / portal:8081 200 (1.0ms)
 🟢 内存 avail 585M（11:04 574M ↑）；磁盘 77%（8.8G）
