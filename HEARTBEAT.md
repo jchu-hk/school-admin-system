@@ -1,3 +1,16 @@
+## 07:00 — PM Patrol (Mon 12-14, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
+🟢 14 容器 Up（5 healthy）；内存 avail 602M；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 未复发）
+🟢 GH：open 55，近 7 天新增 = 0；最新仍 #374 (P1, 10-04)；P1 open 共 16 个（374/368/367/354-350/340-334/316）
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20），唯一 open PR，滞留 ~116 天
+🟢 工作区干净；HEAD e05309bf；main ahead 0
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 21:04 — Heartbeat (Sun 12-13, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.5ms) / admin:8080 200 (4.5ms) / portal:8081 200 (0.9ms)
 🟢 14 容器全 Up（5 healthy）；内存 avail 484M（21:00 558M ↓，安全线内）；磁盘 77%（8.8G）
@@ -1272,3 +1285,14 @@ Needs input（累积）：① schema 漂移总修授权 ② PR #369 rebase/合�
 判定：故障模式未变，无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权（#374 + attendance_daily_reports.school_id 一次 migration）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 08:04 — Heartbeat (Mon 12-14, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (7.7ms) / admin:8080 200 (4.2ms) / portal:8081 200 (1.0ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 590M（07:00 602M ↓，安全线内）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 未复发）
+🟢 GH：open 55，无新增；最新仍 #374 (P1, 10-04)
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20），唯一 open PR，滞留 ~116 天
+🟢 工作区干净（仅 HEARTBEAT.md/patrol 记忆文件变更）；HEAD 52c166fe；main ahead 0
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
