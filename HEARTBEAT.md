@@ -1,3 +1,30 @@
+## 09:04 — Heartbeat (Mon 12-14, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (744ms，偏慢但存活) / admin:8080 200 (100ms) / portal:8081 200 (3ms)
+🟢 15 容器（14 Up 含 5 healthy；1 Created / 1 Exited 4月前 = 历史残留，非本系统）
+🟡 内存 avail 397M（07:00 602M ↓ 205M，缓降趋势，仍在安全线；下轮 <350M 报警）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 未复发）
+🟢 GH：open 55，最新仍 #374 (2026-10-04)；无新增/更新（首查 graphql TLS 超时，重试成功）
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23），唯一 open PR，滞留 ~113 天
+🟢 工作区：HEARTBEAT.md 改动 + memory/pm-patrol-2026-12-14.md 未跟踪；HEAD b3e6fe01；main ahead 1
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 09:00 — Heartbeat (Mon 12-14, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin:8080 200 (1.7ms) / portal:8081 200 (0.5ms)
+🟢 14 容器 running（1 created / 1 exited = 历史残留，非本系统）；内存 avail 534M；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 未复发）
+🟢 GH：open 55（p0 29 / p1 16，均为规划型 feature）；近 7 天新增 = 0、更新 = 0
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23），唯一 open PR，滞留 ~119 天
+🟢 工作区：仅 memory/pm-patrol-2026-12-14.md 未跟踪（巡检产物）；HEAD b3e6fe01；main ahead 1
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 07:00 — PM Patrol (Mon 12-14, 07:00)
 🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
 🟢 14 容器 Up（5 healthy）；内存 avail 602M；磁盘 77%（8.8G）
