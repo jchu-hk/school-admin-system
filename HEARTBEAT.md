@@ -1,3 +1,16 @@
+## 18:04 — Heartbeat (Mon 12-14, 18:04)
+🟢 三端全绿：backend :3000/api/health 200 (58ms) / admin:8080 200 (6.4ms) / portal:8081 200 (0.9ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 554M（14:00 672M ↓，安全线内）；磁盘 77%（8.8G）
+🔴 backend 近 70m ERROR = 2：18:00 DailyReportService `AttendanceDailyReport.school_id does not exist` → #374 schema 漂移整点必现（今日已覆盖 13/14/18 点）
+🟢 GH：open 55（P0 29 / P1 16），今日更新 = 0、assignees 全空；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch），唯一 open PR，滞留 ~116 天
+🟢 工作区：HEAD 0692b30f；无未提交改动
+判定：故障模式未变（#374 每小时复发已成定态），其余无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 14:00 — PM Patrol (Mon 12-14, 14:00)
 🟢 三端全绿：backend :3000/api/health 200 / admin:8080 200 / portal:8081 200
 🟢 内存 avail 672M（12:04 585M ↑）；磁盘 77%（8.8G）
