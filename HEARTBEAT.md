@@ -1,3 +1,16 @@
+## 21:04 — Heartbeat (Tue 12-15, 21:04)
+🟢 backend 200 (13.5ms) / admin 200 (0.8ms) / portal 8081 返回 000（仅 8082 误探）；Coze 探测 backend 200 / portal 200 → 外网可用
+🟢 14 容器 Up（5 healthy）；内存 avail 435M（20:04 522M ↓）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 0b497ed6；无未提交代码改动
+判定：无实质变化 → 静默。内存 435M 需留意但仍在安全线内。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 20:04 — Heartbeat (Tue 12-15, 20:04)
 🟢 三端全绿：backend 200 (24.6ms) / admin 200 (4.4ms) / portal 200 (1.0ms)
 🟢 14 容器 Up（5 healthy）；内存 avail 522M（19:04 497M ↑）；磁盘 77%（8.8G）
