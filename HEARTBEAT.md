@@ -1,3 +1,81 @@
+## 13:04 — Heartbeat (Tue 12-15, 13:04)
+🟢 三端全绿：backend 200 (30ms) / admin 200 (3.8ms) / portal 200 (0.8ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 558M（12:04 527M ↑）；磁盘 77%（8.8G）
+🟡 backend 近 70m ERROR = 1：13:00 LunchReminderScheduler「column LunchChange.created_by does not exist」（已知 schema 漂移）
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动（仅 HEARTBEAT.md + 巡检笔记）
+判定：无实质变化 → 静默。schema 漂移新增实证点（LunchChange.created_by），并入 #374 待授权。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，新增 LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 12:04 — Heartbeat (Tue 12-15, 12:04)
+🟢 三端全绿：backend 200 (8.9ms) / admin 200 (5.8ms) / portal 200 (0.8ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 527M（11:04 559M ↓）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动（仅 HEARTBEAT.md 自身 + 巡检笔记）
+判定：无实质变化 → 静默。内存 527M，稳定。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 11:04 — Heartbeat (Tue 12-15, 11:04)
+🟢 三端全绿：backend 200 (8.5ms) / admin 200 (4.9ms) / portal 200 (0.9ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 559M（10:04 542M 持平）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动
+判定：无实质变化 → 静默。内存 559M，稳定。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 10:04 — Heartbeat (Tue 12-15, 10:04)
+🟢 三端全绿：backend 200 (9ms) / admin 200 (4.4ms) / portal 200 (1.0ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 542M（09:01 359M ↑）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动
+判定：无实质变化 → 静默。内存回升至 542M。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 09:01 — Heartbeat (Tue 12-15, 09:01)
+🟢 三端全绿：backend :3000/api/health 200 (12.8ms) / admin:8080 200 (1.4ms) / portal:8081 200 (1.0ms)
+🟡 14 容器 Up（5 healthy）；内存 avail 359M（08:04 566M ↓↓，安全线边缘）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动
+判定：无实质变化 → 静默。内存可用降至 359M，下一轮关注。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 08:04 — Heartbeat (Tue 12-15, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (15ms) / admin:8080 200 (4.9ms) / portal:8081 200 (0.6ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 566M（07:00 562M 持平）；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8；无未提交代码改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 21:04 — Heartbeat (Mon 12-14, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (75ms) / admin:8080 200 (10ms) / portal:8081 200 (1.9ms)
 🟢 14 容器 Up（5 healthy）；内存 avail 489M（20:04 572M ↓，安全线内）；磁盘 77%（8.8G）
@@ -1474,6 +1552,31 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 🟢 GH：open 55（未变），最新仍 #374 (10-04)，今日 updated = 0；无 P0/P1 新任务
 🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-23），唯一 open PR，滞留 ~118 天
 🟢 工作区：HEAD 8f5ddcad，无未提交改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 07:00 — PM Patrol (Tue 12-15, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (26ms) / admin:8080 200 (5.6ms) / portal:8081 200 (1.2ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 562M；磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = 0（#374 本轮窗口未复发）
+🟢 GH：open 55（全部 unassigned），今日 updated = 0；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20），唯一 open PR，滞留 ~117 天
+🟢 工作区：HEAD a791cb9b (chore: dashboard rebuild)；无未提交改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 14:00 — PM Patrol (Tue 12-15, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin:8080 200 (0.9ms) / portal:8081 200 (0.5ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 603M；磁盘 77%（8.8G）
+🟢 GH：open 55（全部 unassigned），今日 updated = 0；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（fix/i18n-lang-switch，08-20），唯一 open PR，滞留 ~117 天
+🟢 工作区：HEAD 8963a3f8 (chore: dashboard rebuild)；仅 HEARTBEAT.md 改动 + patrol 记录
 判定：无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
