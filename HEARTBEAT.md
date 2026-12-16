@@ -1,3 +1,15 @@
+## 09:06 — Heartbeat (Wed 12-16, 09:06)
+🟢 三端全绿：backend 200 (511ms) / admin 200 (140ms) / portal 200 (107ms)
+🟡 14 容器 Up；**2 unhealthy**（school-admin-kafka 等）— 首次出现，此前记录为 5 healthy
+🟢 内存 avail 542M（09:04 422M ↑ 回升）；磁盘 77%（8.8G）
+🟢 GH：open 55；唯一 open PR #369（2026-08-20 创建）
+🟢 工作区：HEAD 06ec9209
+判定：新信号 → 2 容器 unhealthy，需关注（无法 spawn DEVOPS 诊断）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:04 — Heartbeat (Wed 12-16, 09:04)
 🟢 三端全绿：backend 200 (20ms) / admin 200 (4.4ms) / portal 200 (1.6ms)
 🟢 14 容器 Up（5 healthy）；内存 avail 422M（08:04 485M ↓）；磁盘 77%（8.8G）
@@ -1742,3 +1754,17 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 09:00 — Heartbeat (Wed 12-16, 09:00)
+🟢 三端全绿：backend 200 (729ms) / admin 200 (329ms) / portal 200 (130ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 364M（09:04 422M ↓，连续第三轮下降 → 进入 <400M 留意区）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55（#374…#140）；最新仍 #374 (10-04)；无新增（graphql 一次 TLS 超时，重试成功）
+🔴 PR #369 仍 OPEN（唯一 open PR，fix(i18n)），滞留 ~118 天
+🟢 工作区：HEAD 06ec9209；仅 memory/pm-patrol-2026-12-16.md 未跟踪
+判定：无实质变化 → 静默。内存 422→364M 持续下滑，下轮 <350M 需处置。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
