@@ -1,3 +1,16 @@
+## 10:04 — Heartbeat (Wed 12-16, 10:04)
+🟢 三端全绿：backend /api/health 200 (1.3ms) / admin :8080 200 / portal :8081 200
+🟢 14 容器 Up；**0 unhealthy**（09:06 的 kafka/zookeeper 2 unhealthy 已自愈，均回 healthy）
+🟢 内存 avail 526M（09:06 542M → 略降）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 1608af51
+判定：上轮 unhealthy 为瞬时，已恢复 → 无新信号，静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:06 — Heartbeat (Wed 12-16, 09:06)
 🟢 三端全绿：backend 200 (511ms) / admin 200 (140ms) / portal 200 (107ms)
 🟡 14 容器 Up；**2 unhealthy**（school-admin-kafka 等）— 首次出现，此前记录为 5 healthy
