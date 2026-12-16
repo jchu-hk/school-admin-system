@@ -1842,3 +1842,25 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
 
+
+## 15:04 — Heartbeat (Wed 12-16, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (2ms) / admin :8080 200 (4.4ms) / portal :8081 200 (1.6ms)
+🟢 14 容器 Up；0 unhealthy；内存 avail 489M（14:00 550M ↓ 61M）；磁盘 77%（8.8G）
+🟢 backend 近 60m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD cad4a447（新，较 14:04 的 71f36e33 前进）；工作树干净
+判定：HEAD 前进但无新 Issue/PR/告警 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 16:04 — Heartbeat (Wed 12-16, 16:04)
+🟢 三端全绿（修正端口）：backend :3000/api/health 200 (20ms) / admin :8080 200 (9.6ms) / portal :8081 200 (1.0ms)
+📝 修正：前几轮记录用 :8000 得 000 → 端口笔误（PROJECT-WIKI 载明 backend=:3000）；本轮起统一 :3000
+🟡 内存 avail 124M（MemAvailable 518M）｜ zookeeper 230M/256M = 90%（贴近上限，此前未记）｜ kafka 964M
+🟢 14 容器 Up；0 unhealthy（5 healthy）；磁盘 77%
+🟢 backend 日志：仅 #374 schema 漂移报错（午膳提醒 12:00/13:00 持续），无新增错误类型
+🟢 GH：open 55；最新 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD cad4a447（chore: heartbeat 14:04）；仅 HEARTBEAT.md 改动
+判定：无实质新信号 → 静默；新观察 = zookeeper 内存 90% + avail 低位。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
