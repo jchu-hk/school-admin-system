@@ -1,3 +1,64 @@
+## 14:04 — Heartbeat (Wed 12-16, 14:04)
+🟢 三端全绿：backend /api/health 200 (33ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.6ms)
+🟢 14 容器 Up；0 unhealthy（5 healthy）；内存 avail 539M（14:00 550M ↓ 11M）；磁盘 77%（8.8G）
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 71f36e33；HEARTBEAT.md + memory/pm-patrol-2026-12-16.md 改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 14:00 — PM Patrol (Wed 12-16, 14:00)
+🟢 三端全绿：backend /api/health 200 (7ms) / admin :8080 200 (5ms) / portal :8081 200 (3ms)
+🟢 14 容器 Up；0 unhealthy；内存 avail 550M（13:04 521M ↑ 回升 29M）；磁盘 77%
+🟢 GH：open 55（P0 29）；全部 unassigned；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 71f36e33；仅 HEARTBEAT.md 改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 13:04 — Heartbeat (Wed 12-16, 13:04)
+🟢 三端全绿：backend /api/health 200 (66ms) / admin :8080 200 (5.0ms) / portal :8081 200 (0.9ms)
+🟢 14 容器 Up；0 unhealthy（5 healthy）
+🟢 内存 avail 521M（12:04 402M ↑ 回升 119M）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 71f36e33；仅 HEARTBEAT.md 改动
+判定：内存回升，无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 12:04 — Heartbeat (Wed 12-16, 12:04)
+🟢 三端全绿：backend /api/health 200 (35ms) / admin :8080 200 (7.9ms) / portal :8081 200 (1.5ms)
+🟢 14 容器 Up；0 unhealthy（8+5 healthy + 1 up）
+🟡 内存 avail 402M（11:04 485M ↓ 83M，连续缓降，仍在安全线；下轮 <350M 报警）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 71f36e33（chore: heartbeat 10:04）；仅 HEARTBEAT.md 改动
+判定：无新信号 → 静默。内存连续下降，下轮留意。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 11:04 — Heartbeat (Wed 12-16, 11:04)
+🟢 三端全绿：backend /api/health 200 (39ms) / admin :8080 200 (4.8ms) / portal :8081 200 (1.0ms)
+🟢 14 容器 Up；0 unhealthy（8+5 healthy + 1 up）
+🟢 内存 avail 485M（10:04 526M ↓）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 71f36e33（chore: heartbeat 10:04）；干净
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 10:04 — Heartbeat (Wed 12-16, 10:04)
 🟢 三端全绿：backend /api/health 200 (1.3ms) / admin :8080 200 / portal :8081 200
 🟢 14 容器 Up；**0 unhealthy**（09:06 的 kafka/zookeeper 2 unhealthy 已自愈，均回 healthy）
