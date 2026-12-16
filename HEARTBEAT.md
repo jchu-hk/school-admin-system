@@ -1,3 +1,15 @@
+## 19:00 — PM Patrol (Wed 12-16, 19:00)
+🟢 三端全绿：backend /api/health 200 / admin :8080 200 / portal :8081 200
+🟢 14 容器 Up；0 unhealthy；内存 avail 512M（18:00 360M ↑ 回升 152M）；磁盘 77%（8.8G）
+🟢 backend 近 45m ERROR/FATAL = 0（18:00 的 4 条 #374 ERROR 未复现）
+🟢 GH：open 55（P0 29 / P1 16），全部 unassigned；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN，08-23 后未动）
+🟢 工作区：HEAD af7d9438；仅 HEARTBEAT.md 改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 18:04 — Heartbeat (Wed 12-16, 18:04)
 🟢 三端全绿：backend /api/health 200 (181ms) / admin :8080 200 (8ms) / portal :8081 200 (9ms)
 🟢 14 容器 Up；0 unhealthy（5 healthy）；内存 avail 449M（18:00 360M ↑ 回升 89M）；磁盘 77%（8.7G）
