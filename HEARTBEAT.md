@@ -1864,3 +1864,15 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：无实质新信号 → 静默；新观察 = zookeeper 内存 90% + avail 低位。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 17:04 — Heartbeat (Wed 12-16, 17:04)
+🟢 三端全绿：backend /api/health 200 (48ms, :3000) / admin :8080 200 (6.8ms) / portal :8081 200 (0.9ms)
+🟢 16 容器 Up；0 unhealthy（5 healthy）；内存 avail 500M（14:04 539M ↓ 39M）；磁盘 77%（8.8G）
+🟢 backend 近 10m ERROR/FATAL = 0
+🟢 GH：open 55；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 66b2cce6 (chore: heartbeat 16:04)
+判定：无实质变化 → 静默。注：backend 实际端口为 :3000（8000 为本轮误探，非故障）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
