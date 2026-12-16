@@ -1,3 +1,29 @@
+## 09:04 — Heartbeat (Wed 12-16, 09:04)
+🟢 三端全绿：backend 200 (20ms) / admin 200 (4.4ms) / portal 200 (1.6ms)
+🟢 14 容器 Up（5 healthy）；内存 avail 422M（08:04 485M ↓）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；无新增；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~118 天
+🟢 工作区：HEAD dd46a64d；仅 HEARTBEAT.md 改动
+判定：无实质变化 → 静默。内存 422M 连续下降，下轮留意。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 08:04 — Heartbeat (Wed 12-16, 08:04)
+🟢 三端全绿：backend 200 (69ms) / admin 200 (4.0ms) / portal 200 (1.0ms)
+🟢 14 容器 Up；内存 avail 485M（07:00 512M ↓）；磁盘 77%（8.8G）
+🟢 backend 近 75m ERROR/FATAL = 0
+🟢 GH：open 55；无新增；最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~118 天
+🟢 工作区：HEAD dd46a64d；无未提交代码改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 22:04 — Heartbeat (Tue 12-15, 22:04)
 🟢 三端全绿：backend 200 (67ms) / admin 200 (5.2ms) / portal 200 (4.4ms)
 🟢 14 容器 Up（5 healthy）；内存 avail 447M（21:04 435M ↑）；磁盘 77%（8.8G）
@@ -1703,6 +1729,16 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 🟢 GH：open 55，今日 updated=0，全部 unassigned；无新 P0/P1，最新仍 #374 (10-04)
 🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~117 天
 🟢 工作区：HEAD b127b95b；无未提交代码改动
+判定：无实质变化 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 07:00 — PM Patrol (Wed 12-16, 07:00)
+🟢 三端全绿：backend 200 / admin 200 / portal 200
+🟢 14 容器 Up；内存 avail 512M（昨 19:00 487M ↑）；磁盘 77%（8.8G）
+🟢 GH：open 55，12月 updated=0，全部 unassigned；无新 P0/P1，最新仍 #374 (10-04)
+🔴 PR #369 仍 OPEN（唯一 open PR），滞留 ~118 天
+🟢 工作区：HEAD b49bf5af；无未提交代码改动
 判定：无实质变化 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
