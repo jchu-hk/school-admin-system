@@ -1,3 +1,15 @@
+## 18:04 — Heartbeat (Wed 12-16, 18:04)
+🟢 三端全绿：backend /api/health 200 (181ms) / admin :8080 200 (8ms) / portal :8081 200 (9ms)
+🟢 14 容器 Up；0 unhealthy（5 healthy）；内存 avail 449M（18:00 360M ↑ 回升 89M）；磁盘 77%（8.7G）
+🟡 18:00 backend 日志 4 条 ERROR：DailyReportService — column AttendanceDailyReport.school_id does not exist（#374 schema 漂移同一根因，每日日报生成失败，非新问题）
+🟢 GH：open 55；最新仍 #374 (10-04)；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD c03e6101；memory/pm-patrol-2026-12-16.md 改动（18:00 每日汇报条目）
+判定：无新信号（4 条 ERROR 属 #374 已知根因）→ 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 14:04 — Heartbeat (Wed 12-16, 14:04)
 🟢 三端全绿：backend /api/health 200 (33ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.6ms)
 🟢 14 容器 Up；0 unhealthy（5 healthy）；内存 avail 539M（14:00 550M ↓ 11M）；磁盘 77%（8.8G）
