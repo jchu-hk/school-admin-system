@@ -2033,3 +2033,12 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：无新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 14:00 — PM 巡检 (Thu 12-17, 14:00)
+🟢 三端全绿：backend 200 (5.7ms, :3000) / admin :8080 200 / portal :8081 200；14 容器 Up 0 unhealthy；内存 avail 611M；磁盘 77%
+🟡 backend 近 90m ERROR=4，全为 #374（LunchReminderScheduler 12:00/13:00/14:00），无新类型
+🟢 GH：open 55（P0 29 / P1 16）；unassigned 全部；最新 #374；PR #369 仍 OPEN
+🟢 HEAD 36079501（chore: heartbeat 13:04），工作树干净
+判定：无实质新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
