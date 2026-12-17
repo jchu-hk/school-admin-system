@@ -1,3 +1,15 @@
+## 16:04 — Heartbeat (Thu 12-17, 16:04)
+🟢 三端全绿：backend /api/health 200 (7.6ms) / admin :8080 200 (5.7ms) / portal :8081 200 (1.3ms)
+🟢 14 容器 Up（0 unhealthy）；内存 avail 562MB（15:04 533M ↑ 29M）；磁盘 77%（8.7G）
+🟢 backend 近 75m ERROR/FATAL = 0（15:00 #374 本轮未复发）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20 创建）
+🟢 工作区：HEAD 7c76de83；工作树干净
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 15:04 — Heartbeat (Thu 12-17, 15:04)
 🟢 三端全绿：backend /api/health 200 (23ms) / admin :8080 200 / portal :8081 200
 🟢 14 容器 Up（0 unhealthy）；内存 avail 533MB（14:04 564M ↓ 31M，安全线内）；磁盘 77%（8.7G）
