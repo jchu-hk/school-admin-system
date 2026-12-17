@@ -1,3 +1,51 @@
+## 20:04 — Heartbeat (Thu 12-17, 20:04)
+🟢 三端全绿：backend /api/health 200 (8.3ms) / admin :8080 200 (5.6ms) / portal :8081 200 (0.8ms)
+🟢 14 容器 Up（0 unhealthy）；内存 avail 573M（19:04 652M ↓ 79M，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-23）
+🟢 工作区：HEAD 8aa7e508；仅 HEARTBEAT.md + memory/2026-12-17.md 改动
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 20:04 — Heartbeat (Thu 12-17, 20:04)
+🟢 三端全绿：backend /api/health 200 (1.6ms) / admin :8080 200 (1ms) / portal :8081 200 (0.9ms)
+🟢 14 容器 Up（0 unhealthy）；内存 avail 646M（19:04 652M ↓ 6M）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2：18:00 DailyReportService「column AttendanceDailyReport.school_id does not exist」×2 → #374 家族（schema 漂移，21:00 前无新 ERROR）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 8aa7e508；工作树仅巡检文件改动
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 19:04 — Heartbeat (Thu 12-17, 19:04)
+🟢 三端全绿：backend /api/health 200 (13.9ms) / admin :8080 200 (6ms) / portal :8081 200 (0.7ms)
+🟢 14 容器 Up（0 unhealthy；5 healthy）；内存 avail 652M（17:04 577M ↑ 75M）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2：18:00 DailyReportService「column AttendanceDailyReport.school_id does not exist」×2 → #374 家族扩展（schema 漂移）
+🟢 GH：open 55（P0 29）；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 8aa7e508；工作树仅本巡检文件改动
+判定：无新可启动任务 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，现含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 17:04 — Heartbeat (Thu 12-17, 17:04)
+🟢 三端全绿：backend /api/health 200 (6.5ms) / admin :8080 200 (4.4ms) / portal :8081 200 (1.1ms)
+🟢 14 容器 Up（0 unhealthy；1 Up16h + 8 Up3w + 5 healthy）；内存 avail 577MB（16:04 562M ↑ 15M）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20 创建）
+🟢 工作区：HEAD 7b2284ba；工作树干净
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 16:04 — Heartbeat (Thu 12-17, 16:04)
 🟢 三端全绿：backend /api/health 200 (7.6ms) / admin :8080 200 (5.7ms) / portal :8081 200 (1.3ms)
 🟢 14 容器 Up（0 unhealthy）；内存 avail 562MB（15:04 533M ↑ 29M）；磁盘 77%（8.7G）
@@ -2079,3 +2127,35 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：无实质新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 18:04 — Heartbeat (Thu 12-17, 18:04)
+🟢 三端全绿：backend /api/health 200 (30ms) / admin :8080 200 (4.4ms) / portal :8081 200 (1ms)
+🟢 14 容器 Up（0 unhealthy；1 Up17h + 13 Up4w）；内存 avail 592MB（17:04 577M ↑ 15M）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2：18:00 DailyReportService「column AttendanceDailyReport.school_id does not exist」x2 → #374 同一 schema 漂移家族（新增表 attendance_daily_reports，18:00 整点复发）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 8aa7e508；工作树仅 HEARTBEAT/memory 改动（心跳自身写入）
+判定：已知故障模式（#374 schema 漂移整点复发，家族扩大）→ 静默，不重复升级。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 21:00 — Heartbeat (Thu 12-17, 21:00)
+🟢 三端全绿：backend /api/health 200 (7.7ms) / admin :8080 200 (4.3ms) / portal :8081 200 (0.5ms)
+🟢 14 容器 Up；内存 avail 536M（20:04 646M ↓ 110M，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0（18:00 #374 家族本时段未复发）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20）
+🟢 工作区：HEAD 8aa7e508；仅 HEARTBEAT.md + memory/2026-12-17.md 改动
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 21:04 — Heartbeat (Thu 12-17, 21:04)
+🟢 三端全绿：backend /api/health 200 (49ms) / admin :8080 200 (4.4ms) / portal :8081 200 (0.6ms)
+🟢 14 容器 Up（0 unhealthy；另 1 Created + 1 Exited 历史残留）；内存 avail 510M（20:04 646M ↓ 136M，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0（20:00 窗口本小时无复发）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 8aa7e508；仅 HEARTBEAT.md + memory/2026-12-17.md 改动
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
