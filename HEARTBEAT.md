@@ -1,3 +1,16 @@
+## 14:04 — Heartbeat (Thu 12-17, 14:04)
+🟢 三端全绿：backend /api/health 200 (4ms) / admin :8080 200 (1ms) / portal :8081 200 (0.6ms)
+🟢 14 容器 Up（0 unhealthy）
+🟢 内存 avail 564M（13:04 522M ↑ 42M）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2：13:00 LunchReminderScheduler「column LunchChange.created_by does not exist」、14:00「missing FROM-clause entry for table "change"」→ #374 整点复发（已知 schema 漂移）
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 9153653b；工作树干净
+判定：故障模式未变（#374 整点复发）→ 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 13:04 — Heartbeat (Thu 12-17, 13:04)
 🟢 三端全绿：backend /api/health 200 (37ms) / admin :8080 200 (6ms) / portal :8081 200 (3.7ms)
 🟢 14 容器 Up（0 unhealthy；另有 1 Created + 1 Exited 4月前 = 历史残留）
