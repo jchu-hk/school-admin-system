@@ -1,3 +1,17 @@
+## 11:04 — Heartbeat (Thu 12-17, 11:04)
+🟢 三端全绿：backend /api/health 200 (5ms) / admin :8080 200 (4ms) / portal :8081 200 (0.8ms)
+🟢 14 容器 Up（0 unhealthy；另有 1 Created + 1 Exited 4月前 = 历史残留）
+🟢 内存 avail 529M（09:00 446M ↑ 83M）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0（仅 grafana 更新检查超时告警，GitHub 出口不可达，非本系统）
+🟢 GH：open 55，P0 标签 0（09:00 记 P0 29 与本次标签统计不一致，待复核）；全部 unassigned；最新仍 #374
+🟢 唯一 open PR #369（OPEN，08-23 后未动）
+🟢 工作区：HEAD 7a8f3d0c；工作树干净
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:00 — PM Patrol (Thu 12-17, 09:00)
 🟢 三端全绿：backend /api/health 200 (12ms) / admin :8080 200 (1.2ms) / portal :8081 200 (3ms)
 🟢 15 容器：8 Up + 5 healthy + 1 Up 8h（backup），0 unhealthy（另 1 Created / 1 Exited 4月前 = 历史残留）
