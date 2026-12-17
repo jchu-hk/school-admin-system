@@ -1,3 +1,16 @@
+## 09:00 — PM Patrol (Thu 12-17, 09:00)
+🟢 三端全绿：backend /api/health 200 (12ms) / admin :8080 200 (1.2ms) / portal :8081 200 (3ms)
+🟢 15 容器：8 Up + 5 healthy + 1 Up 8h（backup），0 unhealthy（另 1 Created / 1 Exited 4月前 = 历史残留）
+🟢 内存 avail 446M（08:04 582M ↓ 136M，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55（P0 29），全部 unassigned；最新仍 #374；唯一 open PR #369（仍 OPEN，08-23 后未动）
+🟢 工作区：HEAD 488dc1ad（chore: daily summary 09:00）；仅 HEARTBEAT.md 改动
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 08:04 — Heartbeat (Thu 12-17, 08:04)
 🟢 三端全绿：backend /api/health 200 (27ms) / admin :8080 200 (4ms) / portal :8081 200 (0.8ms)
 🟢 14 容器 Up（0 unhealthy；另有 1 Created / 1 Exited 历史残留，非本系统）；内存 avail 582M（07:00 627M ↓ 45M，安全线内）；磁盘 77%（8.7G）
@@ -1968,3 +1981,15 @@ Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn 
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
 
 ---
+
+---
+
+## 09:00 — Heartbeat (Thu 12-17, 09:00)
+🟢 三端全绿：backend /api/health 200 (5.6ms) / admin :8080 200 (4.4ms) / portal :8081 200 (1.8ms)
+🟢 14 容器 Up（5 healthy；另有 1 Created / 1 Exited 4 months 残留，非本系统）；内存 avail 532M（08:04 582M ↓ 50M，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 60m ERROR/FATAL = 0
+🟢 GH：open 55（p0 29 / p1 16），全部 unassigned；最新仍 #374；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 488dc1ad（chore: daily summary 09:00）
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
