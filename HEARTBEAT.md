@@ -2159,3 +2159,13 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：故障模式未变 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 07:00 — PM 巡检 (Fri 12-18, 07:00)
+🟢 三端全绿：backend /api/health 200 (7.6ms) / admin :8080 200 (4.7ms) / portal :8081 200 (0.9ms)
+🟢 14 容器 Up（5 healthy，0 unhealthy）；内存 avail 599M；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55（P0 29 口径，assigned 0）；最新仍 #374（10-04 后无更新）；唯一 open PR #369 仍 OPEN（~120 天）
+🟢 工作区：HEAD 4546dea1（dashboard rebuild）；工作树干净
+判定：无新可启动任务 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
