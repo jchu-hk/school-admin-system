@@ -2169,3 +2169,14 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：无新可启动任务 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+## 08:04 — Heartbeat (Fri 12-18, 08:04)
+🟢 三端全绿：backend /api/health 200 (34ms) / admin :8080 200 (4.3ms) / portal :8081 200 (1.1ms)
+🟢 14 容器 Up（0 unhealthy；kafka/zookeeper/redis/postgres/opa/ai-sre healthy）
+🟢 内存 avail 599M（昨 20:04 646M ↓）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55；最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）
+🟢 工作区：HEAD 2ff03bad；工作树干净
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
