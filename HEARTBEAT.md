@@ -1,3 +1,15 @@
+## 21:04 — Heartbeat (Fri 12-18, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (5.7ms) / admin :8080 200 (6.4ms) / portal :8081 200 (0.9ms)
+🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 44h；0 unhealthy；1 created + 1 exited 4mo = 历史残留）；内存 avail 583M（19:04 576M ↑）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0（20:00 DailyReportService 未复发，仅 BackupService 清理日志）
+🟢 GH：open 查询正常（最新仍 #374，10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20）
+🟢 工作区：HEAD 27fb3d7e（chore: heartbeat 19:04）；工作树有 HEARTBEAT.md + heartbeat-state.json + memory/2026-12-18.md
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 19:04 — Heartbeat (Fri 12-18, 19:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.4ms) / admin :8080 200 (6.4ms) / portal :8081 200 (0.9ms)（注：8000 端口本无服务，健康检查用 3000）
 🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 42h；0 unhealthy；1 created + 1 exited 4mo 历史残留）；内存 avail 576M（18:04 554M ↑）；磁盘 77%（8.7G）
@@ -2356,6 +2368,18 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 🟡 backend 近 70m ERROR = 2：18:00 DailyReportService「column AttendanceDailyReport.school_id does not exist」×2 → #374 整点/半点复发（同源 schema 漂移，无新故障模式）
 🟢 GH：open 55，最新仍 #374（10-04 后无更新）；assigned=0（无未指派新任务）；唯一 open PR #369（08-20，仍 OPEN）
 🟢 工作区：HEAD addaa01e；工作树干净
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 20:04 — Patrol (Fri 12-18, 20:04)
+🟢 三端全绿：backend :3000 /api/health 200 (31ms) / admin :8080 200 (4ms) / portal :8081 200 (1ms)
+🟢 容器：14（13 Up，含 1 Up 43h + 1 Up 4w 组；0 unhealthy；1 created + 1 exited 历史残留）；内存 avail 500M（↓ 638M）；磁盘 77%（8.7G）
+🟢 backend 近 90m ERROR/FATAL = 0（本轮整点无 #374 复发）
+🟢 GH：open 55，最新仍 #374（10-04 后无更新）；assigned=0；唯一 open PR #369（08-20，仍 OPEN）
+🟡 工作区：HEAD 27fb3d7e；未跟踪 memory/2026-12-18.md（我的当日日志，正常）
 判定：故障模式未变 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
