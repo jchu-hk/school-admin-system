@@ -1,3 +1,15 @@
+## 18:04 — Heartbeat (Fri 12-18, 18:04)
+🟢 三端全绿：backend /api/health 200 (41ms) / admin :8080 200 (4.5ms) / portal :8081 200 (1.5ms)
+🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 41h；0 unhealthy；另 1 created + 1 exited 4mo = 历史残留）；内存 avail 554M（17:04 570M 微降）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2：18:00 DailyReportService「column AttendanceDailyReport.school_id does not exist」×2 → #374 整点复发（已知 schema 漂移）
+🟢 GH：open 查询正常（最新仍 #374，10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20）
+🟢 工作区：HEAD 88a2ced0（chore: heartbeat 17:04）；工作树干净
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 17:04 — Heartbeat (Fri 12-18, 17:04)
 🟢 三端全绿：backend /api/health 200 (26ms) / admin :8080 200 (4.3ms) / portal :8081 200 (1.0ms)
 🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 40h；0 unhealthy；另 1 created + 1 exited 4mo = 历史残留）；内存 avail 570M（14:04 506M ↑）；磁盘 77%（8.7G）
