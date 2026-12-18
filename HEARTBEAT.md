@@ -2286,3 +2286,15 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：无新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 15:04 — Heartbeat (Fri 12-18, 15:04)
+🟢 三端全绿：backend /api/health 200 (4.5ms) / admin :8080 200 (4.3ms) / portal :8081 200 (1.0ms)
+🟢 14 容器（13 Up 4w + 1 Up 38h；0 unhealthy；另 1 created + 1 exited 4mo = 历史残留）；内存 avail 533M（14:04 506M ↑）；磁盘 77%（8.7G）
+🟡 backend 近 70m ERROR = 1：15:00 LunchReminderScheduler「missing FROM-clause entry for table "change"」→ #374 整点复发（同源 schema 漂移，无变化）
+🟢 GH：open 55（最新仍 #374，10-04 后无更新）；唯一 open PR #369（仍 OPEN，08-20）
+🟢 工作区：HEAD 2dfbdb72；工作树干净
+判定：故障模式未变 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
