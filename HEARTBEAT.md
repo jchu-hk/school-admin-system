@@ -2507,3 +2507,14 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：内存骤降为新信号，需下轮复核（<100M 或容器重启即升级）。
 Blocker 未变（capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS）。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 17:04 — Heartbeat (Sat 12-19, 17:04)
+🟢 三端全绿：backend :3000/api/health 200 (15ms) / admin :8080 200 (4ms) / portal :8081 200 (0.5ms)
+🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 2d；0 unhealthy；1 created + 1 exited 4mo 历史残留）；内存 avail 534M（16:04 530M 持平；15:04 的 116M 异常已解除）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0（13:00/14:00 的 #374 报错未复发）
+🟢 GH：open 55，最新仍 #374（2026-10-04 后无更新）；唯一 open PR #369（仍 OPEN）；HEAD 3c0ac79d
+判定：无新信号 → 静默。15:04 内存 116M 系瞬时异常，已回落至正常区间 534M。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
