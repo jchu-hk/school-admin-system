@@ -2470,3 +2470,29 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：故障模式未变 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 14:00 — Patrol (Sat 12-19, 14:00)
+🟢 三端全绿：backend :3000 /api/health 200 / admin :8080 200 / portal :8081 200
+🟢 容器 14（13 Up，含 5 healthy；0 unhealthy；1 created + 1 exited 4mo 历史残留）；内存 avail 612M（11:04 557M ↑）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 2（整点 cron，#374 同源 schema 漂移 + SQL 别名问题）：
+   13:00 LunchReminderScheduler「column LunchChange.created_by does not exist」
+   14:00 LunchReminderScheduler「missing FROM-clause entry for table "change"」← 已出现 2 次（13:04 记录过）
+🟢 GH：open 55，最新仍 #374（10-04 后无更新）；assigned=0；唯一 open PR #369（08-20，仍 OPEN）
+🟢 工作区：HEAD 38886854（chore: heartbeat 13:04）；工作树干净
+判定：故障模式已存在（#374 系列复发，无新故障类型）→ 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by + 午膳自动拒绝 SQL 别名) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 15:04 — Heartbeat (Sat 12-19, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (27ms) / admin :8080 200 (4.3ms) / portal :8081 200 (0.9ms)
+🟢 14 容器（13 Up；0 unhealthy；1 created + 1 exited 4mo 历史残留）
+⚠️ 内存 avail 116M（14:04 568M ↓↓ 首次跌破 400M）；磁盘 77%（8.7G）
+🟡 backend 近 65m ERROR = 1：14:00 LunchReminderScheduler「missing FROM-clause entry for table "change"」→ #374 整点复发
+🟢 GH：open 55，最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）；HEAD 38886854
+判定：内存骤降为新信号，需下轮复核（<100M 或容器重启即升级）。
+Blocker 未变（capabilities=none、仅 main → 无法 spawn DEV/QA/DEVOPS）。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
