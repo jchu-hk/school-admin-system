@@ -1,1 +1,1 @@
-{"lastHeartbeat": "2026-12-18T21:04:00+08:00", "status": "green", "note": "three-end green; 14 containers; mem 583M; 0 errors in 70m; GH open 55; PR #369 open"}
+{"lastHeartbeat": "2026-12-19T09:00:00+08:00", "status": "green", "note": "three-end green; 14 containers (5 healthy); mem avail 520M; 0 errors in 70m; GH open 55, latest #374; PR #369 open; HEAD 1a876bc2"}
