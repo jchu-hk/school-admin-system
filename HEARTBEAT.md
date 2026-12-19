@@ -1,3 +1,23 @@
+## 10:04 — Heartbeat (Sat 12-19, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (4.8ms) / admin :8080 200 (4.2ms) / portal :8081 200 (1.0ms)
+🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 2d；0 unhealthy；1 created + 1 exited 4mo = 历史残留）；内存 avail 557M（09:04 455M ↑ 回升，缓降解除）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04 后无更新）；唯一 open PR #369（仍 OPEN）；HEAD a0745f5d
+判定：故障模式未变 → 静默。内存回升至 557M，缓降解除。
+
+---
+
+## 09:04 — Heartbeat (Sat 12-19, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (44ms) / admin :8080 200 (3.8ms) / portal :8081 200 (1.0ms)
+🟢 14 容器（13 Up：8 Up 4w + 5 healthy + 1 Up 2d；0 unhealthy；1 created + 1 exited 4mo = 历史残留）；内存 avail 455M（09:04 432M ↑ 回升，缓降暂缓）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（10-04 后无更新）；唯一 open PR #369（仍 OPEN）；HEAD a0745f5d
+判定：故障模式未变 → 静默。内存回升至 455M，未跌破 400M。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:04 — Heartbeat (Sat 12-19, 09:04)
 🟢 三端全绿：backend :3000/api/health 200 (5.7ms) / admin :8080 200 (0.7ms) / portal :8081 200 (1.1ms)
 🟢 14 容器（13 Up：8 Up 4w + 5 healthy，1 Up 2d，0 unhealthy；1 created + 1 exited 4mo = 历史残留）；内存 avail 432M（09:00 520M ↓）；磁盘 77%（8.7G）
