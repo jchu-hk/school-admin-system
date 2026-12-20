@@ -1,3 +1,14 @@
+## 16:04 — Heartbeat (Sun 12-20, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (21ms) / admin :8080 200 (3.9ms) / portal :8081 200 (1.0ms)
+🟢 13 Up（8 Up 4w + 5 healthy + 1 Up 3d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 449M（15:04 492M ↓，安全线内）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0（15:00 整点 Cron 本轮未复发）
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD 3fed06a1
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 15:04 — Heartbeat (Sun 12-20, 15:04)
 🟢 三端全绿：backend :3000/api/health 200 (17ms) / admin :8080 200 (4.4ms) / portal :8081 200 (1.8ms)
 🟢 13 Up（8 Up 4w + 5 healthy + 1 Up 3d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 492M（13:04→14:00 580M，现回落，安全线内）；磁盘 77%（8.7G）
