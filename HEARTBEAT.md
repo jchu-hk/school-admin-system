@@ -1,3 +1,14 @@
+## 20:04 — Heartbeat (Sun 12-20, 20:04)
+🟢 三端全绿：backend :3000/api/health 200 (40ms) / admin :8080 200 (9.8ms) / portal :8081 200 (3.4ms)
+🟢 13 Up（8 Up 4w + 5 healthy + 1 Up 3d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 475M（19:04 485M ↓）；磁盘 77%（8.7G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD b9963d97
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 19:04 — Heartbeat (Sun 12-20, 19:04)
 🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin :8080 200 (6.4ms) / portal :8081 200 (3.7ms)
 🟢 13 Up（8 Up 4w + 5 healthy + 1 Up 3d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 485M（18:04 535M ↓）；磁盘 77%（8.7G）
@@ -2701,3 +2712,12 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 🟢 三端全绿 (200/200/200)；13 Up 0 unhealthy；内存 avail 432M；磁盘 77%；backend 近 70m ERROR=0
 🟢 GH：open 55，assigned=0，今日 updated=0；最新 #374；PR #369 仍 OPEN；HEAD 035f8f39
 判定：无新信号 → 静默。Blocker 未变。Needs input 同前 5 项。
+
+## 21:04 — Heartbeat (Sun 12-20, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (30.5ms) / admin :8080 200 (7.7ms) / portal :8081 200 (2.0ms)
+🟢 14 Up（8 Up 4w + 5 healthy + 1 Up 3d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 435M（20:04 475M ↓）；磁盘 77%（8.7G）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 30（gh issue list 计数）+ 最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD b9963d97
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
