@@ -2683,3 +2683,10 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：无新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 19:00 — PM 巡检 (Sun 12-20, 19:00)
+🟢 三端全绿 (200/200/200)；13 Up 0 unhealthy；内存 avail 432M；磁盘 77%；backend 近 70m ERROR=0
+🟢 GH：open 55，assigned=0，今日 updated=0；最新 #374；PR #369 仍 OPEN；HEAD 035f8f39
+判定：无新信号 → 静默。Blocker 未变。Needs input 同前 5 项。
