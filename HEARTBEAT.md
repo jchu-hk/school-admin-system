@@ -1,4 +1,16 @@
 ## 10:04 — Heartbeat (Mon 12-21, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.3ms) / admin :8080 200 (3.4ms) / portal :8081 200 (1.0ms)
+🟢 14 容器（8 Up 4w + 5 healthy + kafka now healthy 4w）+ 1 Created + 1 Exited 4mo；**0 unhealthy**（kafka 10:03 起连续 5 次 healthcheck ExitCode 0 / FailingStreak 0，自愈确认）
+🟢 内存 avail 558M（09:04 441M ↑117M，回升脱险）；磁盘 78%（8.6G）；load 0.34/0.60/0.65（2 core，回落自 7.85）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD fd2ac499
+判定：kafka 已确认自愈（healthcheck 连续通过），负载与内存同步回落 → 边缘抖动已消失，静默不打扰。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（本轮抖动已消，仍可选）
+
+---
+
+## 10:04 — Heartbeat (Mon 12-21, 10:04)
 ⚠️ 更正上轮（09:04）"0 unhealthy" 记录错误：school-admin-kafka 当时已 unhealthy。本轮发现 → 已自愈。
 
 ---
