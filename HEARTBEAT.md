@@ -2945,3 +2945,13 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：无新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（可选）
+
+## 21:00 — Heartbeat (Mon 12-21, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (506ms) / admin :8080 200 (96ms) / portal :8081 200 (83ms)
+🟢 16 容器（8 Up 4w + 5 healthy + 1 Up 4d + 1 Created + 1 Exited 4mo）；0 unhealthy
+🟡 内存 avail 342M（20:04 430M ↓88M）→ 跌破 350M 线（java 23.6% / openclaw 14.4%）；磁盘 78%（8.6G）；load 6.51/1.93/1.08（较 20:04 1.21 上升，CPU 进程占用正常 → 疑似宿主噪声）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD 6170f78b，工作区仅 HEARTBEAT.md 变更
+判定：三端/容器/日志正常，仅内存破线+load 抬升需下轮复核 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（可选）
