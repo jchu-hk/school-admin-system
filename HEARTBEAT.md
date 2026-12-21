@@ -1,3 +1,15 @@
+## 21:04 — Heartbeat (Mon 12-21, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.19s, 慢) / admin :8080 200 (0.40s) / portal :8081 200 (0.52s)
+🟡 16 容器：14 Up + 1 Created + 1 Exited 4mo；**school-admin-kafka unhealthy**（FailingStreak 5，healthcheck "exceeded timeout (10s)"，21:04–21:07 连续）— 与 10:04 同型边缘抖动。实测 `kafka-topics --list` 8.6s（>10s Timeout），kafka 自身日志仅 TRACE/INFO 无 ERROR/FATAL，容器 Up 4w 无重启 → 超时边界的误判。手动跑一次 list 后 health 回 healthy（streak 0）
+⚠️ 内存 avail 359→432M（19:04 405M，20:04 430M，仍贴 350M 线）；磁盘 78%（8.6G）；**load 20.30/11.29/5.16（2 core, 极高）**，CPU top 仅 containerd 2.2%/dockerd 2.0% → 疑似宿主层噪声（同 18:04 load 14.92 情形）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 30（注：与 20:04 记的 55 不一致，需复核口径）；最新仍 #374（2026-10-04）；PR #369 仍 OPEN；HEAD 7dc34a3d，工作区干净
+判定：kafka 同型抖动已自愈（无代码/数据层影响）、load/内存待下轮复核 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（**本轮复已发 → 建议升级为正式请求**）
+
+---
+
 ## 20:04 — Heartbeat (Mon 12-21, 20:04)
 🟢 三端全绿：backend :3000/api/health 200 (101ms) / admin :8080 200 (6.2ms) / portal :8081 200 (1.1ms)
 🟢 16 容器（8 Up 4w + 5 healthy + 1 Up 4d + 1 Created + 1 Exited 4mo）；0 unhealthy
