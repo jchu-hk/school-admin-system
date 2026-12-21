@@ -9,6 +9,7 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 
 ---
 
+## 08:04 — Heartbeat (Mon 12-21, 08:04)
 🟢 三端全绿：backend :3000/api/health 200 (19ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.8ms)
 🟢 13 Up（8 Up 4w + 5 healthy + 1 Up 4d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 495M（20:04 475M ↑）；磁盘 77%（8.7G）
 🟢 backend 近 65m ERROR/FATAL = 0
