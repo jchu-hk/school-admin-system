@@ -1,3 +1,15 @@
+## 13:04 — Heartbeat (Mon 12-21, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (83ms) / admin :8080 200 (5.1ms) / portal :8081 200 (1.6ms)
+🟢 14 容器全 Up + 1 Created + 1 Exited 4mo；0 unhealthy（kafka 持续 healthy，无再抖动）
+🟢 内存 avail 450M（free 表 450 / MemAvailable 460，10:04 558M ↓~108M，仍在线内）；磁盘 77%（8.6G）；load 0.89/0.57/0.53
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD 795d9c3e（仅 HEARTBEAT.md 待提交）
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（本轮未复发，可选）
+
+---
+
 ## 10:04 — Heartbeat (Mon 12-21, 10:04)
 🟢 三端全绿：backend :3000/api/health 200 (2.3ms) / admin :8080 200 (3.4ms) / portal :8081 200 (1.0ms)
 🟢 14 容器（8 Up 4w + 5 healthy + kafka now healthy 4w）+ 1 Created + 1 Exited 4mo；**0 unhealthy**（kafka 10:03 起连续 5 次 healthcheck ExitCode 0 / FailingStreak 0，自愈确认）
@@ -2805,3 +2817,25 @@ Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_da
 判定：无新信号 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
+## 11:04 — Heartbeat (Mon 12-21, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (56ms) / admin :8080 200 (3.8ms) / portal :8081 200 (1.6ms)
+🟢 14 容器 Up（8 Up 4w + postgres/redis/alertmanager/opa/prometheus/exporter 等 + zk 4d + kafka 4w）；**0 unhealthy**（kafka 持续 healthy）；+1 Created +1 Exited 4mo
+🟢 内存 avail 462M（10:04 558M ↓96M，安全线内）；磁盘 78%（8.6G）；load 0.54/0.37/0.34（2 core）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD 795d9c3e（10:04 commit）
+判定：无新信号 → 静默不打扰。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（可选）
+
+## 12:04 — Heartbeat (Mon 12-21, 12:04)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (4.1ms) / portal :8081 200 (0.8ms)
+🟢 14 容器 Up（含 kafka healthy、zk、pg/redis/opa healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy（kafka 持续健康）
+🟢 内存 avail 434M（10:04 558M ↓124M，仍在安全线）；磁盘 78%（8.6G）；load 0.55/0.41/0.37（2 core）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD 795d9c3e
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（可选）
