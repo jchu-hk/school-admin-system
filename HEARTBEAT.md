@@ -1,3 +1,31 @@
+## 10:04 — Heartbeat (Mon 12-21, 10:04)
+⚠️ 更正上轮（09:04）"0 unhealthy" 记录错误：school-admin-kafka 当时已 unhealthy。本轮发现 → 已自愈。
+
+---
+
+## 10:04' — Heartbeat (Mon 12-21, 10:04)
+🟡→🟢 14 容器 Up；**school-admin-kafka 曾 unhealthy**：healthcheck 连续超时（ExitCode -1, "Health check exceeded timeout (10s)", streak 6）。诊断：`kafka-topics --list` 实测 6.8~11.6s（>10s Timeout）→ 超时边界导致误判；端口 9092 / ZK 2181 均通，Kafka 自身日志 0 ERROR/FATAL，restartcount=2 但本轮无重启，非 OOM。手动跑 2 次 list 后 health 回 healthy（streak 0）。⚠️ 根因=10s Timeout 过紧 + 宿主机 load 7.85（2 核）+ 内存吃紧（avail 441M）/无 swap，属**边缘抖动**，后续心搏继续盯，若复发 → 建议放宽 kafka healthcheck Timeout（需授权，PHI 运维改造）。
+🟢 三端全绿：backend :3000/api/health 200 (545ms) / admin :8080 200 (50ms) / portal :8081 200 (1.4ms)
+🟢 14 Up（8 Up 4w + 4 healthy + 1 Up 4d + kafka已回healthy）+ 1 Created + 1 Exited 4mo；内存 avail 441M（09:04 362M ↑79M，安全线内）；磁盘 78%（8.6G）；无 swap；load 7.85/9.72/5.10（2 core）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD e789dcc8
+判定：kafka unhealthy 已自愈（无代码/数据层影响）→ 记档 + 低风险监控，静默不打扰。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽授权（边缘抖动，可选）
+
+---
+
+## 10:04_old — Heartbeat (Mon 12-21, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (456ms) / admin :8080 200 (48ms) / portal :8081 200 (6.6ms)
+🟢 14 Up（8 Up 4w + 5 healthy + 1 Up 4d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 476M（09:04 362M ↑114M，回升，脱险）；磁盘 78%（8.6G）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55，最新仍 #374（2026-10-04）；唯一 open PR #369（仍 OPEN）；HEAD e789dcc8
+判定：无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① schema 漂移总修授权(#374，含 attendance_daily_reports.school_id + LunchChange.created_by) ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置
+
+---
+
 ## 09:04 — Heartbeat (Mon 12-21, 09:04)
 🟢 三端全绿：backend :3000/api/health 200 / admin :8080 200 / portal :8081 200
 🟢 14 Up（8 Up 4w + 5 healthy + 1 Up 4d）+ 1 Created + 1 Exited 4mo；0 unhealthy；内存 avail 362M（08:04 491M ↓129M，⚠️ 持续下降，下轮看是否跌破 350M）；磁盘 78%（8.6G）
