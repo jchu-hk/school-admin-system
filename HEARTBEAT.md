@@ -1,3 +1,13 @@
+## 14:00 — Heartbeat (Mon 12-21, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (9.8ms) / admin :8080 200 (4.8ms) / portal :8081 200 (1.0ms)
+🟢 容器 0 unhealthy（kafka 保持 healthy，抖动未复发）；1 Created + 1 Exited 4mo
+🟢 内存 avail 519M（13:04 450M ↑69M）；磁盘 78%（8.6G）；load 0.26/0.41/0.63（已回落）
+🟡 backend 近 65m ERROR/FATAL = 2：LunchReminderScheduler cron（13:00 `column LunchChange.created_by does not exist`、14:00 `missing FROM-clause entry for table "change"`）→ 已知 #374，非新增
+🟢 GH：open 55（无新增），最新仍 #374；open PR #369（仍 OPEN）；HEAD 3e7c33fb，工作区干净
+判定：无实质新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（可选）
+
 ## 13:04 — Heartbeat (Mon 12-21, 13:04)
 🟢 三端全绿：backend :3000/api/health 200 (83ms) / admin :8080 200 (5.1ms) / portal :8081 200 (1.6ms)
 🟢 14 容器全 Up + 1 Created + 1 Exited 4mo；0 unhealthy（kafka 持续 healthy，无再抖动）

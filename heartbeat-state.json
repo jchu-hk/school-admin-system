@@ -1,5 +1,5 @@
 {
-  "lastHeartbeat": "2026-12-21T09:04:00+08:00",
+  "lastHeartbeat": "2026-12-21T14:00:00+08:00",
   "status": "green",
-  "note": "three-end green (3000/8080/8081 200); 13 Up +1 Created +1 Exited; mem avail 362M (↓129M, watch); 0 backend errors 65m; GH open 55; PR #369 open; HEAD 1697c22f"
+  "note": "three-end green; 0 unhealthy; mem avail 519M; 2 backend errors 65m = known #374 LunchReminderScheduler; GH open 55, PR #369 open; HEAD 3e7c33fb"
 }
