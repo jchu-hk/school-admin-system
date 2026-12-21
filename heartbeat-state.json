@@ -1,5 +1,5 @@
 {
-  "lastHeartbeat": "2026-12-21T18:04:00+08:00",
+  "lastHeartbeat": "2026-12-21T19:00:00+08:00",
   "status": "yellow",
-  "note": "three-end green; 0 unhealthy; mem avail 507M (up from 357M); load 14.92 very high; backend 2 errors 65m = #374 daily report schema drift; GH open 55, PR #369 open; HEAD 195be645"
+  "note": "three-end green; 0 unhealthy; mem avail 534M; load 0.41 back to normal; 2 errors 65m = #374 daily report schema drift at 18:00; GH open 55, PR #369 open; HEAD 16c23201"
 }

@@ -1,3 +1,15 @@
+## 19:00 — Heartbeat (Mon 12-21, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (15ms) / admin :8080 200 (9.6ms) / portal :8081 200 (3.3ms)
+🟢 16 容器（8 Up 4w + 5 healthy + 1 Up 4d + 1 Created + 1 Exited 4mo）；0 unhealthy
+🟢 内存 avail 534M（18:04 507M ↑27M）；磁盘 78%（8.6G）；load 0.41/0.44/0.56（18:04 的 14.92 已完全回落 ✅）
+🟡 backend 近 65m ERROR/FATAL = 2：18:00 DailyReportService `column "school_id" of relation "attendance_daily_reports" does not exist` ×2 → #374 整点复发（已知，非新增）
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD 16c23201，工作区干净
+判定：无新故障信号，load 异常已消 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（可选）
+
+---
+
 ## 17:04 — Heartbeat (Mon 12-21, 17:04)
 🟢 三端全绿：backend :3000/api/health 200 (89ms) / admin :8080 200 (31ms) / portal :8081 200 (1.2ms)
 🟢 16 容器（8 Up 4w + 5 healthy + 1 Up 4d + 1 Created + 1 Exited 4mo）；0 unhealthy
