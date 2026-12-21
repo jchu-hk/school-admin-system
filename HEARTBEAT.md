@@ -1,3 +1,15 @@
+## 15:04' — Heartbeat (Mon 12-21, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (66ms) / admin :8080 200 (8.8ms) / portal :8081 200 (1.4ms)
+🟢 容器 16：8 Up 4w + 5 healthy + 1 Up 4d + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail 435M（15:04 前轮记 425M，稳定在 430M 左右，安全线内）；磁盘 77%（8.7G）；load 0.71/0.45/0.43
+🟡 backend 近 65m ERROR/FATAL = 1：仅 14:00 LunchReminderScheduler `missing FROM-clause entry for table "change"` → 已知 #374，非新增
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD 66566d7b，工作区干净
+判定：无新信号，内存未破 350M 线 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（可选）
+
+---
+
 ## 15:04 — Heartbeat (Mon 12-21, 15:04)
 🟢 三端全绿：backend :3000/api/health 200 (51ms) / admin :8080 200 (4.2ms) / portal :8081 200 (1.0ms)
 🟢 16 容器（13 Up 4w + 1 Up 4d + 1 healthy + 1 Created + 1 Exited 4mo）；0 unhealthy
