@@ -1,3 +1,51 @@
+## 09:06 — Heartbeat (Tue 12-22, 09:06)
+🟢 三端全绿：backend :3000/api/health 200 (4.6s，较 09:05 的 241ms 明显慢，与 load 9.55 同向) / admin :8080 200 (0.70s) / portal :8081 200 (0.75s)
+🟢 16 容器：14 Up + 1 Created + 1 Exited 4mo；**kafka 已回 healthy ✅（streak=1，09:05 的 UNHEALTHY 已自愈）**
+⚠️ 内存 avail **314M（已破 350M 线 ✅报警，09:00 356M ↓42M）**；磁盘 78%（8.6G）；**load 9.55/10.88/5.93（2 core，连续第 4 轮偏高：13.11→9.55）**
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；PR #369 仍 OPEN；HEAD 177687ed，工作区 M HEARTBEAT.md + patrol/summary 未跟踪
+判定：kafka 抖动自愈（第 3 次同型，确认是 healthcheck 10s 边界误判）；但**内存 avail 跌破 350M 线 + load 连续 4 轮 >5 + 三端响应变慢（backend 4.6s）** = 资源压力信号，非新故障。下轮若内存 <300M 或 backend 超时 → 升级报警。kafka Timeout 放宽请求保持。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ **kafka healthcheck Timeout 10s→30s（正式请求）** ⑦ 内存/load 资源压力（需确认是否允许清理或扩容）
+
+---
+
+## 09:05 — Heartbeat (Tue 12-22, 09:05)
+🟢 三端全绿：backend :3000/api/health 200 (241ms) / admin :8080 200 (220ms) / portal :8081 200 (59ms)
+🔴 16 容器：14 Up + 1 Created + 1 Exited 4mo；**school-admin-kafka UNHEALTHY（FailingStreak 9，连续 8 次 "Health check exceeded timeout (10s)"）**，容器 running/restarts 不变（Up 4w，StartedAt 11-19）→ 非重启故障。实测 `kafka-topics --list` 11.2s（>10s Timeout，跑完后仍未回 healthy）
+⚠️ 内存 avail 420M（09:00 356M ↑64M）；磁盘 78%（8.6G）；**load 13.11/11.87/5.82（2 core，极高，同 21:04 load 20.30 宿主层噪声情形）**
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55；PR #369 仍 OPEN；HEAD 177687ed，工作区 M HEARTBEAT.md + memory/
+判定：kafka 抖动持续（第 3 次同型，8 连败已超 21:04 的 5 连败），但属 healthcheck 10s 边界误判、kafka 日志无 ERROR/FATAL、业务三端与 backend 日志全绿 → 不升级为故障，**kafka healthcheck Timeout 放宽 由「可选」升为正式请求**。load/内存下轮复核。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ **kafka healthcheck Timeout 10s→30s（正式请求）**
+
+---
+
+## 09:00 — Heartbeat (Tue 12-22, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (4.2ms) / portal :8081 200 (1.0ms)
+🟢 16 容器，0 unhealthy（kafka 保持 healthy）；1 Created + 1 Exited 4mo
+🟡 内存 avail 356M（07:00 434M ↓78M，贴近 350M 线，需关注）；磁盘 78%（8.6G）；load 2.66/1.46/0.86（2 core，轻度上升）
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open 55；PR #369 仍 OPEN；HEAD 177687ed（chore: dashboard rebuild），HEARTBEAT.md + memory/ 有未提交变更
+判定：三端/容器/日志全绿，内存贴线但无故障信号 → 静默，下轮复核内存。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽
+
+---
+
+## 07:00 — Heartbeat (Tue 12-22, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (19.5ms) / admin :8080 200 (4.6ms) / portal :8081 200 (1.1ms)
+🟢 16 容器，0 unhealthy（**kafka 已回 healthy** ✅ 21:04 抖动自愈）；1 Created + 1 Exited 4mo；zookeeper 容器改名 Up 5d
+🟢 内存 avail 434M（昨 21:04 432M 持平）；磁盘 78%（8.6G）；**load 0.57/0.52/0.55（2 core，昨 20.30 已完全回落 ✅）**
+🟢 backend 近 65m ERROR/FATAL = 0
+🟢 GH：open **55**（按 createdAt 复核确认，21:04 记的 30 为口径错误）；最新仍 #374（2026-10-04）；PR #369 仍 OPEN；HEAD 70a5c547，工作区干净
+判定：全绿、无新 issue/PR、无新故障 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（昨复发 1 次，建议升级为正式请求）
+
+---
+
 ## 21:04 — Heartbeat (Mon 12-21, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.19s, 慢) / admin :8080 200 (0.40s) / portal :8081 200 (0.52s)
 🟡 16 容器：14 Up + 1 Created + 1 Exited 4mo；**school-admin-kafka unhealthy**（FailingStreak 5，healthcheck "exceeded timeout (10s)"，21:04–21:07 连续）— 与 10:04 同型边缘抖动。实测 `kafka-topics --list` 8.6s（>10s Timeout），kafka 自身日志仅 TRACE/INFO 无 ERROR/FATAL，容器 Up 4w 无重启 → 超时边界的误判。手动跑一次 list 后 health 回 healthy（streak 0）
