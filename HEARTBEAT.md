@@ -1,3 +1,15 @@
+## 10:04 — Heartbeat (Tue 12-22, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (30ms) / admin :8080 200 (5.6ms) / portal :8081 200 (1.3ms) — 09:06 的 4.6s 慢响已恢复 ✅
+🟢 16 容器：14 Up + 1 Created + 1 Exited 4mo；**kafka 保持 healthy ✅（连续第 2 轮）**
+🟢 内存 avail **510M（09:06 的 314M 破线已回升 ✅ +196M）**；磁盘 78%（8.6G）；**load 0.79/0.48/0.80（2 core，已从 9.55 完全回落 ✅）** → 上轮资源压力信号解除
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD ae0ee35c（chore: heartbeat 09:06），工作区干净
+判定：上轮三项告警（内存 314M 破线 / load 9.55 / backend 4.6s）本轮全部自愈，无新故障 → **静默，不升级**。资源压力疑为临时负载尖峰，非泄漏。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s（正式请求，本轮未复发）⑦ 内存/load 尖峰（本轮已解除，仅留档）
+
+---
+
 ## 09:06 — Heartbeat (Tue 12-22, 09:06)
 🟢 三端全绿：backend :3000/api/health 200 (4.6s，较 09:05 的 241ms 明显慢，与 load 9.55 同向) / admin :8080 200 (0.70s) / portal :8081 200 (0.75s)
 🟢 16 容器：14 Up + 1 Created + 1 Exited 4mo；**kafka 已回 healthy ✅（streak=1，09:05 的 UNHEALTHY 已自愈）**
