@@ -1,3 +1,15 @@
+## 11:04 — Heartbeat (Tue 12-22, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (30ms) / admin :8080 200 (6.4ms) / portal :8081 200 (1.0ms)
+🟢 14 Up：14 容器，kafka 保持 healthy（连续第 3 轮 ✅）；+1 Created(zen_kowalevski) +1 Exited 4mo
+🟢 内存 avail 488M（10:04 510M ↓22M，线内）；磁盘 78%（8.6G）；load 0.52/0.39/0.49（2 core，低位稳定 ✅）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD 99385b4a，工作区干净
+判定：全绿、无新故障 → **静默，不升级**。上轮三项告警持续处于解除状态。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s（正式请求） ⑦ 内存/load 尖峰（已解除，仅留档）
+
+---
+
 ## 10:04 — Heartbeat (Tue 12-22, 10:04)
 🟢 三端全绿：backend :3000/api/health 200 (30ms) / admin :8080 200 (5.6ms) / portal :8081 200 (1.3ms) — 09:06 的 4.6s 慢响已恢复 ✅
 🟢 16 容器：14 Up + 1 Created + 1 Exited 4mo；**kafka 保持 healthy ✅（连续第 2 轮）**
