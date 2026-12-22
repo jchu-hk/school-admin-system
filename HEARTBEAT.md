@@ -3039,3 +3039,13 @@ Needs input（累积）：① schema 漂移总修授权(#374) ② PR #369 rebase
 判定：三端/容器/日志正常，仅内存破线+load 抬升需下轮复核 → 静默。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 放宽（可选）
+
+## 12:04 — Heartbeat (Tue 12-22, 12:04)
+🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (4.3ms) / portal :8081 200 (1.0ms)
+🟢 16 容器：14 Up（5 healthy 含 kafka）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail 392M（11:04 488M ↓96M，线内但接近 350M）；磁盘 78%（8.6G）；load 0.98/0.77/0.58（2 core，低位）
+🟢 backend 近 70m ERROR/FATAL = 0
+🟢 GH：open 55（最新仍 #374，2026-10-04）；PR #369 仍 OPEN；HEAD ca39347d，工作区干净
+判定：全绿，内存回落但在警戒线附近 → 静默，下轮复核内存。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存告警阈值（当前 392M，若 <350M 再报）
