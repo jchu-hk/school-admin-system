@@ -1,3 +1,15 @@
+## 13:04 — Heartbeat (Tue 12-22, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (63ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.9ms)
+🟢 14 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo；kafka 保持 healthy（连续第 4 轮 ✅）；0 unhealthy
+🟢 内存 avail 417M（11:04 488M ↓71M，线内）；磁盘 78%（8.6G）；load 0.43/0.47/0.44（2 core，低位稳定 ✅）
+🟡 backend 近 70m ERROR = 1：13:00 `LunchReminderScheduler 午膳变更提醒任务失败: column LunchChange.created_by does not exist` → 已知 #374 schema 漂移的定时任务复发（与上轮同类，非新故障）
+🟢 GH：open 55（最新 #374, 2026-10-04）；HEAD 374c2381，工作区干净
+判定：三端/容器/资源全绿；唯一 ERROR 是 #374 既有症状，待授权修复 → **静默，不升级**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 尖峰（已解除，仅留档）
+
+---
+
 ## 11:04 — Heartbeat (Tue 12-22, 11:04)
 🟢 三端全绿：backend :3000/api/health 200 (30ms) / admin :8080 200 (6.4ms) / portal :8081 200 (1.0ms)
 🟢 14 Up：14 容器，kafka 保持 healthy（连续第 3 轮 ✅）；+1 Created(zen_kowalevski) +1 Exited 4mo
