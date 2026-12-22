@@ -1,3 +1,27 @@
+## 19:04 — Heartbeat (Tue 12-22, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.0ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
+🟢 15 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo(cloudflared)；0 unhealthy（kafka healthy）；容器均 Up 33m（gateway 19:04 前后重启，容器重启属同批 ✅）
+🟢 内存 avail **1332M**；磁盘 77%（8.9G）；load **0.22/0.34/0.32**（2 core，低位 ✅）
+🟡 backend 近 75m ERROR = 2（18:00 DailyReportService）：`column AttendanceDailyReport.school_id does not exist` + `column "school_id" of relation "attendance_daily_reports" does not exist` → #374 schema 漂移既有症状，无 FATAL
+🟢 GH：open 55；PR #369 仍 OPEN；HEAD 93646009；工作区 M HEARTBEAT.md / memory/pm-patrol-2026-12-22.md + 未跟踪 memory/pm-summary-2026-12-22-1800.md
+判定：三端/容器/资源全绿；ERROR 全为 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权（新增 attendance_daily_reports.school_id 变体） ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 抬升（已解除，留档）
+
+---
+
+## 19:00 — Heartbeat (Tue 12-22, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (16ms) / admin :8080 200 (6.5ms) / portal :8081 200 (1.7ms)
+🟢 15 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy（kafka healthy 连续第 8 轮 ✅）
+🟢 内存 avail **1532M**（16:04 363M → 大幅回升 ✅ 贴线解除）；磁盘 77%（8.9G）；load **0.20/0.26/0.28**（2 core，16:04 的 4.20 已回落 ✅）
+🟡 backend 近 70m ERROR = 4（18:00 定时任务）：`column AttendanceDailyReport.school_id does not exist` + `column "school_id" of relation "attendance_daily_reports" does not exist` → #374 schema 漂移既有症状（新表名变体，同一根因），非新故障；无 FATAL
+🟢 GH：open **55**（API 复核；最新 #374, 2026-10-04）；无新 P0/P1、无可启动新任务；PR #369 仍 OPEN；HEAD 93646009，工作区仅未跟踪 memory/pm-summary-2026-12-22-1800.md
+判定：三端/容器/资源全绿（内存与 load 告警均解除）；ERROR 全为 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权（新增 attendance_daily_reports.school_id 变体，18:00 起触发） ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 抬升（已解除，留档）
+
+---
+
 ## 16:04 — Heartbeat (Tue 12-22, 16:04)
 🟢 三端全绿：backend :3000/api/health 200 (85ms) / admin :8080 200 (6.0ms) / portal :8081 200 (1.4ms)
 🟢 14 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo；kafka 保持 healthy（连续第 7 轮 ✅）；0 unhealthy
