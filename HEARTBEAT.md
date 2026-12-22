@@ -3061,3 +3061,13 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：全绿，内存回落但在警戒线附近 → 静默，下轮复核内存。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存告警阈值（当前 392M，若 <350M 再报）
+
+## 14:04 — Heartbeat (Tue 12-22, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 / admin :8080 200 / portal :8081 200
+🟢 16 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail 509M（12:04 392M ↑117M，回落至安全区）；磁盘 78%（8.6G）；load 0.15/0.39/0.53（低位）
+🟡 backend 近 70m ERROR = 2（13:00 LunchReminderScheduler `LunchChange.created_by does not exist`；14:00 午膳变更自动拒绝 `missing FROM-clause entry for table "change"`）→ 均属 #374 schema 漂移，按 cron 节奏复发，无新增根因
+🟢 GH：open 55（最新仍 #374，2026-10-04，无新增）；PR #369 仍 OPEN；HEAD a64e91af
+判定：除 #374 已知复发报错外全绿，无新信号 → 静默。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权（每天 13:00/14:00/18:00 报错，已确认非一次性）② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s（可选）
