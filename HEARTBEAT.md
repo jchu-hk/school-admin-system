@@ -1,3 +1,15 @@
+## 15:04 — Heartbeat (Tue 12-22, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (190ms) / admin :8080 200 (28ms) / portal :8081 200 (3.8ms)
+🟢 14 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo；kafka 保持 healthy（连续第 6 轮 ✅）；0 unhealthy
+🟢 内存 avail 389M（14:04 415M ↓26M，线内）；磁盘 78%（8.6G）；load 0.57/0.43/0.38（2 core，低位 ✅）
+🟡 backend 近 75m ERROR = 2：仅 14:00 `LunchChange` 相关（missing FROM-clause entry for table "change"），15:00 未新增；仍属 #374 schema 漂移既有症状，非新故障
+🟢 GH：open 55（最新 #374, 2026-10-04）；HEAD d6bf3a2f，工作区干净
+判定：三端/容器/资源全绿；ERROR 均为 #374 既有症状（15:00 无新增）→ **静默，不升级**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 尖峰（已解除，仅留档）
+
+---
+
 ## 14:04 — Heartbeat (Tue 12-22, 14:04)
 🟢 三端全绿：backend :3000/api/health 200 (85ms) / admin :8080 200 (7.9ms) / portal :8081 200 (1.6ms)
 🟢 14 Up + 1 Created(zen_kowalevski) + 1 Exited 4mo；kafka 保持 healthy（连续第 5 轮 ✅）；0 unhealthy
