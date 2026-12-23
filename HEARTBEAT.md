@@ -3281,3 +3281,13 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：三端/容器/资源全绿，仅 #374 同源定时任务报错 1 条（非新增 blocker）→ **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 16:04 — Heartbeat (Wed 12-23, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (24ms) / admin :8080 200 (17ms) / portal :8081 200 (16ms)
+🟢 14 Up（all Up 22h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **978M**（12:04 1162M ↓184M，安全线内）；磁盘 77%（8.9G）；load **2.00/1.45/0.83**（2 core，1min 略高，观察）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55；唯一 open PR #369 仍 OPEN；HEAD e1acfa98；工作区仅未跟踪 memory/pm-patrol-2026-12-23.md
+判定：全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
