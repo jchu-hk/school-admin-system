@@ -3269,3 +3269,15 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：三端/容器/资源全绿，仅 #374 既知症状 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 15:04 — Heartbeat (Wed 12-23, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.1ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
+🟢 14 Up（含 5 healthy，全部 Up 21h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **1049M**（12:04 1162M ↓113M，安全线内）；磁盘 77%（8.9G）；load **0.35/0.31/0.30**（2 core，低位 ✅）
+🟡 backend 近 80m ERROR=**1**：`[LunchReminderScheduler] 【Cron】午膳变更自动拒绝任务失败: missing FROM-clause entry for table "change"`（14:00 定时任务，与 #374 schema 漂移同源 → 症状复发，待 #374 总修授权）
+🟢 GH：open 55；唯一 open PR #369 仍 OPEN；HEAD ca209d2a；工作区未跟踪 memory/pm-patrol-2026-12-23.md
+判定：三端/容器/资源全绿，仅 #374 同源定时任务报错 1 条（非新增 blocker）→ **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
