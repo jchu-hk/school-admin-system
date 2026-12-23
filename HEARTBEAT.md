@@ -1,9 +1,9 @@
 ## 09:00 — Heartbeat (Wed 12-23, 09:00)
-🟢 三端全绿：backend :3000/api/health 200 (2.0ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
-🟢 16 容器：14 Up（含 5 healthy，kafka healthy）+ 1 Created(zen_kowalevski) + 1 Exited 4mo(cloudflared)；0 unhealthy
-🟢 内存 avail **1130M**（08:04 1225M ↓95M，安全）；磁盘 77%（8.9G）；load **0.85/0.46/0.36**（2 core，低位 ✅）
-🟢 backend 近 80m ERROR/FATAL = **0**（#374 定时任务症状未复发 ✅）
-🟢 GH：open 55；唯一 open PR #369 仍 OPEN；HEAD 691927fb；工作区 M HEARTBEAT.md / memory/pm-patrol-2026-12-22.md + 未跟踪 memory/pm-summary-2026-12-22-1800.md
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
+🟢 15 容器 Up（含 5 healthy，kafka healthy，全部 Up 14h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo(cloudflared)；0 unhealthy
+🟢 内存 avail **978M**（08:04 1225M ↓247M，安全线内）；磁盘 77%（8.9G）；load **0.94/0.50/0.37**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**（无 FATAL）
+🟢 GH：open 55；唯一 open PR #369 仍 OPEN；HEAD 854bf873（chore: heartbeat 09:00）；工作区干净
 判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
