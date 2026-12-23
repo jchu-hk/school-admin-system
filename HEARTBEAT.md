@@ -1,3 +1,15 @@
+## 07:00 — Heartbeat (Thu 12-24, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (4.2ms) / admin :8080 200 (1.9ms) / portal :8081 200 (0.9ms)
+🟢 14 Up（含 4 healthy）+ 1 Exited 4mo；0 unhealthy；Up 1d12h
+🟢 内存 avail **918M**（21:04 1009M ↓91M，安全线内）；磁盘 77%（8.9G）；load **0.78/0.40/0.34**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**（#374 症状本轮无新增 ✅）
+🟢 GH：open 55（无新增，12-20 后无新建）；唯一 open PR #369 仍 OPEN；HEAD d54d83c3（chore: dashboard rebuild）；工作区未跟踪 memory/pm-patrol-2026-12-23.md
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 21:04 — Heartbeat (Wed 12-23, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
 🟢 14 Up（Up 27h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
