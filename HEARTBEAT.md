@@ -1,3 +1,15 @@
+## 19:04 — Heartbeat (Wed 12-23, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.2ms) / admin :8080 200 (0.6ms) / portal :8081 200 (1.7ms)
+🟢 14 Up（含 5 healthy，全部 Up 25h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **1064M**（18:04 1066M → 持平，安全线内）；磁盘 77%（8.9G）；load **0.38/0.51/0.45**（2 core，低位 ✅）
+🟡 backend 近 80m ERROR = 2（18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist` ×2）→ #374 schema 漂移整点复发，无 FATAL，无新增
+🟢 GH：open 30（API 复核口径）；唯一 open PR #369 仍 OPEN；HEAD 7212c06f（chore: heartbeat 18:04）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-23.md
+判定：三端/容器/资源全绿；ERROR 全为 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 18:04 — Heartbeat (Wed 12-23, 18:04)
 🟢 三端全绿：backend :3000/api/health 200 (3.7ms) / admin :8080 200 (0.8ms) / portal :8081 200 (0.8ms)
 🟢 14 Up（含 5 healthy，全部 Up 24h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
@@ -3314,4 +3326,16 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 🟢 GH：open 55；唯一 open PR #369 仍 OPEN；HEAD 2ee85a08；工作区仅未跟踪 memory/pm-patrol-2026-12-23.md
 判定：全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 19:00 — Patrol (Wed 12-23, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (4.5ms) / admin :8080 200 (0.8ms) / portal :8081 200 (0.7ms)
+🟢 14 Up + 1 Created + 1 Exited；0 unhealthy
+🟢 内存 avail **1081M**；磁盘 77%（8.9G）；load **1.28/0.80/0.52**（2 core）
+🟢 backend 近 60m ERROR/FATAL = **0**（#374 症状本轮未复发）
+🟢 GH：open 55，全部未指派；含 P0/P1 待启动任务（最高：374 p1 / 349-344 p0 等）；唯一 open PR #369 仍 OPEN；HEAD 7212c06f
+判定：全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，可启动任务无法派工。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
