@@ -3249,3 +3249,23 @@ Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn 
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
 
 ---
+
+## 14:00 — PM Patrol (Wed 12-23, 14:00)
+🟢 三端全绿：backend 200 / admin 200 / portal 200
+🟢 14 Up（5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail 1297M（13:04 1122M ↑175M）；磁盘 77%（8.9G）；load 0.32/0.60/0.62（2 core）
+🟡 backend 近 80m ERROR = 4（13:00/14:00 午膳 cron）→ #374 已知 schema 漂移复发，无新根因
+🟢 GH：open 55（无新增，最新 #374）；PR #369 仍 OPEN；HEAD ea42ebaa
+判定：全绿、无新信号 → **静默**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 14:04 — Heartbeat (Wed 12-23, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.5ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.5ms)
+🟢 14 Up（含 5 healthy，全部 Up 20h）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **1143M**（13:04 1122M → 持平，安全线内）；磁盘 77%（8.9G）；load **0.21/0.38/0.53**（2 core，低位 ✅）
+🟡 backend 近 80m ERROR = 2（13:00 `LunchChange.created_by does not exist`、14:00 `missing FROM-clause entry for table "change"`）→ #374 已知 schema 漂移 cron 复发，0 FATAL，无新根因
+🟢 GH：open 30 未指派/backlog；唯一 open PR #369 仍 OPEN；HEAD ea42ebaa；HEARTBEAT.md 心跳改动未提交
+判定：三端/容器/资源全绿，仅 #374 既知症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
