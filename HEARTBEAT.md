@@ -1,3 +1,15 @@
+## 19:04 — Heartbeat (Thu 12-24, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (3.3ms) / portal :8081 200 (0.9ms)
+🟢 14 Up（含 5 healthy，全部 Up 2 days）；0 unhealthy
+🟢 内存 avail **751M**（18:04 728M ↑23M，安全线内）；磁盘 77%（8.9G）；load **0.45/0.39/0.36**（2 core，低位 ✅）
+🟡 backend 近 90m ERROR = **4** → #374 schema 漂移新症状：18:00 DailyReportService `AttendanceDailyReport.school_id does not exist`（签到日报生成失败，无 FATAL）
+🟢 GH：open 55（最新 #374 无新增）；open PR 仅 #369 仍 OPEN；HEAD 647573a5（chore: heartbeat 18:04）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源正常；ERROR 属 #374 既有 schema 漂移 → **静默，不打扰用户**；#374 影响面扩大（学生/日程/午膳/日报）建议尽快授权总修。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 18:04 — Heartbeat (Thu 12-24, 18:04)
 🟢 三端全绿：backend :3000/api/health 200 (2.3ms) / admin :8080 200 (0.7ms) / portal :8081 200 (0.9ms)
 🟢 14 Up（含 5 healthy，全部 Up 2 days）+ 1 Created(zen_kowalevski) + 1 Exited 4mo；0 unhealthy
@@ -3550,3 +3562,15 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：功能故障复发（已知 #374，非新问题）→ **静默**，已在日报 Needs input 置顶等待授权。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（54 个可启动未指派任务含 p0 若干）。
 Needs input：① **#374 schema 漂移修复授权（本轮再次复发，优先级↑）** ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 19:00 — Patrol (Thu 12-24, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.7ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.8ms)
+🟢 14 Up（9 + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **811M**（14:00 900M ↓89M）；磁盘 77%；load **0.66/0.40/0.36**（2 core，低位 ✅）
+🔴 backend 近 90m ERROR = **4** → #374 schema 漂移**第三处症状（新）**：`AttendanceDailyReport.school_id does not exist` / `attendance_daily_reports.school_id does not exist`（18:00 班级/签到日报生成失败，DailyReportService）
+🟢 GH：open 55（无新增、无 created<24h 新 issue）；未指派 0；open PR 1（#369 仍 OPEN）；HEAD 647573a5
+判定：功能故障持续扩大（#374 已波及考勤日报模块）→ 仍属已知 #374，但**升级为 Needs input 第一优先**；本轮静默（无新 P0/P1 issue，已在日报清单）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（54 个可启动未指派任务）。
+Needs input：① **#374 schema 漂移修复授权（18:00 新增 attendance_daily_reports.school_id，已影响午膳+通知+考勤日报 3 模块，建议立即授权）** ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
