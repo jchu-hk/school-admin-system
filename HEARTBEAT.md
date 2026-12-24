@@ -1,4 +1,17 @@
 ## 09:00 — Heartbeat (Thu 12-24, 09:00)
+
+## 09:04 — Heartbeat (Thu 12-24, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.7ms)
+🟢 14 Up（9 Up 39h + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **692M**（09:00 716M ↓24M，安全线内）；磁盘 77%（8.9G）；load **0.18/0.37/0.36**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；HEAD 1e27b23d（chore: heartbeat 09:00）；工作区干净
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (0.7ms) / portal :8081 200 (0.5ms)
 🟢 15 容器 Up（9+4 Up 39h + 1 Up 38h）+ 1 Created + 1 Exited；0 unhealthy；Up 1d15h
 🟢 内存 avail **716M**（07:00 918M ↓202M，安全线内）；磁盘 77%（8.9G）；load **0.61/0.42/0.37**（2 core，低位 ✅）
@@ -3418,6 +3431,16 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 🟢 内存 avail **918M**（07:00 918M → 持平，安全线内）；磁盘 77%（8.9G）；load **0.73/0.49/0.41**（2 core，低位 ✅）
 🟢 backend 近 80m ERROR/FATAL = **0**
 🟢 GH：open 30（API 口径）；唯一 open PR #369 仍 OPEN；HEAD 311ba9c6（chore: dashboard rebuild）；工作区干净
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 10:04 — Heartbeat (Thu 12-24, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.4ms) / admin :8080 200 (5.4ms) / portal :8081 200 (0.6ms)
+🟢 15 容器 Up（9 + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy；Up 40h
+🟢 内存 avail **843M**（09:04 692M ↑151M，安全线内）；磁盘 77%；load **0.51/0.58/0.45**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；唯一 open PR #369 仍 OPEN；HEAD 1e27b23d；工作区 M HEARTBEAT.md
 判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
