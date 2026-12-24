@@ -1,3 +1,27 @@
+## 09:00 — Heartbeat (Thu 12-24, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (0.7ms) / portal :8081 200 (0.5ms)
+🟢 15 容器 Up（9+4 Up 39h + 1 Up 38h）+ 1 Created + 1 Exited；0 unhealthy；Up 1d15h
+🟢 内存 avail **716M**（07:00 918M ↓202M，安全线内）；磁盘 77%（8.9G）；load **0.61/0.42/0.37**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；唯一 open PR #369 仍 OPEN；HEAD 311ba9c6；工作区 M HEARTBEAT.md
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 09:00 — Heartbeat (Thu 12-24, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (0.9ms) / portal :8081 200 (1.9ms)
+🟢 14 Up + 1 Created + 1 Exited 4mo；0 unhealthy；Up 1d14h
+🟢 内存 avail **806M**（07:00 918M ↓112M，安全线内）；磁盘 77%（8.9G）；load **0.72/0.44/0.38**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；唯一 open PR #369 仍 OPEN；HEAD 311ba9c6（chore: dashboard rebuild）；工作区 M HEARTBEAT.md
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 07:00 — Heartbeat (Thu 12-24, 07:00)
 🟢 三端全绿：backend :3000/api/health 200 (4.2ms) / admin :8080 200 (1.9ms) / portal :8081 200 (0.9ms)
 🟢 14 Up（含 4 healthy）+ 1 Exited 4mo；0 unhealthy；Up 1d12h
@@ -3386,4 +3410,14 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 🟢 GH：open 55，全部未指派；含 P0/P1 待启动任务（最高：374 p1 / 349-344 p0 等）；唯一 open PR #369 仍 OPEN；HEAD 7212c06f
 判定：全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS，可启动任务无法派工。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 08:04 — Heartbeat (Thu 12-24, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.6ms)
+🟢 14 Up（含 5 healthy，全部 Up 38h）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **918M**（07:00 918M → 持平，安全线内）；磁盘 77%（8.9G）；load **0.73/0.49/0.41**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 30（API 口径）；唯一 open PR #369 仍 OPEN；HEAD 311ba9c6（chore: dashboard rebuild）；工作区干净
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
