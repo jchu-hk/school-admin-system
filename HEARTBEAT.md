@@ -1,3 +1,27 @@
+## 21:04 — Heartbeat (Thu 12-24, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (3.6ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
+🟢 14 Up（含 5 healthy，全部 Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **669M**（20:04 717M ↓48M，安全线内）；磁盘 77%（8.8G）；load **1.35/1.34/0.92**（2 core，较 20:04 的 1.79 回落，仍偏高观察）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增，最新仍 #374）；open PR 仅 #369 仍 OPEN；HEAD b1eb3407（chore: heartbeat 20:04）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**；内存与 load 均处观察带。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 21:00 — Heartbeat (Thu 12-24, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (2.4ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.8ms)
+🟢 14 Up（含 5 healthy，全部 Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **717M**（20:04 760M ↓43M，安全线内）；磁盘 77%（8.8G）；load **1.79/1.28/0.77**（2 core，较 20:04 的 0.80 抬升，观察）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；open PR 仅 #369 仍 OPEN；HEAD b1eb3407（chore: heartbeat 20:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**；load 抬升留观。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 20:04 — Heartbeat (Thu 12-24, 20:04)
 🟢 三端全绿：backend :3000/api/health 200 (20.7ms) / admin :8080 200 (3.2ms) / portal :8081 200 (1.9ms)
 🟢 14 Up（含 5 healthy，全部 Up 2 days）；0 unhealthy
