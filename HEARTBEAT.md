@@ -1,3 +1,15 @@
+## 11:04 — Heartbeat (Thu 12-24, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (0.5ms) / portal :8081 200 (2.5ms)
+🟢 14 Up（9 Up 41h + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **769M**（09:04 692M ↑77M，安全线内）；磁盘 77%（8.9G）；load **0.14/0.25/0.34**（2 core，低位 ✅）
+🟢 backend 近 80m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增）；唯一 open PR #369 仍 OPEN；HEAD 15a5fd60（chore: heartbeat 10:04）；工作区干净
+判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 09:00 — Heartbeat (Thu 12-24, 09:00)
 
 ## 09:04 — Heartbeat (Thu 12-24, 09:04)
