@@ -1,3 +1,15 @@
+## 14:04 — Heartbeat (Thu 12-24, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.5ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
+🟢 14 Up（9 Up 44h + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **822M**（11:04 769M ↑53M，安全线内）；磁盘 77%（8.9G）；load **1.71/1.32/0.80**（2 core，中位偏高，观察）
+🔴 backend 近 80m ERROR/FATAL = **2** → #374 schema 漂移复发（13:00 LunchReminderScheduler `LunchChange.created_by does not exist`；14:00 `missing FROM-clause entry for table "change"`）
+🟢 GH：open 55（无新增）；唯一 open PR #369 仍 OPEN；HEAD 85fca196（chore: heartbeat 13:04）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源正常，但 #374 每日 cron 报错持续复发 → **需用户授权总修**（已置顶 Needs input）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 11:04 — Heartbeat (Thu 12-24, 11:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (0.5ms) / portal :8081 200 (2.5ms)
 🟢 14 Up（9 Up 41h + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
@@ -3478,3 +3490,15 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：三端/容器/资源/日志全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 14:00 — Patrol (Thu 12-24, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (5.0ms) / admin :8080 200 (1.9ms) / portal :8081 200 (1.3ms)
+🟢 14 Up（9 + 5 healthy，43h）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **900M**（13:04 846M ↑54M）；磁盘 77%（8.9G）；load **1.79/0.93/0.56**（2 core，略升）
+🔴 backend 近 90m ERROR = **4** → #374 schema 漂移症状复发：`LunchChange.created_by does not exist`（13:00）、`missing FROM-clause entry for table "change"`（14:00）两处午膳定时任务失败
+🟢 GH：open 55（无新增 P0/P1）；open PR 1（#369 仍 OPEN）；HEAD 85fca196
+判定：功能故障复发（已知 #374，非新问题）→ **静默**，已在日报 Needs input 置顶等待授权。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（54 个可启动未指派任务含 p0 若干）。
+Needs input：① **#374 schema 漂移修复授权（本轮再次复发，优先级↑）** ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
