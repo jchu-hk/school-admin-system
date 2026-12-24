@@ -1,3 +1,15 @@
+## 15:04 — Heartbeat (Thu 12-24, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.9ms) / admin :8080 200 (2.1ms) / portal :8081 200 (1.3ms)
+🟢 14 Up（9 + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy；kafka healthy
+🟢 内存 avail **728M**（14:04 822M ↓94M，安全线内）；磁盘 77%（8.9G）；load **0.58/0.39/0.37**（2 core，已回落 ✅）
+🟡 backend 近 80m ERROR = **1**（14:00 午膳自动拒绝 `missing FROM-clause entry for table "change"`）→ #374 整点复发，无 FATAL
+🟢 GH：open 55（最新仍 #374 无新增）；open PR 仅 #369 仍 OPEN；HEAD 21b188be（chore: heartbeat 14:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源正常；唯一 ERROR 为 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 14:04 — Heartbeat (Thu 12-24, 14:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.5ms) / admin :8080 200 (0.4ms) / portal :8081 200 (0.5ms)
 🟢 14 Up（9 Up 44h + 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
