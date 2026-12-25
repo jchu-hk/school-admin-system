@@ -3780,3 +3780,16 @@ Needs input（累积）：① #374 schema 漂移总修授权（每小时 cron �
 判定：三端/容器/资源/负载全绿，唯一 ERROR 为 #374 既有症状 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 17:04 — Heartbeat (Fri 12-25, 17:04)
+🟢 三端全绿：backend :3000/api/health 200 (10ms) / admin :8080 200 (4.1ms) / portal :8081 200 (2.5ms)
+🟢 容器：14 Up 2 days（含 5 healthy，kafka healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **674M**（16:04 679M ↓5M，安全线内 ✅）；used 3237M / total 3911M，buff/cache 867M；swap = 0；load 0.76/0.49/0.61（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend（school-admin-backend）近 65m ERROR/FATAL = **0**（#374 本轮未复燃）
+🟢 GH：open 最新 #374（无新增）；open PR 仅 #369；HEAD 99b1f5ee（chore: heartbeat 16:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/日志/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
