@@ -1,3 +1,16 @@
+## 18:04 — Heartbeat (Fri 12-25, 18:04)
+🟢 三端全绿：backend :3000/api/health 200 (20ms) / admin :8080 200 (4.5ms) / portal :8081 200 (1.0ms)
+🟢 容器：9 Up 3 days + 5 Up 3 days (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **681M**（16:04 679M ↑2M，安全线内 ✅）；used 3230M / total 3911M，buff/cache 846M；load 0.96/0.95/0.91（2 core，中位但平稳）
+🟢 磁盘 77%（8.8G）
+🟡 backend（school-admin-backend）近 65m ERROR/FATAL = **2** → 18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist`（#374 schema 漂移整点复发，新增症状点：attendance_daily_reports）
+🟢 GH：open 最新 #374（无新增）；HEAD 2d0caa0c（chore: heartbeat 17:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源/日志基线全绿，ERROR 属 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 16:04 — Heartbeat (Fri 12-25, 16:04)
 🟢 三端全绿：backend :3000/api/health 200 (4.2ms) / admin :8080 200 (2.4ms) / portal :8081 200 (0.6ms)
 🟢 容器：9 Up 2 days + 5 Up 2 days (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
