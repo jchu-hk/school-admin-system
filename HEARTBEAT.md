@@ -1,3 +1,16 @@
+## 19:00 — Heartbeat (Fri 12-25, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (3.5ms) / admin :8080 200 (0.6ms) / portal :8081 200 (0.8ms)
+🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **786M**（18:04 681M ↑105M，安全线内 ✅）；used 3124M / total 3911M，buff/cache 943M；load 0.26/0.30/0.31（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 65m ERROR/FATAL = **2** → 18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist`（#374 schema 漂移整点复发，症状同 18:04）
+🟢 GH：open 55（无新增 P0/P1，未指派 55/55）；open PR 仅 #369；HEAD 34b15b7c（chore: heartbeat 18:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源/负载全绿，ERROR 属 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 18:04 — Heartbeat (Fri 12-25, 18:04)
 🟢 三端全绿：backend :3000/api/health 200 (20ms) / admin :8080 200 (4.5ms) / portal :8081 200 (1.0ms)
 🟢 容器：9 Up 3 days + 5 Up 3 days (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
@@ -3804,5 +3817,18 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 🟢 backend（school-admin-backend）近 65m ERROR/FATAL = **0**（#374 本轮未复燃）
 🟢 GH：open 最新 #374（无新增）；open PR 仅 #369；HEAD 99b1f5ee（chore: heartbeat 16:04）；工作区未跟踪 memory/pm-patrol-2026-12-24-1400.md
 判定：三端/容器/日志/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 19:04 — Heartbeat (Fri 12-25, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.0ms) / admin :8080 200 (3.8ms) / portal :8081 200 (1.2ms)
+🟢 容器：14 Up 3d（5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **730M**（19:00 786M ↓56M，安全线内 ✅）；used 3181M / total 3911M，buff/cache 889M；swap = 0；load 0.57/0.37/0.32（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 65m ERROR/FATAL = **2** → 18:00 DailyReportService `column AttendanceDailyReport.school_id does not exist`（#374 schema 漂移整点复发，症状同 18:00/18:04）
+🟢 GH：open 55（无新增 P0/P1）；open PR 仅 #369；HEAD 34b15b7c（chore: heartbeat 18:04）；工作区 M HEARTBEAT.md + M memory/pm-patrol-2026-12-25.md + 未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/资源/负载全绿，ERROR 属 #374 既有症状 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
