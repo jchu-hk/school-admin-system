@@ -1,3 +1,17 @@
+## 09:00 — Heartbeat (Fri 12-25, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.9ms)
+🟢 14 Up（9 + 5 healthy，Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存告急：`free -m` avail **728M**（used 3182M / total 3911M，buff/cache 843M）；瞬时单次读数曾 106M（波动大，转 `available` 为准）；**swap = 0**；进程 RSS：kafka 905M(22.5%)、openclaw 514M、uvicorn-9000 144M、新起 MCP postgres 137M+64M（09:00 新进程）；load 0.31/0.35/0.30 低
+🟢 磁盘 77%（8.9G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增，最新仍 #374）；open PR 仅 #369 OPEN；HEAD 8da80f32（chore: heartbeat 08:04）
+⚠️ 观察：内存 available 在 700M 上下徘徊且无 swap；每次 heartbeat 会新起 MCP postgres 进程（~200M），可能是内存波动来源 → 持续监控，若 <500M 报警。
+判定：三端/容器/日志/负载全绿，内存处观察带 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 08:04 — Heartbeat (Fri 12-25, 08:04)
 🟢 三端全绿：backend :3000/api/health 200 (16ms) / admin :8080 200 (6ms) / portal :8081 200 (6ms)
 🟢 14 Up（9 + 5 healthy，Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
