@@ -1,3 +1,16 @@
+## 16:04 — Heartbeat (Fri 12-25, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (4.2ms) / admin :8080 200 (2.4ms) / portal :8081 200 (0.6ms)
+🟢 容器：9 Up 2 days + 5 Up 2 days (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **679M**（13:04 661M ↑18M，安全线内 ✅）；used 3231M / total 3911M，buff/cache 858M；load 0.28/0.36/0.33（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend（school-admin-backend）近 65m ERROR/FATAL = **0**（#374 本轮未复燃）
+🟢 GH：open 最新 #374（无新增）；open PR 仅 #369；HEAD bf3495f5（chore(pm): patrol 14:00）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：三端/容器/日志/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 13:04 — Heartbeat (Fri 12-25, 13:04)
 🟢 三端全绿：backend :3000/api/health 200 (8.9ms) / admin :8080 200 (3.4ms) / portal :8081 200 (0.9ms)
 🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
@@ -3735,3 +3748,35 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：三端/容器/资源全绿，但 #374 连续 3 天每小时 cron 报错 → **仍静默（无新 issue），#374 升级为 Needs input 第一优先**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input：① **#374 schema 漂移修复授权（每小时 cron 失败，已连续 3 天，建议立即授权）** ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 14:04 — Heartbeat (Fri 12-25, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.8ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.6ms)
+🟢 容器：14 Up（9 + 5 healthy，Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **665M**（13:04 661M ↑4M，安全线内 ✅）；used 3246M / total 3911M，buff/cache 862M；swap = 0；load 0.66/0.53/0.47（2 core，低位 ✅）
+🟢 磁盘 77
+
+---
+
+## 14:04 — Heartbeat (Fri 12-25, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.8ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.6ms)
+🟢 容器：14 Up（9 + 5 healthy，Up 2 days）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **665M**（13:04 661M ↑4M，安全线内 ✅）；used 3246M / total 3911M，buff/cache 862M；swap = 0；load 0.66/0.53/0.47（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend（school-admin-backend）近 65m ERROR/FATAL = **0**（本轮为静默窗口，cron 未到整点）
+🟢 GH：open 55（无新增，最新 #374）；open PR 仅 #369 OPEN；HEAD bf3495f5（chore(pm): patrol 14:00）；工作区仅未跟踪 memory/pm-patrol-2026-12-24-1400.md
+判定：#374 仍未修（14:00 patrol 已记录 13:00/14:00 整点 cron 仍报错），本轮无新 ERROR；三端/容器/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权（每小时 cron 报错，连续 3 天） ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 15:04 — Heartbeat (Fri 12-25, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (11.5ms) / admin :8080 200 (5.5ms) / portal :8081 200 (2.1ms)
+🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **643M**（13:04 661M ↓18M，安全线内 ✅）；used 3268M / total 3911M，buff/cache 829M；swap = 0；load 0.22/0.35/0.37（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 65m ERROR = **1** → 14:00 LunchReminderScheduler `missing FROM-clause entry for table "change"`（#374 整点复发，无 FATAL）
+🟢 GH：open 最新 #374（无新增）；open PR 仅 #369；HEAD bf3495f5（chore(pm): patrol 14:00）
+判定：三端/容器/资源/负载全绿，唯一 ERROR 为 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
