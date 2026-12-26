@@ -1,3 +1,16 @@
+## 09:00 — Heartbeat (Sat 12-26, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (1.7ms) / admin :8080 200 (0.7ms) / portal :8081 200 (1.0ms)
+🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **558M**（08:04 686M ↓128M，仍在 500M 线上 ✅ 需观察）；used 3353M / total 3911M，buff/cache 690M；swap = 0；load 0.48/0.35/0.34（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open issue 30（API 复核口径，最新 #374 无新增）；open PR 仅 #369；HEAD e321c0b6（chore: heartbeat 09:00）；工作区干净
+判定：三端/容器/日志/负载全绿，内存 558M 在安全线上 → **静默，不打扰用户**（下轮复核内存）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 08:04 — Heartbeat (Sat 12-26, 08:04)
 🟢 三端全绿：backend :3000/api/health 200 (28ms) / admin :8080 200 (13ms) / portal :8081 200 (0.8ms)
 🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
