@@ -1,3 +1,16 @@
+## 13:04 — Heartbeat (Sat 12-26, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.6ms) / admin :8080 200 (3.1ms) / portal :8081 200 (0.5ms)
+🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **731M**（12:04 728M 持平 ✅ 安全区连续三轮稳定）；used 3180M / total 3911M，buff/cache 896M；swap = 0；load 0.64/0.39/0.31（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 70m ERROR/FATAL = **1** → 13:00 LunchReminderScheduler `column LunchChange.created_by does not exist`（#374 既有症状整点复发，无 FATAL）
+🟢 GH：open 最新 #374 无新增（#374 #373 #368 #367 #366）；open PR 仅 #369；HEAD ef28bc44（chore: heartbeat 12:04）；工作区干净
+判定：三端/容器/资源/负载全绿，唯一 ERROR 属 #374 既有症状 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 12:04 — Heartbeat (Sat 12-26, 12:04)
 🟢 三端全绿：backend :3000/api/health 200 (4.8ms) / admin :8080 200 (1.0ms) / portal :8081 200 (0.6ms)
 🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
