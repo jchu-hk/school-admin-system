@@ -1,3 +1,29 @@
+## 08:04 — Heartbeat (Sat 12-26, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (28ms) / admin :8080 200 (13ms) / portal :8081 200 (0.8ms)
+🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **686M**（07:00 728M ↓42M，安全线内 ✅）；used 3224M / total 3911M，buff/cache 886M；swap = 0；load 0.60/0.62/0.74（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增 P0/P1，最新 #374）；open PR 仅 #369；工作区有未提交 heartbeat 记录
+判定：三端/容器/日志/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
+## 07:00 — Heartbeat (Sat 12-26, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin :8080 200 / portal :8081 200
+🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **728M**（21:04 616M ↑112M，安全线内 ✅）；used 3182M / total 3911M，buff/cache 825M；swap = 0；load 0.28/0.46/0.62（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增 P0/P1，未指派 55/55）；open PR 仅 #369；HEAD 7a991ac2（memory-sync: dashboard rebuild）；工作区干净
+判定：三端/容器/日志/资源/负载全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 21:04 — Heartbeat (Fri 12-25, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (3.5ms) / admin :8080 200 (2.2ms) / portal :8081 200 (1.5ms)
 🟢 容器：9 Up 3d + 5 Up 3d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
