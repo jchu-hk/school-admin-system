@@ -4026,3 +4026,14 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：全绿 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 16:04 — Heartbeat (Sat 12-26, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (4.4ms) / admin :8080 200 (3.4ms) / portal :8081 200 (0.7ms)
+🟢 容器：14 Up 3d + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **662M**（11:04 699M ↓37M，安全线内 ✅）；used 3248M / total 3911M；load 0.36/0.36/0.31（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374（无新增）；open PR 仅 #369；HEAD 3ea02495（chore: heartbeat 15:04）；工作区干净
+判定：全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
