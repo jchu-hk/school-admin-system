@@ -1,5 +1,5 @@
 {
-  "lastHeartbeat": "2026-12-23T11:04:00+08:00",
+  "lastHeartbeat": "2026-12-26T14:00:00+08:00",
   "status": "green",
-  "note": "three-end green; 0 unhealthy; 14 Up 17h + 1 Created + 1 Exited; mem avail 1180M; load 0.37; 0 ERROR/FATAL 80m; GH open 55, PR #369 open; HEAD 17d57843; clean"
+  "note": "three-end green; 14 Up (5 healthy) + 1 Created + 1 Exited; mem avail 770M; load 0.65; disk 77%; 2 ERROR (issue #374 LunchReminderScheduler cron, no FATAL); GH no new P0/P1, PR #369 open; HEAD 316e0b3b; clean; blocker: cannot spawn agents"
 }
