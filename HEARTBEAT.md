@@ -1,3 +1,31 @@
+## 09:07 — Heartbeat (Sun 12-27, 09:07)
+🟢 三端全绿：backend :3000/api/health 200 (62ms) / admin :8080 200 (4ms) / portal :8081 200 (1ms)
+🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **454M**（09:04 428M ↑26M，**连续 4 轮跌破 500M 报警线**）；used 3457M / total 3911M，buff/cache 522M；swap = 0；load 0.44/0.44/0.44（2 core ✅）
+　└ 大头：kafka 958MiB、zookeeper 190MiB/256MiB (74%)、backend 151MiB、grafana 142MiB、prometheus 72MiB、openclaw ~548MB
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 766b877d（chore: heartbeat 09:00）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：功能面全绿，但内存连续 4 轮 <500M 且无 swap → **已上报用户**（建议：给 kafka 降 -Xmx / 回收重复 MCP postgres 进程 / 加 swap）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
+## 09:04 — Heartbeat (Sun 12-27, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (51ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.6ms)
+🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **428M**（09:00 525M ↓97M，已跌破 500M 报警线）；used 3483M / total 3911M，buff/cache 609M；swap = 0；load 0.44/0.44/0.43（2 core ✅）
+　└ 大头：kafka 946MiB (24%)、zookeeper 190MiB/256MiB (74%)、backend 142MiB、grafana 120MiB、prometheus 105MiB、openclaw 548MB、uvicorn 138MB、2× MCP postgres 各 ~133MB（合计 ~266MB 疑似重复实例，最可疑可回收项）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增（#374 #373 #368 #367 #366）；open PR 仅 #369；HEAD 766b877d（chore: heartbeat 09:00）；工作区未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：功能面全绿，但内存连续 3 轮下滑 583→525→428M 且 **已破 500M 报警线、无 swap** → 按规则上报用户（非紧急，建议释放 2× MCP postgres 重复进程 ~266MB 或给 kafka 降 -Xmx）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
 ## 09:00 — Heartbeat (Sun 12-27, 09:00)
 🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.5ms)
 🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
