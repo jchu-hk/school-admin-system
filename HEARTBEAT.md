@@ -1,3 +1,16 @@
+## 08:04 — Heartbeat (Sun 12-27, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (26ms) / admin :8080 200 (7.3ms) / portal :8081 200 (1.0ms)
+🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **583M**（21:04 598M ↓15M，安全线内 ✅）；used 3328M / total 3911M，buff/cache 747M；swap = 0；load 0.42/0.40/0.38（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增（#374 #373 #368 #367 #366）；open PR 仅 #369；HEAD 0b3dc38e（chore: dashboard rebuild）；工作区 M HEARTBEAT.md + 未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 21:04 — Heartbeat (Sat 12-26, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.7ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.5ms)
 🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
@@ -4124,5 +4137,16 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 🟢 backend 近 65m ERROR/FATAL = **0**
 🟢 GH：open 最新 #374（无新增 P0/P1）；open PR 仅 #369；HEAD 05e0b9f4（chore: heartbeat 18:04）；工作区干净
 判定：全绿 → **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+## 07:00 — Heartbeat (Sun 12-27, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (19.3ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.55ms)
+🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **663M**（昨 19:00 705M ↓42M，安全线内 ✅）；used 3248M / total 3911M，buff/cache 777M；swap = 0；load 0.55/0.41/0.37（2 core，低位 ✅）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 65m ERROR/FATAL = **0**
+🟢 GH：open 55（无新增 P0/P1，最新 #374）；open PR 仅 #369；HEAD 96e34335（chore: dashboard rebuild）；工作区仅未跟踪 memory 笔记
+判定：全绿无实质变化 → **静默，不打扰用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
