@@ -1,3 +1,16 @@
+## 11:04 — Heartbeat (Sun 12-27, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (21ms) / admin :8080 200 (6.3ms) / portal :8081 200 (2.1ms)
+🟢 容器：14 Up 4d（含 5 healthy）+ 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **513M**（09:07 454M ↑59M，回到 500M 线上，仍在报警线附近）；used 3398M / total 3911M，buff/cache 690M；swap = 0；load 1.31/0.62/0.53（2 core，1min 偏高观察）
+🟢 磁盘 77%（8.8G）
+🟢 backend 近 70m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增（#374 #373 #368 #367 #366 #365）；open PR 仅 #369；HEAD 05d016ac（chore: heartbeat 10:04）；工作区未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：三端/容器/日志全绿，内存自 454M 回升至 513M 但仍在临界带、无 swap → **静默观察（上轮已上报，本轮无新增恶化）**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
 ## 09:07 — Heartbeat (Sun 12-27, 09:07)
 🟢 三端全绿：backend :3000/api/health 200 (62ms) / admin :8080 200 (4ms) / portal :8081 200 (1ms)
 🟢 容器：9 Up 4d + 5 Up 4d (healthy) + 1 Created + 1 Exited 4mo；0 unhealthy
