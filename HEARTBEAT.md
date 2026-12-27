@@ -1,3 +1,29 @@
+## 14:04 — Heartbeat (Sun 12-27, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.8ms) / admin :8080 200 (0.5ms) / portal :8081 200 (0.5ms)
+🟢 容器：14 Up 4d（含 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **549M**（14:00 675M ↓126M，仍在 500M 线上）；used 3361M / total 3911M，buff/cache 726M；swap = 0；load 0.30/0.35/0.35（2 core ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 70m ERROR = **2**（无 FATAL）：13:00 `column LunchChange.created_by does not exist` + 14:00 `missing FROM-clause entry for table "change"` → #374 已知 cron 复发
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 98acf9bb（chore: heartbeat 13:04）；工作区 M HEARTBEAT.md + heartbeat-state.json，未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：无实质变化（#374 已知整点报错；内存 549M 仍在安全线上）→ **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
+## 14:00 — Heartbeat (Sun 12-27, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (6.3ms) / admin :8080 200 (4.5ms) / portal :8081 200 (0.9ms)
+🟢 容器：14 Up 4d（含 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **675M**（12:04 563M ↑112M）；used 3236M / total 3911M，buff/cache 829M；swap = 0；load 0.38/0.37/0.36（2 core ✅）
+🟢 磁盘 77%（8.8G）
+🟡 backend 近 70m ERROR = **4**（无 FATAL）：LunchReminderScheduler 两个 cron（column LunchChange.created_by does not exist / missing FROM-clause entry for table "change"）→ 属已知 #374；12:04 轮「0 ERROR」为漏检
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 98acf9bb（chore: heartbeat 13:04）；工作区未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：无实质变化（#374 持续报错为已知项）→ **静默，不打扰用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
 ## 12:04 — Heartbeat (Sun 12-27, 12:04)
 🟢 三端全绿：backend :3000/api/health 200 (5.6ms) / admin :8080 200 (4.9ms) / portal :8081 200 (0.8ms)
 🟢 容器：14 Up 4d（含 5 healthy）+ 1 Exited 4mo；0 unhealthy
