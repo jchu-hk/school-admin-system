@@ -4229,3 +4229,14 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：内存回升 428→580M，脱离报警线，其他全绿 → **静默，不打扰用户**（继续观察，若再破 500M 报警）。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存趋势观察（已回升）
+
+## 13:04 — Heartbeat (Sun 12-27, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (21ms) / admin :8080 200 (4.3ms) / portal :8081 200 (0.6ms)
+🟢 容器：14 Up 4d（含 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **562M**（12:04 563M 持平，安全区）；used 3348M / total 3911M，buff/cache 759M；swap = 0；load 0.73/0.49/0.39（2 core ✅）
+🟢 磁盘 77%（8.8G）
+🔴 backend 近 70m ERROR = **2**：`LunchReminderScheduler` 13:00 失败 — `column LunchChange.created_by does not exist`（= #374 schema 漂移，已开工单待授权修）
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 8a736fa4（chore: heartbeat 12:04）；工作区未跟踪 memory/pm-patrol-2026-12-26-1900.md / 2026-12-27.md
+判定：基础设施全绿；唯一红灯是 #374 的定时任务持续报错（13:00 午膳提醒失败）→ **需用户授权 #374 总修**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
