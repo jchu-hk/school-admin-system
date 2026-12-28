@@ -1,3 +1,16 @@
+## 15:04 — Heartbeat (Mon 12-28, 15:03)
+🟢 三端全绿：backend :3000/api/health 200 (1.6ms) / admin :8080 200 (0.9ms) / portal :8081 200 (0.6ms)
+🟢 容器：13 Up(5d,含5 healthy) + 1 Up(7h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **686M**（14:04 593M ↑93M，回升脱离缓降趋势，>500M 线 ✅）；used 3225M / total 3911M；swap 0；load 0.42/0.36/0.37（2 core ✅，1min 从 2.11 回落）
+　└ 大户：java kafka 941M、openclaw 534M、python3 140M、npm 135M
+🟢 磁盘 77%（8.7G 可用）；uptime 5d 20h33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 62b58d70；未跟踪 memory/pm-patrol-2026-12-28-0700.md、-1400.md
+判定：内存 583→686M 回升、load 回落 → 14:04 的观察项解除，全绿 **静默**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s
+
+---
+
 ## 14:04 — Heartbeat (Mon 12-28, 14:04)
 🟢 三端全绿：backend :3000/api/health 200 (5.4ms) / admin :8080 200 (0.9ms) / portal :8081 200 (1.4ms)
 🟢 容器：8 Up(5d) + 5 Up(5d, healthy) + 1 Up(6h) + 1 Created + 1 Exited 4mo；0 unhealthy
