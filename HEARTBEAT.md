@@ -1,3 +1,16 @@
+## 09:04 — Heartbeat (Mon 12-28, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (1.7ms) / admin :8080 200 (1.0ms) / portal :8081 200 (0.7ms)
+🟢 容器：8 Up 5d + 5 Up 5d (healthy) + 1 Up ~1h + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **457M**（09:00 614M ↓157M，**跌破 500M 报警线**）；used 3454M / total 3911M，buff/cache 642M；swap = 0；load 0.35/0.31/0.44（2 core ✅）
+🟢 磁盘 77%（8.8G）；uptime 5d 14h，load 低位
+🟢 backend 近 70m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD d57e0afe（chore: heartbeat 09:00）；工作区未跟踪 memory/pm-patrol-2026-12-28-0700.md
+判定：功能面全绿，但内存 614→457M 单轮跌 157M 且**无 swap** → **上报用户**（建议：降 kafka -Xmx / 回收重复 MCP postgres 进程 / 加 swap）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权
+
+---
+
 ## 09:00 — Heartbeat (Mon 12-28, 09:00)
 🟢 三端全绿：backend :3000/api/health 200 (3.0ms) / admin :8080 200 (0.7ms) / portal :8081 200 (1.1ms)
 🟢 容器：8 Up 5d + 5 Up 5d (healthy) + 1 Up ~1h + 1 Created + 1 Exited 4mo；0 unhealthy
