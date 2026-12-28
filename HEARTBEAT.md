@@ -13,6 +13,18 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 
 ---
 
+## 09:10 — Heartbeat (Mon 12-28, 09:10)
+🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (4ms) / portal :8081 200 (1ms)
+🟢 容器：14 Up（含 5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **578M**（09:05 417M ↑161M，**回到 500M 线上**）；used 3333M / total 3911M，buff/cache 696M；swap = 0；load 0.64/0.51/0.50（2 core ✅）
+🟢 磁盘 77%（8.8G）；uptime 5d 14h33m
+🟢 backend 近 75m ERROR/FATAL = **0**
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD b207d960；工作区未跟踪 memory/pm-patrol-2026-12-28-0700.md
+判定：内存 417→578M 回升（疑似 09:04 上报后 cron/npm exec 进程回收）→ 报警解除，**静默**。若再次 <500M 则重复报警。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 <500M 处置授权（当前回升，暂缓）
+
+
 ## 09:04 — Heartbeat (Mon 12-28, 09:04)
 🟢 三端全绿：backend :3000/api/health 200 (1.7ms) / admin :8080 200 (1.0ms) / portal :8081 200 (0.7ms)
 🟢 容器：8 Up 5d + 5 Up 5d (healthy) + 1 Up ~1h + 1 Created + 1 Exited 4mo；0 unhealthy
