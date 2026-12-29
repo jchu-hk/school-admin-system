@@ -393,3 +393,18 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres / npm exec @model（~250M）② kafka -Xmx 降档（958M）③ 处理 fwupd 168M ④ 或加 swap。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 404M 新低 + load 1.53，需处置授权
+
+---
+
+## 21:00 — Heartbeat (Tue 12-29, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (246ms) / admin :8080 200 (67ms) / portal :8081 200 (1.3ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(37h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **449M**（20:04 477M ↓28M，**仍 <500M 线，连续第 7 轮低位**）；used 3462M / 3911M，buff/cache 624M；swap 0
+🟢 load **0.94 / 0.55 / 0.48**（2 core ✅，20:04 的 0.37 → 0.94 回升但未破 1.0，CPU 竞争可控）
+　└ 大户：java kafka 956M、openclaw 603M、fwupd 168M、python3(zookeeper) 147M、npm exec @model 100M
+🟢 磁盘 78%（8.6G 可用）；uptime 7d 2h29m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369（fix/i18n-lang-switch）；HEAD 16bdc3f9 (20:04 heartbeat)
+判定：功能面全绿；内存 477→449M 回落，仍在 500M 线下 → **维持升级上报，不重复刷屏**。load 从 0.37 回到 0.94 仍属可控，非 19:04 的 1.53 尖峰。
+建议处置（需授权，PM 不自行操作）：① 回收 npm mcp-postgres / npm exec @model（~200M）② kafka -Xmx 降档（956M）③ 处理 fwupd 168M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 449M（连续第 7 轮 <500M）+ load 0.94，需处置授权
