@@ -1,3 +1,17 @@
+## 21:04 — Heartbeat (Tue 12-29, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (77ms) / admin :8080 200 (4.6ms) / portal :8081 200 (1.1ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(37h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **412M**（18:04 419M ↓7M，**仍低于 500M 第 5 轮**）；used 3499M / 3911M，buff/cache 604M；swap 0
+🟢 load **0.59 / 0.57 / 0.50**（2 core ✅，18:04 的 1.42/2.23 已回落，CPU 竞争解除）
+🟢 磁盘 78%（8.6G 可用）；uptime 1w 2h33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD 31a35411（21:00 heartbeat）
+判定：功能面全绿；load 已正常；内存 412M 连续第 5 轮低于 500M 但未破 393M 极值、无 swap、无 OOM → 不重复刷屏，沿用 18:04 上报（18:04 与 21:00 心跳记录分别为 419M / 449M，属同一区间小幅波动）。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~958M）③ fwupd 168M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 412M 第5轮低于 500M，需处置授权
+
+---
+
 ## 18:04 — Heartbeat (Tue 12-29, 18:04)
 🟢 三端全绿：backend :3000/api/health 200 (86ms) / admin :8080 200 (6.6ms) / portal :8081 200 (3.4ms)
 🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(34h) + 1 Created + 1 Exited 4mo；0 unhealthy
