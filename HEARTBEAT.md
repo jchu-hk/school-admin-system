@@ -363,3 +363,18 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：功能面全绿、无新 Issue/PR、无新可启动任务 → **静默**（18:04 已心跳提交，内存低位属既有上报事项，不重复刷屏）。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存持续 <500M（456M）+ load 1.48（建议：回收 npm mcp-postgres / kafka -Xmx 降档 / 处理 fwupd 164M）
+
+---
+
+## 19:04 — Heartbeat (Tue 12-29, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (4.5ms) / portal :8081 200 (0.76ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(35h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **404M**（18:04 419M ↓15M，**连续第 5 轮低于 500M，再创新低** ⚠️）；used 3506M / 3911M，buff/cache 608M；swap 0
+🔴 load **1.53 / 1.18 / 0.75**（2 core，1min 连续 3 轮 >1.0 → CPU 竞争持续）
+　└ 大户：java kafka 958M、openclaw 614M、fwupd 168M、python3 150M、npm exec @model 137M、grafana 104M
+🟢 磁盘 77%（8.7G 可用）；uptime 7d 33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369（i18n 修复）；HEAD b20b3e39 (19:00 patrol)
+判定：功能面全绿；**内存 404M 创本轮新低（419→404，连续第 5 轮 <500M）、load 1.53 持续偏高 → 维持升级上报状态，不重复刷屏**。无 swap，若继续下滑 OOM killer 风险上升。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres / npm exec @model（~250M）② kafka -Xmx 降档（958M）③ 处理 fwupd 168M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 404M 新低 + load 1.53，需处置授权
