@@ -1,3 +1,42 @@
+## 17:04 — Heartbeat (Tue 12-29, 17:04)
+🟢 三端全绿：backend :3000/api/health 200 (51.6ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.9ms)
+🟢 容器：8 Up(6d) + 5 Up(6d,healthy) + 1 Up(33h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **393M**（16:04 489M ↓96M，**跌破 500M 且创今日新低** ❌ 恶化）；used 3517M / 3911M，buff/cache 555M；swap 0；load 0.64/0.56/0.42（2 core ✅）
+　└ 大户：java kafka 938M、openclaw 596M、fwupd 164M、python3 143M、npm 133M
+🟢 磁盘 78%（8.6G 可用）；uptime 6d 22h33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD b3c4d79b；未跟踪 memory/pm-patrol-*.md
+判定：功能面全绿；**内存 489M→393M 连续第 3 轮低于 500M，且为当日最低点（低于 12-28 21:00 的 417M 极值）→ 升级上报**。无 swap，若继续下滑 OOM killer 可能杀 java/openclaw。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~938M）③ 处理 fwupd 164M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 393M 创新低，需处置授权**
+
+---
+
+## 14:04 — Heartbeat (Tue 12-29, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (29ms) / admin :8080 200 (6.1ms) / portal :8081 200 (0.7ms)
+🟢 容器：8 Up(6d) + 5 Up(6d,healthy) + 1 Up(30h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **481M**（14:00 534M ↓53M，**再度跌破 500M ❌**）；used 3430M / 3911M，buff/cache 678M；load 0.65/0.47/0.44（2 core ✅）；磁盘 78%（8.6G）/ uptime 6d 19h33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD b3c4d79b（与上轮 8a027000 不同 → 有提交落地，未在 git pull 视野内确认）
+判定：功能面全绿；**内存 534M→481M 反复在 500M 线附近震荡（453↔635），按约定上报**。非紧急（swap 0、load 正常、无 OOM），但波动一直存在。
+建议处置（需授权）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~936M）③ 或确认是巡检峰值可忽略。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 481M（再度跌破 500M）
+
+---
+
+## 16:04 — Heartbeat (Tue 12-29, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (30ms) / admin :8080 200 (4.3ms) / portal :8081 200 (0.8ms)
+🟢 容器：8 Up(6d) + 5 Up(6d,healthy) + 1 Up(32h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **489M**（14:04 481M ↑8M，**仍在 500M 告警线下方**）；used 3422M / 3911M，buff/cache 685M；swap 0；load 0.40/0.37/0.41（2 core ✅）
+🟢 磁盘 78%（8.6G 可用）；uptime 6d 21h33m
+🟢 GH：open 最新 #374 无新增；open PR 仅 #369；HEAD b3c4d79b（14:00 heartbeat 提交）
+判定：功能面全绿；内存 489M 连续两轮低于 500M（481→489），波动区间下移（原 453↔635），但 swap 0、load 正常、无 OOM → **不重复刷屏，沿用 14:04 上报**。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~936M）③ 若确认是巡检峰值可忽略。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 489M 连续低于 500M
+
+---
+
 ## 14:00 — Heartbeat (Tue 12-29, 14:00)
 🟢 三端全绿：backend :3000/api/health 200 (5.7ms) / admin :8080 200 (5.2ms) / portal :8081 200 (1.9ms)
 🟢 容器：8 Up(6d) + 5 Up(6d,healthy) + 1 Up(30h) + 1 Created + 1 Exited 4mo；0 unhealthy
