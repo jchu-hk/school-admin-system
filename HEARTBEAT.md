@@ -491,3 +491,15 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~140M）② kafka -Xmx 1G→768M（~934M 可省 ~200M）③ fwupd 164M ④ 加 swap ⑤ 重载 buff/cache
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 273M 新低 + iowait 90% + PSI full 15.6，需立即授权处置**
+
+## 11:04 — Heartbeat (Wed 12-30, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (76ms) / admin :8080 200 (4.2ms) / portal :8081 200 (1.5ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **441M**（10:04 463M ↓22M，仍处低位区间）；used 3470M / 3911M，buff/cache 629M；swap 0
+🟢 load **0.56 / 0.46 / 0.40**（2 core ✅，09:00 的 1.99/1.51/0.94 延续回落）
+🟢 磁盘 78%（8.6G 可用）；uptime 1w 16h33m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD 36987cba（10:04 heartbeat）
+判定：无实质变化（09:00 三重严警已解除，内存 463→441M 小幅回落但仍在低位区间）→ **静默，不通知用户**。功能面全绿；无 swap、无 OOM、iowait 未复现。
+建议处置（如再恶化，需授权）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~957M）③ fwupd 168M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位区间波动（273M↔463M，本轮 441M），需处置授权
