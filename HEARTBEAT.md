@@ -1,3 +1,15 @@
+## 21:04 — Heartbeat (Wed 12-30, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin :8080 200 (4.5ms) / portal :8081 200 (0.8ms)
+🟡 内存 avail **373M**（20:04 413M ↓40M，**连续第 3 轮下滑**，创 12-30 新低区）；used 3538M / 3911M，buff/cache 567M；swap 0
+🟢 load **0.29 / 0.56 / 0.47**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 8d 2h33m
+🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）无新增 P0/P1；open PR 仅 #369；HEAD 7478880a
+判定：功能全绿；内存 455→413→373 连续三轮下滑、本轮再破 400M → 观察项升级为关注（未达 12-30 14:04 的 115M 极值，无 OOM）→ 静默不刷屏。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 373M 持续下滑处置授权
+
+---
+
 ## 20:04 — Heartbeat (Wed 12-30, 20:04)
 🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (4.3ms) / portal :8081 200 (0.9ms)
 🟡 内存 avail **413M**（19:04 455M ↓42M，连续两轮下滑，仍低于 500M 低位区）；used 3498M / 3911M，buff/cache 617M；swap 0
@@ -631,3 +643,14 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：功能面全绿；load 1.33→0.33 已回落正常（上一轮抬升为短时抖动）；内存 avail 427M 持平低位 → 既定为上报项，静默不重复上报。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 低位（427M）处置授权
+
+## 21:00 — Heartbeat (Wed 12-30, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (738ms) / admin :8080 200 (22ms) / portal :8081 200 (9ms)
+🔴 内存 avail **397M**（20:04 413M ↓16M，**首次跌破 400M**，连续三轮下滑：455→413→397M）；used 3513M / 3911M，buff/cache 602M；swap 0
+🔴 load **1.74 / 0.61 / 0.44**（2 core，1min 超 1.0 → 偏高，20:04 为 0.39/0.43/0.44，**1min 翻 4 倍**）
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 2h29m
+🟢 GH：open 最新 #374（p1，schema 漂移）无新增 P0/P1；open PR 仅 #369；HEAD 7478880a
+判定：功能全绿，但 **内存 avail 跌破 400M（397M，连续三轮下滑）+ load 1min 飙升 1.74** → 双告警升级，需处置授权。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 跌破 400M + load 1.74 处置授权**
