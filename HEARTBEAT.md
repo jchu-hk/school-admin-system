@@ -1,3 +1,14 @@
+## 19:00 — Heartbeat (Wed 12-30, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (56ms) / admin :8080 200 (37ms) / portal :8081 200 (0.8ms)
+🟢 内存 avail **465M**（18:04 455M ↑10M，仍低于 500M 低位区）；used 3446M / 3911M，buff/cache 660M；swap 0
+🟢 load **0.61 / 0.44 / 0.44**（2 core ✅，18:04 短时高 2.56 已回落）；磁盘 78%（8.6G 可用）；uptime 8d
+🟢 GH：open 55，最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD a042456f
+判定：无实质变化，静默不通知。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 低位（465M）处置授权
+
+---
+
 ## 16:04 — Heartbeat (Wed 12-30, 16:04)
 🟢 三端全绿：backend :3000/api/health 200 (66ms) / admin :8080 200 (4.7ms) / portal :8081 200 (1.2ms)
 🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
