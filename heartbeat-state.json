@@ -1,5 +1,5 @@
 {
-  "lastHeartbeat": "2026-12-27T14:00:00+08:00",
+  "lastHeartbeat": "2026-12-30T10:04:00+08:00",
   "status": "green",
-  "note": "three-end green; 14 Up (5 healthy)+1 Created+1 Exited; mem avail 675M; load 0.38; disk 77%; 4 ERROR no FATAL (#374 LunchReminderScheduler cron); GH no new P0/P1, PR #369 open; HEAD 98acf9bb; blocker: cannot spawn agents"
+  "note": "three-end green (backend 200/50ms, admin 200/3.8ms, portal 200/0.9ms); 8 Up(7d)+5 healthy+1 Up(2d)+1 Created+1 Exited; mem avail 463M (rebound from 345M; 09:04 recorded 273M new low, now recovered); load 0.36/0.39/0.40; iowait 6.9% (was 79.5%); disk 78% 8.6G; GH no new P0/P1, PR #369 open; HEAD 6b7ef9e4; blocker: cannot spawn agents"
 }

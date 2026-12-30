@@ -1,3 +1,17 @@
+## 10:04 — Heartbeat (Wed 12-30, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin :8080 200 (3.8ms) / portal :8081 200 (0.9ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **463M**（09:00 345M ↑118M；09:04 心跳记录曾见 273M 新低，现已回升脱离 400M 下方）；used 3447M / 3911M，buff/cache 597M；swap 0
+🟢 load **0.36 / 0.39 / 0.40**（2 core ✅，09:00 的 1.99/1.51/0.94 已回落）；%Cpu wa **6.9%**（09:00 为 79.5%，iowait 解除）
+🟢 磁盘 78%（8.6G 可用）；uptime 1w 15h33m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD 6b7ef9e4
+判定：**09:00 的 345M/load 1.99/iowait 79.5% 三重严警已全部回落**（463M / 0.36 / 6.9%）→ 恢复静默，不重复通知。内存仍处低位区间（<500M），无 swap，需持续观察。
+建议处置（如再恶化，需授权）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~935M）③ fwupd 164M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位区间波动（273M↔463M），需处置授权
+
+---
+
 ## 09:00 — Heartbeat (Wed 12-30, 09:00)
 🟢 三端全绿：backend :3000/api/health 200 (70ms) / admin :8080 200 (3.7ms) / portal :8081 200 (1.2ms)
 🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
