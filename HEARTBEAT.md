@@ -1,3 +1,30 @@
+## 09:00 — Heartbeat (Wed 12-30, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (70ms) / admin :8080 200 (3.7ms) / portal :8081 200 (1.2ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **345M**（07:00 449M ↓104M，**首次跌破 400M，创本周期新低**）；used 3565M / 3911M，buff/cache 527M；swap 0
+🔴 load **1.99 / 1.51 / 0.94**（2 core，1min 近 2.0，40min 内二次抬升）；%Cpu wa 79.5% 偏高（iowait）
+🟢 磁盘 78%（8.6G 可用）；uptime 7d 14h30m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD cc805961
+判定：功能面全绿，但 **内存 avail 345M 跌破 400M 创周期新低 + load ~2.0 + iowait 79.5%** → 需升级通知（单条，不重复刷屏）。无 swap，存在 OOM 杀 java(956M)/openclaw(606M) 风险。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~196M）② kafka -Xmx 降档（~956M）③ fwupd 168M ④ 或加 swap。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 345M 跌破 400M 新低 + load ~2.0，需处置授权**
+
+---
+
+## 07:00 — Heartbeat (Wed 12-30, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (180ms) / admin :8080 200 (17ms) / portal :8081 200 (9ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(47h) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **449M**（21:04 412M ↑37M，**仍低于 500M 第 6 轮**）；used 3462M / 3911M，buff/cache 614M；swap 0
+🟢 load 0.56 / 0.39 / 0.37（2 core ✅）
+🟢 磁盘 77%（8.7G 可用）；uptime 1w 12h29m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD b16feb8f（dashboard rebuild）
+判定：无实质变化 → 静默，不通知用户。功能面全绿；内存 449M 仍在低位但较 21:04 回升、无 swap、无 OOM。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 449M 连续低于 500M，需处置授权
+
+---
+
 ## 21:04 — Heartbeat (Tue 12-29, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (77ms) / admin :8080 200 (4.6ms) / portal :8081 200 (1.1ms)
 🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(37h) + 1 Created + 1 Exited 4mo；0 unhealthy
@@ -422,3 +449,31 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 建议处置（需授权，PM 不自行操作）：① 回收 npm mcp-postgres / npm exec @model（~200M）② kafka -Xmx 降档（956M）③ 处理 fwupd 168M ④ 或加 swap。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 449M（连续第 7 轮 <500M）+ load 0.94，需处置授权
+
+## 08:04 — Heartbeat (Wed 12-30, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (34ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.9ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟡 内存 avail **484M**（07:00 449M ↑35M，**仍低于 500M 第 7 轮**）；used 3427M / 3911M，buff/cache 690M；swap 0
+🟢 load 0.49 / 0.82 / 0.91（2 core ✅）
+🟢 磁盘 78%（8.6G 可用）；uptime 7d 13h33m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD cc805961（dashboard rebuild）
+判定：无实质变化 → 静默，不通知用户。功能面全绿；内存小幅回升但仍在低位，无 swap、无 OOM。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 484M 第7轮低于 500M，需处置授权
+
+---
+
+## 09:04 — Heartbeat (Wed 12-30, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (95ms) / admin :8080 200 (5.7ms) / portal :8081 200 (3.2ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy；无近期重启
+🔴 内存 avail **273M**（09:00 345M ↓72M，**连续破位新低**）；used 3638M / 3911M，buff/cache 463M；swap 0
+🔴 load **1.50 / 2.15 / 1.36**（2 core，1min 1.5、5min 2.15 → CPU 排队持续）；%Cpu wa **90.3%**（iowait 极高）
+　└ 大户：java kafka 934M、openclaw 580M、fwupd 164M、python3 uvicorn 144M、java 108M、node backend 94M、grafana 94M、npm postgres 84M+56M
+🔴 PSI memory：some avg10 **16.80** / full avg10 **15.62** → 内存压力实际存在，非统计误差
+🟢 磁盘 78%（8.6G 可用）；uptime 7d 14h33m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD d8ac718a（09:00 PM patrol）
+🟡 dmesg 仅 **历史** OOM：12-28 07:59:18 容器 cgroup 内 java(pid1739) 被杀（非本次、非新事件）
+判定：功能面全绿但 **内存 avail 273M 再创新低（345→273）、load 5min 2.15、iowait 90%、PSI full 15.62 → 升级上报**。无 swap，OOM killer 风险显著（12-28 已有先例）。已 09:00 上报同一事项 → 本轮为恶化确认，不重复刷屏，仅更新数值。
+建议处置（需授权，PM 不自行操作）：① 回收 2× npm mcp-postgres（~140M）② kafka -Xmx 1G→768M（~934M 可省 ~200M）③ fwupd 164M ④ 加 swap ⑤ 重载 buff/cache
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 273M 新低 + iowait 90% + PSI full 15.6，需立即授权处置**
