@@ -1,3 +1,28 @@
+## 14:04 — Heartbeat (Wed 12-30, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (4.2ms) / portal :8081 200 (0.9ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🔴 内存 avail **115M**（14:00 544M ↓429M，**暴跌并创本周期新低**，跌破 500M 线且远低于 273M 前低）；used 3464M / 3911M，buff/cache 646M；swap 0
+🟢 load **0.43 / 0.38 / 0.36**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 1w 19h33m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD 6df5b1b5
+　└ 大户：java kafka 935M、openclaw 596M、fwupd 198M、python3 142M、npm 132M
+判定：功能面全绿，但 **内存 avail 544M→115M（-429M，单轮暴跌，历史新低）→ 需立即升级上报**。无 swap，OOM killer 随时可能杀 java(935M)/openclaw(596M)。load 正常 → 疑似内存泄漏/缓存膨胀（buff/cache 646M）或巡检叠加。
+建议处置（需授权，PM 不自行操作）：① 回收 fwupd 198M / npm 132M ② kafka -Xmx 降档（935M）③ 排查 recent 内存增长进程 ④ 加 swap
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 115M 暴跌新低，需立即处置授权**
+
+---
+
+## 14:00 — PM Patrol (Wed 12-30, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (8.7ms) / admin :8080 200 (4.6ms) / portal :8081 200 (0.8ms)
+🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存 avail **544M**（13:04 440M ↑104M，**重回 500M 上方，脱离低位区间**）；used 3367M / 3911M，buff/cache 734M；swap 0
+🟢 load **0.15 / 0.30 / 0.34**（2 core ✅，13:04 为 0.32/0.43/0.46）
+🟢 磁盘 78%（8.6G 可用）；uptime 1w 19h29m
+🟢 GH：open 最新 #374 无新增 P0/P1；open PR 仅 #369；HEAD 6df5b1b5
+判定：内存 440M→544M 已脱离 <500M 低位区间，load 0.15 为日内最低 → 状态转好，无实质异常，静默不通知。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位区间波动（273M↔544M）处置授权
+
 ## 13:04 — Heartbeat (Wed 12-30, 13:04)
 🟢 三端全绿：backend :3000/api/health 200 (66ms) / admin :8080 200 (4.5ms) / portal :8081 200 (0.8ms)
 🟢 容器：8 Up(7d) + 5 Up(7d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
