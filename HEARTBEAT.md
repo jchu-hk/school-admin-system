@@ -836,3 +836,15 @@ Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #36
 判定：全线健康，内存从 376M 回升至 453M（15:04 的「升级需关注项」缓解）→ **静默不通知**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
 Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解 → 可降级）
+
+---
+
+## 19:00 — PM Patrol (Thu 12-31, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 / admin :8080 200 / portal :8081 200
+🟢 内存 avail **471M**（18:04 451M ↑20M，稳在 400M 上方）；used 3440M / 3911M；磁盘 78%（8.6G 可用）；uptime 9d 0h29m
+🟢 load **0.46 / 0.52 / 0.72**（2 core ✅）
+🟢 容器：14 Up（5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 41 / p1 16），无当日新增 P0/P1；最新 #374 p1「schema 漂移」；全部未指派；open PR 仅 #369；HEAD 08bb0628
+判定：无实质变化，全线健康 → **静默不通知用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解）

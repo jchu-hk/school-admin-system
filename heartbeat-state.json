@@ -1,5 +1,5 @@
 {
-  "lastHeartbeat": "2026-12-31T14:04:00+08:00",
+  "lastHeartbeat": "2026-12-31T19:00:00+08:00",
   "status": "green",
-  "note": "three-end green (backend 200/2.9ms, admin 200/1.5ms, portal 200/3.3ms); mem avail 519M (recovered above 500M, from 441M); load 0.14/0.23/0.33; PSI ~0; disk 78% 8.6G; containers 14 Up(5 healthy)+1 Created+1 Exited; GH open 55 (p0 41/p1 16), latest #374 p1, no new P0/P1, all unassigned; PR #369 open; HEAD 73cc2350; blocker: cannot spawn agents"
+  "note": "three-end green; mem avail 471M (451M up 20M); load 0.46/0.52/0.72; disk 78% 8.6G; containers 14 Up(5 healthy)+1 Created+1 Exited; GH open 55 (p0 41/p1 16), no new P0/P1, all unassigned; PR #369 open; HEAD 08bb0628; no changes -> quiet; blocker: cannot spawn agents"
 }
