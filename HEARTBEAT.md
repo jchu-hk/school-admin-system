@@ -1,3 +1,17 @@
+## 21:00 — Heartbeat (Thu 12-31, 21:00)
+🟢 三端全绿：backend :3000/api/health 200 (25ms) / admin :8080 200 (3.7ms) / portal :8081 200 (0.9ms)
+🟢 内存 avail **424M**（20:04 471M ↓47M，仍在 400M 上方）；used 3487M / 3911M，buff/cache 628M；swap 0
+🟢 load **0.91 / 0.47 / 0.40**（2 core ✅，较 20:04 的 1.24 回落）；PSI cpu some avg10=12.24% avg60=7.25%（avg60 略升，需看下轮）；mem some avg10=4.45%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 2h29m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增 P0/P1；全部 55 未指派；open PR 仅 #369；HEAD 86a15f70
+　└ 大户：java kafka 956M、openclaw 598M、fwupd 178M、uvicorn :9000 147M、backend node 126M
+判定：功能全绿；load 由 1.24 回落至 0.91；内存 471→424M 小幅回落但仍 >400M；无 unhealthy、swap 0 → **静默不通知**。下轮继续看 load/内存。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load 轻度偏高排查授权
+
+---
+
 ## 20:04 — Heartbeat (Thu 12-31, 20:04)
 🟢 三端全绿：backend :3000/api/health 200 (52ms) / admin :8080 200 (5.1ms) / portal :8081 200 (1.6ms)
 🟢 内存 avail **471M**（19:04 447M ↑24M，稳在 400M 上方）；used 3440M / 3911M，buff/cache 667M；swap 0
