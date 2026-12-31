@@ -1,3 +1,29 @@
+## 15:04 — Heartbeat (Thu 12-31, 15:04)
+🟢 三端全绿：backend :3000/api/health 200 (41ms) / admin :8080 200 (4.1ms) / portal :8081 200 (0.6ms)
+🟡 内存 avail **473M**（14:04 519M ↓46M，**再次回落至 500M 线下**，但仍在 400M 上方）；used 3438M / 3911M，buff/cache 671M；swap 0
+🟢 load **0.20 / 0.27 / 0.33**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 8d 20h29m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 41 / p1 16），最新 #374 p1 schema 漂移，无新增 P0/P1；open PR 仅 #369；HEAD 73cc2350
+　└ 大户：java 962M、openclaw 606M、fwupd 178M、python3 147M、npm exec 135M、node 135M
+判定：功能全绿、load 极低；内存 519→473M 为已知 460↔635 区间正常波动（非新低，无 swap、无 OOM）→ **不重复上报，沿用既有需授权项**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（未变）
+
+---
+
+## 14:04 — Heartbeat (Thu 12-31, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (2.9ms) / admin :8080 200 (1.5ms) / portal :8081 200 (3.3ms) — 3 次复测均 <5ms
+🟢 内存 avail **519M**（13:04 441M ↑78M，**回升至 500M 线上方**，脱离低位区）；used 3392M / 3911M，buff/cache 647M；swap 0
+🟢 load **0.14 / 0.23 / 0.33**（2 core ✅，回落至极低）；PSI memory some 0.06 / full 0.06（≈0，无内存压力）
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 19h29m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 41 / p1 16）；最新仍 #374「schema 漂移」p1，无新增 P0/P1；全部 55 个 open issue 未指派；open PR 仅 #369（i18n）；HEAD d8e3f250
+判定：**无实质变化，全线健康 → 静默，不通知用户**。内存 441→519M 已回到 500M 线上方，此前提报的告警缓解。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个未指派 open issue 中 #374/#367/#368 等均为 p1 但「start condition 需用户决策/授权」，PM 仅 main 无法派工）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解 → 可降级）
+
+---
+
 ## 13:04 — Heartbeat (Thu 12-31, 13:04)
 🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin :8080 200 (4.3ms) / portal :8081 200 (1.4ms)
 🟢 内存 avail **441M**（11:04 426M ↑15M，稳在 400M 上方）；used 3469M / 3911M，buff/cache 617M；swap 0
