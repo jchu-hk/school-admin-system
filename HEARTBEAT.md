@@ -1,3 +1,17 @@
+## 10:04 — Heartbeat (Thu 12-31, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (15ms ✅ 恢复正常) / admin :8080 200 (4.2ms) / portal :8081 200 (1.3ms)
+🟢 内存 avail **420M**（09:04 279–338M ↑82–141M，**回到 400M 上方**）；used 3491M / 3911M，buff/cache 567M；swap 0
+🟢 load **0.28 / 0.37 / 0.64**（2 core ✅，09:04 的 16.62 已完全回落）
+　└ 大户：java 958M、openclaw 608M、fwupd 202M、python3 151M、npm exec 133M
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 15h33m
+🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）+ #373（p2 ai-sre）+ #368（p1 i18n）无新增 P0/P1；open PR 仅 #369；HEAD 1065b1fc
+判定：**09:04 的极端告警已自行恢复**（背压/瞬时唤醒，非持久故障）：load 16.62→0.28、内存 279M→420M、backend 2701ms→15ms。无 OOM、swap 0 → 降级为观察项，静默不通知。内存仍在 500M 以下低位区，需持续盯。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（现已缓解，优先级可降）
+
+---
+
 ## 09:04 — Heartbeat (Thu 12-31, 09:04)
 🟢 三端全绿：backend :3000/api/health 200 (2701ms ⚠️ 慢) / admin :8080 200 (475ms) / portal :8081 200 (408ms)
 🔴 内存 avail **279–338M**（09:00 387M ↓50~108M，**连续第 2 轮跌破 400M，本周期新低区**）；used 3573–3632M / 3911M，buff/cache 468–532M；swap 0
@@ -708,3 +722,13 @@ Needs input（累积）：① #374 schema 漂移总修授权 ② PR #369 rebase/
 判定：功能全绿，但 **内存 avail 跌破 400M（397M，连续三轮下滑）+ load 1min 飙升 1.74** → 双告警升级，需处置授权。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 跌破 400M + load 1.74 处置授权**
+
+## 09:12 — Heartbeat 复核 (Thu 12-31, 09:12)
+🔴 内存 avail **263M**（09:04 279–338M，续跌 → 本周期最低）；used 3648M / 3911M，buff/cache 466M；swap 0
+🔴 load **11.58 → 17.86**（1min，2 core = 8.9× 核数；15m 8.08，5min 3.63→16.04 → **持续恶化，非瞬时抖动**）
+🔴 **三端健康检查短暂失败**：09:04 首轮 backend :3000 与 admin :8080 **超时 15s（curl 000）**；8 秒后复测全部 200（3000 0.7–1.1s ⚠️ 仍慢 / 8080 0.03–0.66s / 8081 0.003–0.07s）
+　└ 进程：java 933M、openclaw 578M、fwupd 197M、python3 143M、node 119M、java 108M、grafana 99M；ps 显示 10/949 R 态进程
+🟢 磁盘 78%（8.6G）；容器 8 Up(8d)+5 healthy+1 Up(3d)+1 Created+1 Exited；0 unhealthy
+🟢 GH：open 最新 #374（p1）无新增 P0/P1；open PR 仅 #369；HEAD 1065b1fc
+判定：**由「关注」升级为「紧急」**：内存 263M + load 17.86 + 请求超时（后端 15s 不响应）＝ 系统已出现真实用户可感知降级，OOM killer 风险高。
+建议处置（需授权，PM 不自行操作）：① 查 %D/iowait 与 R 态进程 ② 回收 fwupd 197M ③ kafka -Xmx 降档 ④ 加 swap ⑤ 暂停巡检/重建类任务
