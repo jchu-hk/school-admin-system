@@ -1,3 +1,17 @@
+## 11:04 — Heartbeat (Thu 12-31, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (25ms) / admin :8080 200 (3.7ms) / portal :8081 200 (0.9ms)
+🟢 内存 avail **426M**（10:04 420M ↑6M，稳定在 400M 上方）；used 3485M / 3911M，buff/cache 565M；swap 0
+🟢 load **0.27 / 0.32 / 0.35**（2 core ✅，连续第 2 轮正常）
+　└ 大户：java 958M、openclaw 608M、fwupd 202M、python3 151M、npm exec 137M、node 135M
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 16h33m
+🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 无新增 P0/P1（最新 #374 p1 schema 漂移、#373 p2、#368/#367 p1 i18n）；open PR 仅 #369；HEAD dd666caf
+判定：与 10:04 一致，全线平稳，**无实质变化 → 静默不通知**。内存仍在 400–500M 低位区（距 500M 线 -74M），继续观察；09:04 极端告警确认已恢复 2 轮。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解，优先级降）
+
+---
+
 ## 10:04 — Heartbeat (Thu 12-31, 10:04)
 🟢 三端全绿：backend :3000/api/health 200 (15ms ✅ 恢复正常) / admin :8080 200 (4.2ms) / portal :8081 200 (1.3ms)
 🟢 内存 avail **420M**（09:04 279–338M ↑82–141M，**回到 400M 上方**）；used 3491M / 3911M，buff/cache 567M；swap 0
