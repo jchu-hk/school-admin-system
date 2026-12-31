@@ -1,3 +1,27 @@
+## 08:04 — Heartbeat (Thu 12-31, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (4.7ms) / portal :8081 200 (0.9ms)
+🟡 内存 avail **421M**（07:00 440M ↓19M，重回 500M 以下低位区）；used 3489M / 3911M，buff/cache 611M；swap 0
+🟢 load **0.82 / 0.44 / 0.40**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 8d 13h33m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）无新增 P0/P1；open PR 仅 #369；HEAD 15b36a4d (chore: dashboard rebuild)
+判定：功能全绿；内存小幅回落至 421M → 观察项，静默不通知。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 低位处置授权
+
+---
+
+## 07:00 — PM Patrol (Thu 12-31, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (7.1ms) / admin :8080 200 (5.8ms) / portal :8081 200 (1.3ms)
+🟡 内存 avail **440M**（12-30 21:04 373M ↑67M，**连续 3 轮下滑中断**，回到 400M 上方但仍低于 500M）；used 3471M / 3911M，buff/cache 642M；swap 0
+🟢 load **0.10 / 0.31 / 0.37**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 8d 12h29m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(2d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）无新增 P0/P1；open PR 仅 #369；HEAD 45839dfc (chore: dashboard rebuild)
+判定：功能全绿；内存止跌回升 → 观察项，静默不通知。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存 avail 低位处置授权
+
+---
+
 ## 21:04 — Heartbeat (Wed 12-30, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (50ms) / admin :8080 200 (4.5ms) / portal :8081 200 (0.8ms)
 🟡 内存 avail **373M**（20:04 413M ↓40M，**连续第 3 轮下滑**，创 12-30 新低区）；used 3538M / 3911M，buff/cache 567M；swap 0
