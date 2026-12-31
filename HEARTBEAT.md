@@ -1,3 +1,18 @@
+## 09:00 — Heartbeat (Thu 12-31, 09:00)
+🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.9ms)
+🔴 内存 avail **387M**（08:04 421M ↓34M，**跌破 400M**）；used 3523M / 3911M，buff/cache 550M；swap 0
+🔴 load **1.22 / 0.70 / 0.52**（2 core，1min >1.0 偏高，08:04 为 0.82/0.44/0.40 → 抬升）
+　└ 大户：java kafka 936M、openclaw 581M、fwupd 197M、python3 143M、node 130M
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 14h29m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）+ #368/#367（p1 i18n）无新增 P0/P1；open PR 仅 #369；HEAD cc1a45dd
+判定：功能面全绿；**内存 421M→387M 跌破 400M + load 0.82→1.22 抬升**（未达 12-30 14:04 的 115M 极值，无 OOM、swap 0）→ 关注项，按「跌破低位区间再上报」原则升级一次通报。
+建议处置（需授权）：① 回收 fwupd 197M ② kafka -Xmx 降档（936M）③ 加 swap ④ 排查 recent 增长进程
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 avail 387M <400M + load 1.22，需处置授权**
+
+---
+
 ## 08:04 — Heartbeat (Thu 12-31, 08:04)
 🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (4.7ms) / portal :8081 200 (0.9ms)
 🟡 内存 avail **421M**（07:00 440M ↓19M，重回 500M 以下低位区）；used 3489M / 3911M，buff/cache 611M；swap 0
