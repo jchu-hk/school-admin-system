@@ -1,3 +1,16 @@
+## 21:04 — Heartbeat (Thu 12-31, 21:04)
+🟢 三端全绿：backend :3000/api/health 200 (45ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.9ms)
+🟡 内存 avail **394M**（21:00 424M ↓30M，**跌破 400M**）；used 3516M / 3911M，buff/cache 568M；swap 0
+🟢 load **0.43 / 0.56 / 0.45**（2 core ✅，较 21:00 的 0.91 继续回落）；PSI cpu some avg10=6.82% avg60=5.36%（avg60 较 21:00 的 7.25% 回落）；mem some avg10=0.41%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 2h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增 P0/P1；全部未指派；open PR 仅 #369；HEAD f3daf385
+判定：功能全绿、load 与 PSI 均回落；**内存 424→394M 跌破 400M 线**（连续两轮下滑 471→424→394），无 swap、无 OOM、容器全 healthy、响应 <50ms → 关注项，未达紧急，静默观察；下轮若再跌破 380M 则通报。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load/内存排查授权
+
+---
+
 ## 21:00 — Heartbeat (Thu 12-31, 21:00)
 🟢 三端全绿：backend :3000/api/health 200 (25ms) / admin :8080 200 (3.7ms) / portal :8081 200 (0.9ms)
 🟢 内存 avail **424M**（20:04 471M ↓47M，仍在 400M 上方）；used 3487M / 3911M，buff/cache 628M；swap 0
