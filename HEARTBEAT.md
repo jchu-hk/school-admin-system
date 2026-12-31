@@ -1,3 +1,29 @@
+## 20:04 — Heartbeat (Thu 12-31, 20:04)
+🟢 三端全绿：backend :3000/api/health 200 (52ms) / admin :8080 200 (5.1ms) / portal :8081 200 (1.6ms)
+🟢 内存 avail **471M**（19:04 447M ↑24M，稳在 400M 上方）；used 3440M / 3911M，buff/cache 667M；swap 0
+🟢 load **1.24 / 0.80 / 0.83**（2 core，1min 略超 1.0 但属轻度；PSI cpu some avg10=8.34% avg60=5.80% —— 与 18:04 骤升后的平台期一致）；uptime 9d 1h33m
+🟢 磁盘 78%（8.6G 可用）
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增 P0/P1；open PR 仅 #369；HEAD a9c2698b
+判定：功能全绿；内存连续 2 轮回升（447→471M）；load 1.24 为轻度偏高（PSI avg60 5.8% 与 19:04 的 4.8% 同量级，无 iowait 异常）→ **静默不通知**，下轮继续看 load。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load 轻度偏高排查授权
+
+---
+
+## 19:04 — Heartbeat (Thu 12-31, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (25ms) / admin :8080 200 (4.2ms) / portal :8081 200 (1.6ms)
+🟢 内存 avail **447M**（18:04 451M ↓4M，**平稳在 400M 上方**）；used 3464M / 3911M，buff/cache 636M；swap 0
+🟢 load **0.84 / 0.64 / 0.72**（2 core ✅ —— 18:04 的 **2.15/4.17/2.21 骤升已回落**；PSI cpu some avg10=5.3%，avg60=4.8%）；uptime 9d 33m
+🟢 磁盘 78%（8.6G 可用）
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（无新增 P0/P1）；open PR 仅 #369
+判定：功能全绿；内存稳定；**18:04 的 load 骤升 1 轮内已回落至 0.84/0.64/0.72 → 判定为短时突发，已解除，静默不通知**（PSI avg60=4.8% 略高但无持续压力）。下轮继续观察。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load 骤升排查授权（本轮已自行回落）
+
+---
+
 ## 18:04 — Heartbeat (Thu 12-31, 18:04)
 🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (8.7ms) / portal :8081 200 (3.8ms)
 🟡 内存 avail **451M**（17:04 431M ↑20M，稳在 400M 上方）；used 3459M / 3911M，buff/cache 647M；swap 0
