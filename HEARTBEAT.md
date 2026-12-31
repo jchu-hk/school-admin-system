@@ -1,3 +1,18 @@
+## 09:04 — Heartbeat (Thu 12-31, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (2701ms ⚠️ 慢) / admin :8080 200 (475ms) / portal :8081 200 (408ms)
+🔴 内存 avail **279–338M**（09:00 387M ↓50~108M，**连续第 2 轮跌破 400M，本周期新低区**）；used 3573–3632M / 3911M，buff/cache 468–532M；swap 0
+🔴 load **16.62 / 5.78 / 2.33**（2 core，**1min 16.6 = 8× 核数，极端异常**；09:00 为 1.22 → 20 秒后复核 12.85/7.88/3.42 仍高）；%D state 进程多
+　└ 大户：java 957M、openclaw 581M、fwupd 203M、python3 146M、node 122M、grafana 113M
+🟢 磁盘 78%（8.6G 可用）；uptime 8d 14h31m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 最新 #374（p1，schema 漂移）+ #368（p1 i18n）无新增 P0/P1；open PR 仅 #369；HEAD b5fbd7d7
+判定：功能面全绿但响应变慢；**内存连续第 2 轮 <400M（279–338M）+ load 飙至 16.62（前轮 1.22）→ 严重升级，需立即通报**。无 swap、无 OOM 记录，OOM killer 随时可能杀 java(957M)/openclaw(581M)。疑似大量进程同时唤醒（巡检/重建/IO 等待）。
+建议处置（需授权）：① 查 %D / iowait 与高 CPU 进程（`ps -eo stat`）② 回收 fwupd 203M ③ kafka -Xmx 降档（957M）④ 加 swap ⑤ 暂缓巡检/重建任务
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ **内存 279M + load 16.6，需紧急处置授权**
+
+---
+
 ## 09:00 — Heartbeat (Thu 12-31, 09:00)
 🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.9ms)
 🔴 内存 avail **387M**（08:04 421M ↓34M，**跌破 400M**）；used 3523M / 3911M，buff/cache 550M；swap 0
