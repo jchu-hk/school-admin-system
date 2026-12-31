@@ -1,3 +1,30 @@
+## 18:04 — Heartbeat (Thu 12-31, 18:04)
+🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (8.7ms) / portal :8081 200 (3.8ms)
+🟡 内存 avail **451M**（17:04 431M ↑20M，稳在 400M 上方）；used 3459M / 3911M，buff/cache 647M；swap 0
+🔴 load **2.15 / 4.17 / 2.21**（2 core，**1min 2.15 = 超核数，较 17:04 的 0.45 骤升**；PSI cpu some avg10=11.7%）
+　└ 大户：java kafka 959M、openclaw 609M、uvicorn :9000 147M、npm exec (mcp-postgres) 137M、python3 143M
+　└ CPU 首位仅 npm exec postgres 14.8% → 非单进程吃满，疑似短时突发（docker stats 巡检等）；无 %D 堆积迹象
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 23h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7），无新增 P0/P1；open PR 仅 #369；HEAD e732d025
+判定：功能全绿；内存第 2 轮回升（376→431→451M）→ 内存告警**已解除**（降级为观察）。但 **load 0.45→2.15/4.17/2.21 骤升** → 新增关注项（未达 09:04 的 16.6 极端值，无 OOM、swap 0、三端响应仍 <70ms）→ 静默观察，下轮回查是否回落；若再升或后端变慢则通报。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load 骤升排查授权（新增）
+
+---
+
+## 17:04 — Heartbeat (Thu 12-31, 17:04)
+🟢 三端全绿：backend :3000/api/health 200 (66ms) / admin :8080 200 (3.6ms) / portal :8081 200 (1.3ms)
+🟢 内存 avail **431M**（16:04 376M ↑55M，**回升，脱离"跌破400M"低位**）；used 3480M / 3911M，buff/cache 547M；swap 0
+🟢 load **0.45 / 0.45 / 0.45**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 9d 22h33m
+🟢 容器：14 Up + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7），无新增 P0/P1；open PR 仅 #369；HEAD e732d025
+判定：功能全绿；**内存 376→431M 回升，16:04 的"跌破400M需关注"已缓解**，无 swap/OOM，容器全 healthy → 降级为观察，静默不通知。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解）
+
+---
+
 ## 16:04 — Heartbeat (Thu 12-31, 16:04)
 🟢 三端全绿：backend :3000/api/health 200 (21ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.9ms)
 🟡 内存 avail **376M**（15:04 473M ↓97M，**连续第 2 轮回落，跌破 400M**）；used 3535M / 3911M，buff/cache 580M；swap 0
@@ -797,3 +824,15 @@ Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #36
 🟢 GH：open 最新 #374（p1）无新增 P0/P1；open PR 仅 #369；HEAD 1065b1fc
 判定：**由「关注」升级为「紧急」**：内存 263M + load 17.86 + 请求超时（后端 15s 不响应）＝ 系统已出现真实用户可感知降级，OOM killer 风险高。
 建议处置（需授权，PM 不自行操作）：① 查 %D/iowait 与 R 态进程 ② 回收 fwupd 197M ③ kafka -Xmx 降档 ④ 加 swap ⑤ 暂停巡检/重建类任务
+
+---
+
+## 16:04 — Heartbeat (Thu 12-31, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.8ms)
+🟢 内存 avail **453M**（15:04 376M ↑77M，**回升脱离 <400M 低位区**）；used 3458M / 3911M，buff/cache 649M；swap 0
+🟢 load **0.44 / 0.49 / 0.41**（2 core）；磁盘 78%（8.6G 可用）；uptime 8d 21h33m
+🟢 容器：8 Up(8d) + 5 Up(8d,healthy) + 1 Up(3d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55，无当日新增；open PR 仅 #369；HEAD e732d025（较 15:04 的 4198ca3b 有新 commit）
+判定：全线健康，内存从 376M 回升至 453M（15:04 的「升级需关注项」缓解）→ **静默不通知**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解 → 可降级）
