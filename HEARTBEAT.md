@@ -1,3 +1,184 @@
+## 21:00 — Heartbeat (Fri 01-01, 21:00)
+🟡 三端全绿但 backend 明显变慢：backend :3000/api/health 200 (**741ms**，20:04 为 27ms，**27× 恶化**) / admin :8080 200 (59ms，20:04 3.9ms) / portal :8081 200 (11ms)
+🔴 内存 avail **337M**（20:04 402M ↓65M，**跌破 380M 通报线 43M**）；used 3574M / 3911M，buff/cache 522M；**swap 0**
+🔴 load **4.01 / 1.29 / 0.71**（2 core，**1min 2× 核数**；20:04 为 0.42 → 骤升）
+🔴 PSI mem **some avg10=39.96 avg60=17.63** / **full avg10=37.28 avg60=16.33** → 真实内存压力（20:04 为 0.32 / 0.26）；PSI cpu some avg10=3.06
+🔴 dmesg：journald 连续报 **"Under memory pressure, flushing caches"**（最近 862339s 时间戳，约 21:0x）
+🟢 进程：TOP 内存 java 955M / openclaw 596M / fwupd 203M 均持平；TOP CPU 仅 npm exec @model pid 2614622 3.8%（本轮巡检自身）→ **非单进程吃满**，疑似内存回收背压
+🟢 容器：13 Up(10d) + 1 Up(4d) + 1 Created + 1 Exited(2) 4mo；0 unhealthy
+🟢 OOM 记录仍仅 1 条（Mon Dec 28 07:59:18 java memcg），本轮无新 OOM；磁盘 78%（8.5G）；uptime 10d 2h30m
+🟢 GH：open 55（与 20:04 一致）、open PR 仅 #369、HEAD d978cf33
+判定：**触发通报线（升级）** —— avail 跌破 380M 线至 337M + PSI mem full avg10 37.3% + load 4.01 + backend 741ms + journald 内存压力告警，与 09:01 / 18:07 两轮同型（新进程唤醒导致回收风暴）；无新 OOM、容器全 healthy → 建议立即观察，若 avail<320M 或 OOM 即紧急。
+建议（需授权，未变）：① 加 swap（无兜底）② 确认 java 955M 是否需 -Xmx 降档 ③ fwupd 回收 203M ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权（本轮升级）⑧ 加 swap
+
+---
+
+## 20:04 — Heartbeat (Fri 01-01, 20:04)
+🟢 三端全绿：backend :3000/api/health 200 (27ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.8ms)
+🟡 内存 avail **402M**（19:00 419M ↓17M，仍在 380M 通报线上方 22M）；used 3509M / 3911M，buff/cache 594M；**swap 0**
+🟢 load **0.42 / 0.46 / 0.48**（2 core ✅）；PSI mem some avg10=0.32 avg60=0.47 avg300=0.43 / full avg10=0.26 avg60=0.33 avg300=0.33 → 18:07 风暴彻底消退；PSI cpu some avg10=7.01
+🟢 进程：TOP 内存 java 957M / openclaw 619M / fwupd 203M 持平；npm exec @model pid 2572649 占 25.7% CPU（本轮巡检自身）
+🟢 容器：13 Up(10d) + 1 Up(4d) + 1 Created + 1 Exited(2) 4mo；0 unhealthy；无新 OOM（最新仍 Mon Dec 28 07:59:18 java memcg）
+🟢 磁盘 78%（8.5G）；uptime 10d 1h33m；GH：open 55（p0 29 / p1 16 / p2 7 / p3 2，与 19:00 一致）、open PR 仅 1（#369）、HEAD d978cf33
+判定：**无实质变化** → 静默，不通知用户。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权（已自愈，优先级低）⑧ 加 swap
+
+---
+
+## 19:00 — Heartbeat (Fri 01-01, 19:00)
+🟢 三端全绿：backend :3000/api/health 200 (31ms) / admin :8080 200 (21ms) / portal :8081 200 (0.8ms)
+🟢 内存 avail **419M**（14:00 499M ↓80M，仍在 380M 线上方 39M）；used 3492M / 3911M，buff/cache 608M；**swap 0**
+🟢 load **0.42 / 0.34 / 0.60**（2 core ✅）—— 18:07 的 10.17/14.18 已完全回落
+🟢 PSI mem some avg10=0.98 avg60=0.34 avg300=0.32 / full avg10=0.54 avg60=0.19 avg300=0.22 → 18:07 内存回收风暴（full avg300 43%）已消退；PSI cpu some avg10=7.77
+🟢 进程：18:07 的 java pid 2484723（91% CPU）与 npm exec @model pid 2484575 均已退出；TOP 内存 java 956M / openclaw 597M / fwupd 203M 持平
+🟢 容器：14 Up（5 healthy）+ 1 Created + 1 Exited(2) 4mo；0 unhealthy；无新 OOM（最新仍 Mon Dec 28 07:59:18 java memcg）
+🟢 磁盘 78%（8.5G）；uptime 10d 0h29m；GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）、0 新增、全部未指派；open PR 仅 #369；HEAD d978cf33
+判定：**无实质变化 + 18:07 告警自行恢复** → 静默，不通知用户。18:07 尖峰确认为短时进程唤醒（已退出），非泄漏。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权（本轮已自愈，优先级下调）⑧ 加 swap
+
+---
+
+## 18:07 — Heartbeat (Fri 01-01, 18:07)
+🟢 三端全绿：backend :3000/api/health 200 (72ms，复测 71ms) / admin :8080 200 (4.0ms) / portal :8081 200 (1.7ms)
+🔴 load **10.17 / 14.18 / 7.92**（2 core，**1min 5× 核数，5min 14.18 创本周期新高**；复测 9.51/13.84/7.91 仍高）；1/887 可运行、5/889 阻塞
+🔴 PSI mem **some avg10=14.79 avg60=33.23 avg300=46.31** / **full avg10=13.20 avg60=30.71 avg300=43.28** → 真实内存压力（60/300s 窗口严重，正在换页回收）；PSI cpu some avg10=9.54 avg60=5.99
+🟡 内存 avail **416M**（16:04 334M ↑82M，**回到 380M 通报线上方**）；used 3495M / 3911M，buff/cache 617M；**swap 0**
+🔴 新进程：**java pid 2484723 占 91.2% CPU**（约 18:0x 启动，非 934M 的老 kafka）+ **npm exec @model… pid 2484575 占 11.0%**（疑似一次 agent 巡检/模型调用被拉满唤醒）；无 D-state 进程
+🟢 容器：13 Up(10d) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 934M、openclaw 592M、fwupd 198M、python3 148M、node 127M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）；磁盘 78%（8.5G 可用）；uptime 9d 23h36m
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；open PR 1（#369）；HEAD d978cf33
+判定：**触发通报线（升级）** —— load 10–14（前轮 0.73）+ PSI mem full avg10 13.2%/avg300 43.3%（前轮 0.35%）+ 新起 java 吃 91% CPU，与 09:01 那轮（PSI 46%）同型；但 avail 已回升至 416M、功能面仍毫秒级（72ms/4ms/1.7ms）、0 unhealthy、无新 OOM → 判定为新进程唤醒导致的内存回收风暴（非泄漏），可持续观察；若再出现 avail<320M 或 OOM 即升级为紧急。
+建议（需授权，未变）：① 确认 91% CPU 的新 java 进程身份（pid 2484723）+ npm exec @model 是否巡检叠加 ② fwupd 回收 ~198M ③ kafka -Xmx 降档（934M）④ 加 swap ⑤ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 16:04 — Heartbeat (Fri 01-01, 16:04)
+🟢 三端全绿：backend :3000/api/health 200 (65ms) / admin :8080 200 (3.7ms) / portal :8081 200 (1.0ms)
+🔴 内存 avail **334M**（14:04 401M ↓67M，**跌破 380M 通报线 46M**）；used 3576M / 3911M，buff/cache 542M；**swap 0**
+🟢 load **0.73 / 0.46 / 0.54**（2 core ✅）；PSI mem some avg10=0.42% full avg10=0.35%；PSI cpu some avg10=7.91% avg60=5.68%
+🟢 磁盘 78%（8.5G 可用）；uptime 1w2d21h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 934M、openclaw 598M、fwupd 198M、python3 143M、npm 132M、node 128M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；created>=12-31 为 0 新增；open PR 仅 #369；HEAD d978cf33
+判定：**触发通报线**（401→334M，破 380M 线 46M）；但 swap 0、无新 OOM、容器 0 unhealthy、PSI mem 0.42%、load 0.73、三端毫秒级、内存大户无变化（java 934M/openclaw 598M/fwupd 198M 均持平）→ 属 page cache/波动，非泄漏迹象。下轮若 <320M 或出现 OOM/PSI 抬升/容器 unhealthy 立即升级。
+建议（需授权，未变）：① fwupd 回收 ~198M ② kafka java -Xmx 降档（934M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 14:04 — Heartbeat (Fri 01-01, 14:04)
+🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (3.9ms) / portal :8081 200 (1.6ms)
+🟡 内存 avail **401M**（13:04 402M 持平，仍在 380M 通报线上方 21M）；used 3510M / 3911M，buff/cache 590M；**swap 0**
+🟢 load **0.38 / 0.41 / 0.42**（2 core ✅）；PSI mem some avg10=0.37% full avg10=0.32%；PSI cpu some avg10=7.92% avg60=5.69%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 19h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 934M、openclaw 598M、fwupd 198M、python3 143M、npm 138M、node 127M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；created>=12-31 为 0 新增；open PR 仅 #369；HEAD d978cf33
+判定：内存 454→427→402→401 连续下滑止跌（环比 -1M），距 380M 线 21M；无 swap/OOM/unhealthy、PSI mem <1%、load 0.38 极低、三端毫秒级 → 未破线，静默不通知；下轮若 <380M 立即通报。
+建议（需授权，未变）：① fwupd 回收 ~198M ② kafka java -Xmx 降档（934M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 13:04 — Heartbeat (Fri 01-01, 13:04)
+🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (3.9ms) / portal :8081 200 (0.8ms)
+🟡 内存 avail **402M**（12:04 427M ↓25M，**跌破 380M 通报线上方仅 22M**）；used 3509M / 3911M，buff/cache 599M；**swap 0**
+🟢 load **0.29 / 0.43 / 0.45**（2 core ✅）；PSI mem some avg10=0.67% full avg10=0.53%；PSI cpu some avg10=6.39% avg60=5.21%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 18h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 956M、openclaw 613M、fwupd 203M、python3 147M、npm exec 139M、node 130M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）
+🟢 GH：open 55（p0 29 / p1 16）；created>=12-31 为 0 新增；open PR 仅 #369；HEAD d978cf33
+判定：内存 427→402M 连续两轮下滑（454→427→402），距 380M 通报线仅 22M，无 swap/OOM/unhealthy、PSI mem 仍 <1%、load 0.29 极低 → 未破线，静默不通知；下轮若 <380M 立即通报。
+建议（需授权，未变）：① fwupd 回收 ~203M ② kafka java -Xmx 降档（956M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 12:04 — Heartbeat (Fri 01-01, 12:04)
+🟢 三端全绿：backend :3000/api/health 200 (59ms) / admin :8080 200 (4.2ms) / portal :8081 200 (0.8ms)
+🟢 内存 avail **427M**（11:04 354M ↑73M，**重回 380M 通报线上方**）；used 3483M / 3911M，buff/cache 602M；**swap 0**
+🟢 load **0.79 / 0.46 / 0.39**（2 core ✅）；PSI mem some avg10=0.23% full avg10=0.21%；PSI cpu some avg10=7.50% avg60=5.45%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 17h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 959M、openclaw 613M、fwupd 178M、python3 151M、npm 139M、node 131M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增（created>=12-31 为 0）；open PR 仅 #369；HEAD d978cf33
+判定：11:04 的 354M 跌破通报线已回升至 427M（+73M），load 0.79 平稳、PSI mem 0.23%、无 OOM/无 unhealthy → 缓解，静默不通知。下轮继续盯 380M 线。
+建议（需授权，未变）：① fwupd 回收 ~178M ② kafka java -Xmx 降档（959M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 11:04 — Heartbeat (Fri 01-01, 11:04)
+🟢 三端全绿：backend :3000/api/health 200 (66ms) / admin :8080 200 (6.0ms) / portal :8081 200 (1.9ms)（较 09:01 的 1.1s 完全恢复）
+🟡 内存 avail **354M**（09:04 400M ↓46M，**跌破 380M 通报线**）；used 3557M / 3911M，buff/cache 555M；**swap 0**
+🟢 load **0.18 / 0.30 / 0.31**（2 core ✅，09:01 的 2.46/7.45 已完全回落）；PSI mem some avg10=0.29% full avg10=0.24%（09:01 的 47%/46% 已消失）；PSI cpu some avg10=7.36% avg60=5.10%
+🟢 磁盘 78%（8.5G 可用）；uptime 1w2d16h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 内存大户：java 935M、openclaw 598M、fwupd 174M、python3 147M、npm 133M、node 128M
+🟢 无新 OOM（dmesg 最新仍为 Mon Dec 28 07:59:18 java memcg）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；open PR 仅 #369；HEAD d978cf33
+判定：09:01 的内存/load 风暴已完全平息（load 0.18、PSI 0.29%、backend 66ms），但 **avail 回落至 354M 跌破 380M 通报线**（400→354M），无 swap、无 OOM、容器全 healthy → 触发通报线但非紧急（无抖动证据）。下轮若 <320M 或 PSI 回升则升级。
+建议（需授权）：① fwupd 回收 ~174M ② kafka java -Xmx 降档（935M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+---
+
+## 09:01 — Heartbeat (Fri 01-01, 09:01)
+🔴 内存 avail **286M → 268M → 320M**（09:01 首次探测 286M，**跌破 400M 且低于 380M 通报线**）；used 3624M / 3911M，buff/cache 486M；**swap 0**
+🔴 load **2.46 → 7.45 / 2.38 / 1.22**（2 core，1min 3.7× 核数）；PSI mem **some avg10=47.14% full=46.60%**（avg60 29.55% / 29.32%）→ 真实内存压力，非缓存
+🟡 三端全绿但 backend 变慢：backend 242ms → 811ms → 1146ms / admin 34→275ms / portal 8ms
+🟢 磁盘 78%（8.5G 可用）；uptime 1w2d14h30m；容器 8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo，0 unhealthy
+🟢 %CPU 首位仅 2.1%（containerd）→ 非单进程吃满；2 个 D-state 进程（postgres / find）；含 docker 与 npm exec mcp-postgres 同时在跑（疑似巡检/重建叠加）
+🟢 OOM 记录：最近一次为 **Mon Dec 28 07:59:18**（java，memcg 限制），**本轮无新 OOM**（dmesg 无 2027-01-01 条目）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）无新增；open PR 仅 #369；HEAD d978cf33
+判定：**触发通报线** —— 09:04 记录 400M 贴线，09:01 复测已 286M（最低 268M），PSI full 46% 说明在真实抖动换页，无 swap 兜底，java 956M / openclaw 582M 随时可能被 memcg OOM killer 杀掉。功能面仍 200 但 backend 已从 90ms 恶化到 1.1s。
+建议处置（需授权，PM 不自行操作）：① 查 docker/巡检/重建叠加任务（本轮同时存在 2× npm mcp-postgres + docker 进程）② 回收 fwupd 178M ③ kafka -Xmx 降档（956M）④ 加 swap ⑤ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+
+---
+
+## 09:04 — Heartbeat (Fri 01-01, 09:04)
+🟢 三端全绿：backend :3000/api/health 200 (90ms) / admin :8080 200 (3.9ms) / portal :8081 200 (1.2ms)
+🟡 内存 avail **400M**（08:04 423M ↓23M，**贴住 400M 线**，未破 380M 通报线）；used 3511M / 3911M，buff/cache 586M；swap 0
+🟢 load **0.52 / 0.45 / 0.57**（2 core ✅）；PSI cpu some avg10=11.18% avg60=7.02%；mem some avg10=1.51% full avg10=1.12%（极轻）
+🟢 磁盘 78%（8.5G 可用）；uptime 1w2d14h30m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增 P0/P1；全部未指派；open PR 仅 #369；HEAD d978cf33（无新 commit）
+判定：功能全绿、load 平稳、无 unhealthy/swap/OOM；内存 423→400M 小幅回落贴线、未破 380M 线 → 静默不通知。下轮若 ≤380M 则通报。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load/内存排查授权
+
+---
+
+## 08:04 — Heartbeat (Fri 01-01, 08:04)
+🟢 三端全绿：backend :3000/api/health 200 (68ms) / admin :8080 200 (3.8ms) / portal :8081 200 (0.9ms)
+🟢 内存 avail **423M**（21:04 394M ↑29M，**回升脱离 400M 下方**）；used 3488M / 3911M，buff/cache 625M；swap 0
+🟢 load **0.53 / 0.48 / 0.40**（2 core ✅）；PSI cpu some avg10=7.48% avg60=5.53%；mem some avg10=0.53%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 13h33m
+🟢 容器：8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；无新增 P0/P1；全部未指派；open PR 仅 #369；HEAD d978cf33
+判定：功能全绿；内存 394→423M 回升，21:04 的"跌破 400M"关注项已缓解；load 0.53 平稳、无 unhealthy、swap 0 → 静默不通知。下轮继续盯内存 380M 线。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load/内存排查授权
+
+---
+
 ## 21:04 — Heartbeat (Thu 12-31, 21:04)
 🟢 三端全绿：backend :3000/api/health 200 (45ms) / admin :8080 200 (4.0ms) / portal :8081 200 (0.9ms)
 🟡 内存 avail **394M**（21:00 424M ↓30M，**跌破 400M**）；used 3516M / 3911M，buff/cache 568M；swap 0
@@ -901,3 +1082,65 @@ Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #36
 判定：无实质变化，全线健康 → **静默不通知用户**。
 Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
 Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（已缓解）
+
+---
+
+## 07:00 — PM Patrol (Fri 01-01, 07:00)
+🟢 三端全绿：backend :3000/api/health 200 (15ms) / admin :8080 200 (5ms) / portal :8081 200 (2ms)
+🟡 内存 avail **373M**（19:00 471M，↓98M，重回 400M 下方）；used 3538M / 3911M，buff/cache 571M；swap 0
+🟢 load **0.45 / 0.38 / 0.41**（2 core ✅）；磁盘 78%（8.6G 可用）；uptime 9d 12h29m
+🟢 容器：14 Up（5 healthy）+ 1 Created + 1 Exited 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16），无新增 P0/P1、无 24h 更新；最新仍 #374 p1「schema 漂移」；全部未指派；open PR 仅 #369；HEAD 914543ef
+判定：单一日内存软告警（373M），load 与健康均正常 → **静默不通知用户**，下轮跟踪。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存低位处置授权（本次再触发，待观察）
+
+---
+
+## 10:04 — Heartbeat (Fri 01-01, 10:04)
+🟢 三端全绿：backend :3000/api/health 200 (38ms) / admin :8080 200 (7.1ms) / portal :8081 200 (0.86ms)
+🟢 内存 avail **410M**（09:04 400M → 09:01 286M 低点后回升至 410M，**脱离 380M 通报线**）；used 3500M / 3911M，buff/cache 546M；swap 0
+🟢 load **0.44 / 0.63 / 0.79**（2 core ✅，09:01 的 7.45 尖峰已消散）；PSI cpu some avg10=8.50% avg60=5.67%；mem some avg10=0.18% full avg10=0.18%（09:01 的 some 47% / full 46% 已完全消退）
+🟢 磁盘 78%（8.5G 可用）；uptime 1w2d15h33m；容器 8 Up(9d) + 5 Up(9d,healthy) + 1 Up(4d) + 1 Created + 1 Exited(2) 4mo；0 unhealthy
+🟢 OOM：最近一次仍为 Dec 28（java memcg），**本轮无新 OOM**
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）无新增；全部未指派；open PR 仅 #369；HEAD d978cf33
+判定：09:01 的内存压力事件**已缓解** —— avail 268M→410M、PSI mem full 46%→0.18%、load 7.45→0.44、backend 1146ms→38ms。功能全绿、无 unhealthy、无新 OOM → 静默不通知。但 09:01 事件成因（docker + npm mcp-postgres 叠加、0 swap）仍未处置，410M 余量偏低，继续盯 380M 线。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS（55 个 open issue 全未指派）。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load/内存排查授权 ⑧ 加 swap
+
+---
+
+## 14:00 — PM Patrol (Fri 01-01, 14:00)
+🟢 三端全绿：backend :3000/api/health 200 (19ms) / admin :8080 200 (4.6ms) / portal :8081 200 (1.3ms)
+🟢 内存 avail **499M**（10:04 410M ↑89M，稳在 400M 上方）；used 3412M / 3911M，buff/cache 698M；swap 0
+🟢 load **0.33 / 0.39 / 0.42**（2 core ✅）；磁盘 78%（8.5G 可用）；uptime 9d 19h29m
+🟢 容器：14 Up（5 healthy）+ 1 Created + 1 Exited(2) 4mo；0 unhealthy
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2），无新增 P0/P1、无 24h 内更新；最新仍 #374 p1「schema 漂移」；55 个 open 全部未指派；open PR 仅 #369；HEAD d978cf33
+判定：无实质变化，全线健康（内存回升至 499M 脱离 380M 线）→ **静默不通知用户**。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ load/内存排查授权 ⑧ 加 swap
+
+## 17:04 — Heartbeat (Fri 01-01, 17:04)
+🟢 三端全绿：backend :3000/api/health 200 (80ms) / admin :8080 200 (7.4ms) / portal :8081 200 (1.9ms)
+🟡 内存 avail **343M**（16:04 334M ↑9M，**连续第 2 轮低于 380M 通报线**，低 37M）；used 3567M / 3911M，buff/cache 537M；**swap 0**
+🟢 load **0.63 / 0.75 / 0.87**（2 core ✅，16:04 0.73/0.46/0.54 → 略升但正常）；PSI mem some avg10=0.56% full avg10=0.47%；PSI cpu some avg10=6.73% avg60=5.36%
+🟢 磁盘 78%（8.5G 可用）；uptime 9d 22h33m
+🟢 容器：docker ps 无输出（采集为空，无法判定，非 unhealthy 证据）；dmesg 最新 OOM 仍为 **Dec 28 07:59:18 java (memcg)**，本轮无新 OOM
+🟢 内存大户：java 933M、openclaw 598M、fwupd 198M、python3 147M、npm 147M、node 116M（与 16:04 持平）
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）；created>=2027-01-01 为 0 新增；open PR 仅 #369；HEAD d978cf33
+判定：**仍在通报线内但未恶化** —— 334→343M 小幅回升（+9M），无 swap/OOM、PSI mem 0.56%、load 0.63、内存大户持平、三端毫秒级 → 仍判 page cache 波动，非泄漏。下轮若 <320M 或现 OOM/PSI 抬升/容器 unhealthy 立即升级。
+建议（需授权，未变）：① fwupd 回收 ~198M ② kafka java -Xmx 降档（933M）③ 加 swap ④ 授权 spawn DEVOPS 排查
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权
+
+## 19:04 — Heartbeat (Fri 01-01, 19:04)
+🟢 三端全绿：backend :3000/api/health 200 (64ms) / admin :8080 200 (3.8ms) / portal :8081 200 (0.8ms)
+🟢 内存 avail **411M**（19:00 419M ↓8M，仍在 380M 线上方 31M）；used 3500M / 3911M，buff/cache 605M；**swap 0**
+🟢 load **0.68 / 0.49 / 0.60**（2 core ✅）；PSI mem some avg10=0.56 avg60=0.52 avg300=0.60 / full avg10=0.30 avg60=0.34 avg300=0.44 → 平稳；PSI cpu some avg10=7.91
+🟡 新进程：npm exec @model pid 2527502 占 23.9% CPU（约 19:0x 拉起，与本轮巡检同批；非 java 类，无 D-state）→ 属巡检自身开销，观察
+🟢 容器：8 Up(10d) + 5 Up(10d,healthy) + 1 Up(4d) + 1 Created + 1 Exited(2) 4mo；0 unhealthy；无新 OOM（最新仍 Mon Dec 28 07:59:18 java memcg）
+🟢 内存大户：java 957M / openclaw 611M / fwupd 203M 持平；磁盘 78%（8.5G）；uptime 10d 0h33m
+🟢 GH：open 55（p0 29 / p1 16 / p2 7 / p3 2）、0 新增、全部未指派；open PR 仅 #369；HEAD d978cf33
+判定：**无实质变化** → 静默，不通知用户。18:07 尖峰确认已完全消退（连续两轮平稳）。
+Blocker 未变：capabilities=none、仅 main、allowAny=false → 无法 spawn DEV/QA/DEVOPS。
+Needs input（累积，未变）：① #374 schema 漂移总修授权 ② PR #369 rebase/合并/关闭 ③ spawn 策略放宽 ④ 分支清理 ⑤ #365 处置 ⑥ kafka healthcheck Timeout 10s→30s ⑦ 内存/load 排查授权 ⑧ 加 swap
